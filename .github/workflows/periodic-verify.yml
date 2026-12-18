@@ -1,0 +1,59 @@
+name: Periodic Verification (4-Week Cadence)
+
+# Runs every 4 weeks (1st of each month, gated by a 28-day cadence or manual
+# workflow_dispatch) to verify syntax, unit tests, Go agent tests, web-ext
+# lint/build, and optionally a Novita Agent Sandbox check when NOVITA_API_KEY
+# is configured in repository secrets. Never publishes to AMO.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 17 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Extension & Agent Verification
+    runs-on: ${{ fromJSON(format(vars.STUDIO_CI_UBUNTU_LATEST || '"ubuntu-latest"', github.run_id)) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Syntax-check extension JS
+        run: |
+          set -e
+          for f in background.js content_script.js popup.js options.js sounds.js edge-build/*.js; do
+            node --check "$f"
+          done
+
+      - name: Run extension unit tests
+        run: node --test tests/*.test.cjs
+
+      - name: Run Go agent unit tests
+        working-directory: tools/agent
+        run: go test -v ./...
+
+      - name: Install web-ext & lint/build package
+        run: |
+          npm install -g web-ext
+          web-ext lint --source-dir=. --self-hosted
+          web-ext build --source-dir=. --overwrite-dest
+
+      - name: Optional Novita Cloud Sandbox verification
+        if: ${{ secrets.NOVITA_API_KEY != '' }}
+        env:
+          NOVITA_API_KEY: ${{ secrets.NOVITA_API_KEY }}
+        run: |
+          python3 -m pip install --quiet novita-sandbox==2.1.6
+          python3 tools/agent/scripts/novita_verify.py .

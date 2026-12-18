@@ -10,6 +10,7 @@ export default {
     'porting_to_chrome/**',
     'edge-build/**',       // separate legacy Edge source package
     'tests/**',            // source regression tests
+    'tools/**',            // local/scheduled feedback & verification agent
     'test-*.js',
     'images/**',          // README screenshots, not add-on assets
     'build',              // interactive bash build helper

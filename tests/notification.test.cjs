@@ -76,6 +76,17 @@ for (const [prefix, api] of [['', 'browser'], ['edge-build/', 'chrome']]) {
     gemini.elements.set('button.stop', {}); assert.equal(gemini.status().isGenerating, true);
   });
 
+  test(`${api}: ChatGPT icon-only aria-label Stop generating button is detected`, () => {
+    const gpt = content(`${prefix}content_script.js`, api, 'chatgpt.com');
+    gpt.elements.set('button[aria-label="Stop generating"], button[aria-label="Stop streaming"]', {});
+    assert.equal(gpt.status().isGenerating, true);
+    gpt.elements.clear();
+    gpt.elements.set('#composer-submit-button', { getAttribute: key => key === 'aria-label' ? 'Stop generating' : null });
+    assert.equal(gpt.status().isGenerating, true);
+    gpt.elements.clear();
+    assert.equal(gpt.status().isGenerating, false);
+  });
+
   test(`${api}: incoming fallback selectors and both Perplexity hosts are retained`, () => {
     const gpt = content(`${prefix}content_script.js`, api, 'chat.openai.com');
     gpt.lists.set('button', [{ textContent: 'Stop generating' }]); assert.equal(gpt.status().isGenerating, true);

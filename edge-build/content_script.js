@@ -55,16 +55,24 @@ function getSiteType() {
 function checkChatGPTTyping() {
   // Check using the composer-submit-button ID
   let submitButton = document.getElementById('composer-submit-button');
-
+  
   if (submitButton) {
-    const isStopButton = submitButton.getAttribute('data-testid') === 'stop-button' ||
-                         submitButton.getAttribute('aria-label') === 'Stop streaming';
+    const aria = submitButton.getAttribute('aria-label');
+    const isStopButton = submitButton.getAttribute('data-testid') === 'stop-button' || 
+                         aria === 'Stop streaming' ||
+                         aria === 'Stop generating';
     if (isStopButton) {
       return true;
     }
     return false;
   }
-
+  
+  // Check icon-only Stop buttons (current chatgpt.com UI uses aria-label="Stop generating" without composer-submit-button ID)
+  const stopByAria = document.querySelector('button[aria-label="Stop generating"], button[aria-label="Stop streaming"]');
+  if (stopByAria) {
+    return true;
+  }
+  
   // Fallback to old UI buttons
   let oldUIButtons = document.querySelectorAll("button.btn-neutral");
   if (!oldUIButtons || oldUIButtons.length === 0) {
@@ -77,13 +85,13 @@ function checkChatGPTTyping() {
       }
     }
   }
-
+  
   // Additional check for the newest UI version - look for the stop icon square
   const stopIcon = document.querySelector('button[data-testid="stop-button"]');
   if (stopIcon) {
     return true;
   }
-
+  
   // If we couldn't find any indicators, assume not typing
   return false;
 }
@@ -99,7 +107,7 @@ function checkClaudeTyping() {
     // If the stop button exists, Claude is typing
     return true;
   }
-
+  
   const legacyStopButton = document.querySelector('button[aria-label="Stop"]');
   if (legacyStopButton && legacyStopButton.offsetParent !== null) return true;
   if (document.querySelector('[data-test-render-type="streaming"]')) return true;
@@ -109,7 +117,7 @@ function checkClaudeTyping() {
   if (typingIndicator) {
     return true;
   }
-
+  
   // The absence of both the stop button and typing indicator means Claude is not typing
   return false;
 }
@@ -124,13 +132,13 @@ function checkGeminiTyping() {
   if (stopButtonByClass) {
     return true;
   }
-
+  
   // Fallback: look for buttons with an aria-label containing "top" and "esponse" (case-insensitive workaround for "Stop Response")
   const stopButtonByAria = document.querySelector('button[aria-label*="top"][aria-label*="esponse"]');
   if (stopButtonByAria) {
     return true;
   }
-
+  
   return false;
 }
 
@@ -164,7 +172,7 @@ let isGeneratingState = false;
 function checkAITypingStatus() {
   const siteType = getSiteType();
   let isGenerating = false;
-
+  
   if (siteType === 'chatgpt') {
     isGenerating = checkChatGPTTyping();
   } else if (siteType === 'claude') {
@@ -174,7 +182,7 @@ function checkAITypingStatus() {
   } else if (siteType === 'perplexity') {
     isGenerating = checkPerplexityTyping();
   }
-
+  
   // State transitions for local logging
   if (isGenerating !== isGeneratingState) {
     if (isGenerating && !isGeneratingState) {
@@ -184,7 +192,7 @@ function checkAITypingStatus() {
         responseTimeCounter++;
       }, 1000);
     }
-
+    
     if (!isGenerating && isGeneratingState) {
       if (timerInterval) {
         clearInterval(timerInterval);
@@ -194,7 +202,7 @@ function checkAITypingStatus() {
     }
     isGeneratingState = isGenerating;
   }
-
+  
   return { isGenerating, site: siteType };
 }
 

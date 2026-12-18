@@ -57,12 +57,20 @@ function checkChatGPTTyping() {
   let submitButton = document.getElementById('composer-submit-button');
   
   if (submitButton) {
+    const aria = submitButton.getAttribute('aria-label');
     const isStopButton = submitButton.getAttribute('data-testid') === 'stop-button' || 
-                         submitButton.getAttribute('aria-label') === 'Stop streaming';
+                         aria === 'Stop streaming' ||
+                         aria === 'Stop generating';
     if (isStopButton) {
       return true;
     }
     return false;
+  }
+  
+  // Check icon-only Stop buttons (current chatgpt.com UI uses aria-label="Stop generating" without composer-submit-button ID)
+  const stopByAria = document.querySelector('button[aria-label="Stop generating"], button[aria-label="Stop streaming"]');
+  if (stopByAria) {
+    return true;
   }
   
   // Fallback to old UI buttons
