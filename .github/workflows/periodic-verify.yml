@@ -51,9 +51,12 @@ jobs:
           web-ext build --source-dir=. --overwrite-dest
 
       - name: Optional Novita Cloud Sandbox verification
-        if: ${{ secrets.NOVITA_API_KEY != '' }}
         env:
           NOVITA_API_KEY: ${{ secrets.NOVITA_API_KEY }}
         run: |
+          if [ -z "$NOVITA_API_KEY" ]; then
+            echo "NOVITA_API_KEY is not configured; skipping."
+            exit 0
+          fi
           python3 -m pip install --quiet novita-sandbox==2.1.6
           python3 tools/agent/scripts/novita_verify.py .

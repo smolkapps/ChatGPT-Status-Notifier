@@ -3,7 +3,7 @@ name: CI
 # Default-branch quality gate. Runs on every push and pull request and MUST stay
 # green. It only lints and builds the add-on -- it never talks to AMO, so a
 # routine push can never flap red on an AMO version collision or credentials
-# problem. Publishing/signing lives in a separate, manually-gated workflow
+# problem. Publishing/signing lives in a separate workflow
 # (.github/workflows/publish.yml).
 on:
   push:

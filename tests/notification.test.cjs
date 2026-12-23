@@ -339,19 +339,19 @@ test('the Firefox build requires nothing beyond the 0.1.2 permissions', () => {
   }
 });
 
-test('both manifests retain current version and selectors; Firefox publication stays gated', () => {
+test('both manifests retain supported sites; publish workflow is wired to main', () => {
   for (const prefix of ['', 'edge-build/']) {
     const manifest = JSON.parse(source(`${prefix}manifest.json`));
     const optIn = prefix ? ['perplexity.ai', 'www.perplexity.ai'] : [];
     for (const host of ['chatgpt.com', 'chat.openai.com', 'chat.com', 'claude.ai', 'gemini.google.com', ...optIn]) {
       assert.ok(manifest.content_scripts[0].matches.includes(`https://${host}/*`));
     }
-    assert.equal(manifest.version, '2.0.0'); assert.ok(manifest.options_ui.page);
+    assert.ok(manifest.options_ui.page);
   }
   for (const file of ['background.js', 'content_script.js', 'popup.js', 'options.js']) {
     assert.equal(normalizeLines(source(`edge-build/${file}`)), normalizeLines(source(file).replaceAll('browser.', 'chrome.')), file);
   }
   const workflow = source('.github/workflows/publish.yml');
-  assert.match(workflow, /workflow_dispatch:/); assert.match(workflow, /tags:\s*\n\s*- 'v\*'/);
-  assert.doesNotMatch(workflow, /branches:\s*\n\s*- main/);
+  assert.match(workflow, /workflow_dispatch:/); assert.match(workflow, /push:\s*\n\s*branches:\s*\n\s*- main/);
+  assert.doesNotMatch(workflow, /tags:\s*\n\s*- 'v\*'/);
 });

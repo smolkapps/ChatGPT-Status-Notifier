@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "AI Chat Status Notifier",
-  "version": "2.0.0",
-  "description": "A Firefox add-on that lets you know when ChatGPT, Claude, Gemini, or Perplexity has finished typing. Don't forget to pin the addon to your toolbar to be able to see when it finishes typing!",
+  "version": "0.1.3",
+  "description": "A Firefox add-on that lets you know when ChatGPT, Claude, or Gemini has finished typing. Perplexity is optional. Pin the add-on to your toolbar to see when a response is ready.",
   "permissions": [
     "storage",
     "https://chat.openai.com/*",

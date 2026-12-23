@@ -1,6 +1,6 @@
 # Installation and source testing
 
-The reconciled Firefox source supports ChatGPT, Claude, Gemini and Perplexity. It retains the related source's version 2.0.0 and Gecko identifier. This merge does not represent a new store release.
+The Firefox source supports ChatGPT, Claude, Gemini and Perplexity. Perplexity is off by default and is turned on from the toolbar button. The Gecko identifier is unchanged. Merging to `main` can publish a new store release; see [Releasing](README.md#releasing).
 
 ## Firefox
 
@@ -12,11 +12,11 @@ For temporary source testing in a disposable profile:
 2. Click **Load Temporary Add-on** and select the root `manifest.json`.
 3. Pin the add-on to the toolbar and open a supported site.
 4. Send a response using the site's visible controls. The background script checks each participating tab. The global toolbar badge shows `…` while a response is generating and `!` for three seconds when one finishes. The completed tab's title briefly shows `(!)`.
-5. Use the popup's **Sound** checkbox or **Options** page to change the saved sound setting.
+5. Use the popup's **Sound** checkbox, or the add-on's preferences in `about:addons`, to change the saved sound setting. After turning on **Perplexity**, reload any Perplexity tab that was already open.
 
 Complex web apps may pause DOM rendering in entirely hidden tabs; background polling does not eliminate that provider limitation. It does not require focus or suppress completion alerts based on focus.
 
-Use `web-ext build --source-dir=. --overwrite-dest` to create a fresh ZIP in `web-ext-artifacts/`. Historical 0.0.5 archives remain in PR2 branch history; they do not contain the reconciled source and must not be used as current builds. Permanent Firefox installation requires a separately signed release.
+Use `web-ext build --source-dir=. --overwrite-dest` to create a fresh ZIP in `web-ext-artifacts/`. Historical 0.0.5 archives remain in PR2 branch history; they do not contain the reconciled source and must not be used as current builds. Permanent Firefox installation requires a signed release. The publish workflow creates one when a new version reaches `main`; see [Releasing](README.md#releasing).
 
 ## Legacy Edge source
 

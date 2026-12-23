@@ -1,27 +1,33 @@
 name: Publish Firefox Add-on
 
-# INTENTIONAL, GATED publishing to addons.mozilla.org. This never runs on a
-# routine push to main, so it cannot make the default branch flap red on an AMO
-# version collision or a credentials problem. It fires ONLY when:
-#   * a maintainer manually runs it (Actions tab -> "Run workflow"), or
-#   * a version tag matching v* is pushed (e.g. `git tag v0.1.3 && git push --tags`).
-#
-# AMO rejects re-using a version number, so bump `version` in manifest.json (and
-# tag to match) before publishing. The sign step is non-blocking: if AMO rejects
-# the submission the workflow surfaces the failure without hard-failing, so a
-# version collision or transient AMO error never turns this red for the branch.
+# AUTOMATIC RELEASE to addons.mozilla.org (AMO, listed channel). To release:
+# bump "version" in manifest.json, add a CHANGELOG.md section for that version,
+# and push to main. The job then:
+#   * does nothing (green) if the tag v<version> already exists on origin,
+#   * otherwise runs the tests and web-ext lint, builds the AMO release notes,
+#     signs and submits without waiting for review (--approval-timeout=0), and
+#   * pushes the tag v<version> at the submitted commit.
+# Nothing here may fail softly: a rejected upload fails the run. Tags are the
+# record of what was released.
+
 on:
-  workflow_dispatch:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+# One publish at a time, so two pushes cannot both see "tag missing".
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
-  sign:
-    name: Sign & submit to AMO (listed)
+  publish:
+    name: Test, sign & submit to AMO (listed)
+    if: github.repository == 'smolkapps/ChatGPT-Status-Notifier' && github.ref == 'refs/heads/main'
     runs-on: ${{ fromJSON(format(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '"ubuntu-latest"' || vars.STUDIO_CI_UBUNTU_LATEST || '["self-hosted","macOS","ARM64","studio-macos","studio-run-{0}"]', github.run_id)) }}
     steps:
       - name: Checkout repository
@@ -32,12 +38,33 @@ jobs:
         with:
           node-version: 'lts/*'
 
-      - name: Install web-ext
-        run: npm install -g web-ext
+      - name: Read manifest version and check for an existing release tag
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./manifest.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          REMOTE_TAG=$(git ls-remote --tags origin "refs/tags/v$VERSION")
+          if [ -n "$REMOTE_TAG" ]; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "v$VERSION already released; nothing to do"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "v$VERSION is not released yet; publishing"
+          fi
+
+      - name: Run tests
+        if: steps.version.outputs.release == 'true'
+        run: node --test tests/*.test.cjs
+
+      - name: Lint add-on (web-ext lint)
+        if: steps.version.outputs.release == 'true'
+        run: npx --yes web-ext@9.1.0 lint --source-dir=. --self-hosted
 
       # Fail fast with a clear message if the AMO JWT credentials are not
       # configured, instead of letting web-ext emit an opaque auth error.
       - name: Verify AMO credentials are present
+        if: steps.version.outputs.release == 'true'
         env:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
@@ -48,40 +75,32 @@ jobs:
           fi
           echo "AMO credentials present."
 
-      # Read the manifest version so it is visible in the run log. AMO will
-      # reject the upload if this version is already published, which is why the
-      # version must be bumped before tagging/publishing.
-      - name: Show manifest version
+      - name: Build AMO release notes from CHANGELOG.md
+        if: steps.version.outputs.release == 'true'
+        run: node tools/release-notes.mjs "$RUNNER_TEMP/amo-metadata.json"
+
+      # web-ext reads the credentials from WEB_EXT_API_KEY / WEB_EXT_API_SECRET
+      # (the env form of --api-key / --api-secret), so they never appear on the
+      # command line or in the process list.
+      - name: Sign and submit to AMO (listed, no review wait)
+        if: steps.version.outputs.release == 'true'
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
-          VERSION=$(node -p "require('./manifest.json').version")
-          echo "Publishing add-on version: $VERSION"
-          echo "If AMO rejects this as a duplicate, bump 'version' in manifest.json and retry."
+          npx --yes web-ext@9.1.0 sign \
+            --source-dir=. \
+            --channel=listed \
+            --approval-timeout=0 \
+            --amo-metadata="$RUNNER_TEMP/amo-metadata.json"
 
-      # Non-blocking: an AMO version collision or transient error is reported but
-      # does not hard-fail. The default branch never runs this job anyway; this
-      # guard is belt-and-suspenders per the publishing design.
-      - name: Build and sign add-on (AMO listed channel)
-        id: sign
-        continue-on-error: true
-        run: >
-          web-ext sign
-          --source-dir=.
-          --channel=listed
-          --api-key="${{ secrets.AMO_JWT_ISSUER }}"
-          --api-secret="${{ secrets.AMO_JWT_SECRET }}"
-
-      - name: Report sign outcome
+      # Runs only after the sign step succeeded, so a tag always means AMO
+      # accepted that commit.
+      - name: Tag the submitted commit
+        if: steps.version.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if [ "${{ steps.sign.outcome }}" != "success" ]; then
-            echo "::warning::web-ext sign did not succeed (outcome: ${{ steps.sign.outcome }}). Most common cause: the manifest version is already published on AMO -- bump it and retry. Also verify AMO_JWT_ISSUER / AMO_JWT_SECRET are valid."
-          else
-            echo "web-ext sign succeeded."
-          fi
-
-      - name: Upload signed artifact (if produced)
-        if: steps.sign.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: signed-xpi
-          path: web-ext-artifacts/*.xpi
-          if-no-files-found: warn
+          set -euo pipefail
+          git tag "v$VERSION"
+          git push origin "refs/tags/v$VERSION"
