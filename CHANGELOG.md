@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.3] - 2026-12-23
+
+### Fixed
+- ChatGPT: alerts work again with the current chatgpt.com.
+- Responses that take longer than 30 seconds now trigger the alert.
+- Claude: opening a menu no longer triggers a false alert.
+- The toolbar icon is easy to see in dark mode.
+
+### Changed
+- If a response finishes while you are in another tab, the "!" stays on the toolbar button and in the tab title until you open that chat. You no longer need sound on to notice it.
+- Fewer permissions: the add-on no longer asks for access to your browser tabs.
+
+### Added
+- Perplexity support. It is off by default; turn it on from the toolbar button.
+
 ## [0.0.4] - 2023-05-17
 
 ### Added

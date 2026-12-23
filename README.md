@@ -9,7 +9,7 @@ This repository hosts the code for the Firefox Addon, "AI Chat Status Notifier".
 
 ## Features
 
-- Real-time notification when ChatGPT, Claude, Gemini, or Perplexity finishes typing
+- Real-time notification when ChatGPT, Claude, Gemini, or Perplexity finishes typing (Perplexity is off by default; turn it on from the toolbar button)
 - Support for concurrent tabs (Note: Works best when the AI chatting is the actively-focused tab within its respective window, as complex web apps may suspend DOM rendering while entirely hidden)
 - Easy to use and lightweight
 - Maintains your privacy - no data is stored or transmitted
@@ -43,7 +43,25 @@ The generated ZIP is in `web-ext-artifacts/`. Load the root `manifest.json` usin
 
 ## Publishing via GitHub Actions
 
-Routine pushes and pull requests run lint, tests and packaging only. The separate AMO publishing workflow runs only by manual dispatch or a `v*` tag. Building or merging source does not publish a store update. Store submission requires separate release approval and an unused manifest version.
+The CI workflow runs lint, tests and packaging on every push and pull request. The publish workflow runs on every push to `main` and on manual dispatch. It submits to AMO only when the manifest version has no release tag yet. See [Releasing](#releasing).
+
+## Releasing
+
+Pushing to `main` releases the add-on when its manifest version is new. `.github/workflows/publish.yml` does the following:
+
+1. Reads `version` from `manifest.json`. If the tag `v<version>` already exists on `origin`, the run succeeds and does nothing.
+2. Runs the tests and `web-ext lint`.
+3. Builds the AMO release notes from the `CHANGELOG.md` section headed `## [<version>]`. A missing or empty section fails the run.
+4. Signs and submits the listed add-on to addons.mozilla.org without waiting for Mozilla's review. A rejected upload fails the run.
+5. Pushes the tag `v<version>` at the submitted commit.
+
+To release a version:
+
+1. Set `version` to the new number in `manifest.json` and in `edge-build/manifest.json`.
+2. Add a `## [<version>] - <date>` section at the top of `CHANGELOG.md`.
+3. Push to `main`.
+
+A push that does not change the version does nothing. Tags record what was released, so do not move or delete a tag to re-release. Use a new version number instead. The run needs the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`.
 
 ## Usage
 
@@ -59,7 +77,7 @@ After successfully installing the ChatGPT Status Notifier, follow these steps to
 
 The icon for the AI Chat Status Notifier should now appear in your toolbar, allowing you to see when an AI is typing.
 
-Once pinned, navigate to [ChatGPT](https://chatgpt.com/), [Claude](https://claude.ai/), or [Gemini](https://gemini.google.com/), or [Perplexity](https://www.perplexity.ai/). Whenever the AI finishes typing, you'll see via the addon icon in your toolbar.
+Once pinned, navigate to [ChatGPT](https://chatgpt.com/), [Claude](https://claude.ai/), or [Gemini](https://gemini.google.com/). To use [Perplexity](https://www.perplexity.ai/), turn it on from the toolbar button first; it is off by default. Whenever the AI finishes typing, you'll see via the addon icon in your toolbar.
 
 Remember to ensure that the addon is enabled in your Firefox Extensions settings for it to function correctly.
 
