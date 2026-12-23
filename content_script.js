@@ -3,34 +3,6 @@
 // License: MIT
 
 /**
- * Waits for a certain element to appear on the page before allowing code to execute.
- * @param {string} selector - The CSS selector of the element to wait for.
- * @param {number} timeout - Maximum time to wait in milliseconds (default: 10000)
- * @returns {Promise} - A promise that resolves when the element is found on the page, or rejects on timeout.
- */
-function waitFor(selector, timeout = 10000) {
-  return new Promise((resolve, reject) => {
-    const element = document.querySelector(selector);
-    if (element) {
-      resolve(element);
-      return;
-    }
-
-    const startTime = Date.now();
-    const intervalId = setInterval(() => {
-      const element = document.querySelector(selector);
-      if (element) {
-        clearInterval(intervalId);
-        resolve(element);
-      } else if (Date.now() - startTime >= timeout) {
-        clearInterval(intervalId);
-        reject(new Error(`Timeout waiting for element: ${selector}`));
-      }
-    }, 100);
-  });
-}
-
-/**
  * Determines which supported AI site is open.
  * @returns {string} - 'chatgpt', 'claude', 'gemini', 'perplexity', or 'unknown'
  */
@@ -110,16 +82,7 @@ function checkClaudeTyping() {
   
   const legacyStopButton = document.querySelector('button[aria-label="Stop"]');
   if (legacyStopButton && legacyStopButton.offsetParent !== null) return true;
-  if (document.querySelector('[data-test-render-type="streaming"]')) return true;
-
-  // As a secondary check, look for typing indicators
-  const typingIndicator = document.querySelector('div[data-state="open"]');
-  if (typingIndicator) {
-    return true;
-  }
-  
-  // The absence of both the stop button and typing indicator means Claude is not typing
-  return false;
+  return Boolean(document.querySelector('[data-test-render-type="streaming"]'));
 }
 
 /**
@@ -222,28 +185,39 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('click', (e) => {
-  const target = e.target.closest('button') || e.target.closest('[role="button"]');
+  const target = e.target.closest('button, [role="button"], [role="menuitem"]');
   if (target) {
     handleUserAction();
   }
 });
 
-let originalTitle = document.title;
-let titleExclamationTimeout = null;
+// The "(!) " title mark. Sites rename their tabs, so keep the mark on whatever
+// the current title is until the background says the tab has been seen.
+const TITLE_MARK = "(!) ";
+let titleObserver = null;
+
+function addTitleMark() {
+  if (!document.title.startsWith(TITLE_MARK)) {
+    document.title = TITLE_MARK + document.title;
+  }
+}
 
 browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "checkStatus") {
     return Promise.resolve(checkAITypingStatus());
   } else if (message.type === "showTitleExclamation") {
-    // Save the original title just in case it changed since page load
-    if (!document.title.startsWith("(!) ")) {
-      originalTitle = document.title;
-      document.title = "(!) " + originalTitle;
+    addTitleMark();
+    if (!titleObserver) {
+      titleObserver = new MutationObserver(addTitleMark);
+      titleObserver.observe(document.head || document.documentElement, { childList: true, subtree: true, characterData: true });
     }
   } else if (message.type === "hideTitleExclamation") {
-    // Restore the title explicitly, removing the exactly matched (!)
-    if (document.title.startsWith("(!) ")) {
-      document.title = document.title.substring(4);
+    if (titleObserver) {
+      titleObserver.disconnect();
+      titleObserver = null;
+    }
+    if (document.title.startsWith(TITLE_MARK)) {
+      document.title = document.title.substring(TITLE_MARK.length);
     }
   }
 });

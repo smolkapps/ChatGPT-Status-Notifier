@@ -11,9 +11,16 @@ const source = file => process.env.NOTIFIER_SOURCE_REF
 
 function content(file, apiName, hostname) {
   const elements = new Map(), lists = new Map(), events = new Map(), sent = [];
-  let listener;
+  let listener, title = 'Fixture chat', titleWrites = 0;
+  const observers = new Set();
   const document = {
-    title: 'Fixture chat',
+    head: {},
+    get title() { return title; },
+    set title(value) {
+      assert.ok(++titleWrites < 50, 'title observer must not loop');
+      title = value;
+      for (const notify of [...observers]) notify();
+    },
     getElementById: id => elements.get(`#${id}`),
     querySelector: selector => elements.get(selector),
     querySelectorAll: selector => lists.get(selector) || [],
@@ -22,26 +29,47 @@ function content(file, apiName, hostname) {
   const context = vm.createContext({
     window: { location: { hostname, href: `https://${hostname}/` } }, document,
     console: { log() {}, warn() {} }, setInterval() { return 1; }, clearInterval() {},
+    MutationObserver: class {
+      constructor(callback) { this.callback = callback; }
+      observe() { observers.add(this.callback); }
+      disconnect() { observers.delete(this.callback); }
+    },
     [apiName]: { runtime: {
       sendMessage: message => { sent.push(message); return Promise.resolve(); },
       onMessage: { addListener: fn => { listener = fn; } },
     } },
   });
   vm.runInContext(source(file), context);
-  return { elements, lists, document, events, sent,
+  return { elements, lists, document, events, sent, observers,
     status: () => vm.runInContext('checkAITypingStatus()', context),
     receive: message => listener(message),
   };
 }
 
-function background(file, apiName, sound = true) {
-  let receive, remove, install, next = 0, sounds = 0;
+function background(file, apiName, sound = true, { granted = false, contentScripts = true } = {}) {
+  let receive, remove, install, activate, focus, added, removed, next = 0, sounds = 0;
+  // Tabs are being looked at unless a test says otherwise.
+  const views = new Map(), focused = new Map(), registered = [];
+  const view = id => views.get(id) || { active: true, windowId: 1 };
   const intervals = new Map(), timeouts = new Map(), responses = new Map();
   const badges = [], colors = [], sent = [], writes = [];
   const api = {
     runtime: { onMessage: { addListener: fn => { receive = fn; } }, onInstalled: { addListener: fn => { install = fn; } } },
+    windows: {
+      WINDOW_ID_NONE: -1,
+      onFocusChanged: { addListener: fn => { focus = fn; } },
+      get: async id => ({ id, focused: focused.get(id) ?? true }),
+    },
+    permissions: {
+      contains: async () => granted,
+      onAdded: { addListener: fn => { added = fn; } },
+      onRemoved: { addListener: fn => { removed = fn; } },
+    },
     tabs: {
       onRemoved: { addListener: fn => { remove = fn; } },
+      onActivated: { addListener: fn => { activate = fn; } },
+      get: async id => ({ id, ...view(id) }),
+      query: async ({ windowId }) => [...views].filter(([, tab]) => tab.active && tab.windowId === windowId).map(([id, tab]) => ({ id, ...tab })),
       sendMessage: (id, message) => {
         sent.push({ id, message });
         if (message.type !== 'checkStatus') return Promise.resolve();
@@ -52,13 +80,27 @@ function background(file, apiName, sound = true) {
     storage: { local: { get: async () => ({ playSound: sound }), set: value => writes.push(value) } },
     browserAction: { setBadgeText: value => badges.push(value.text), setBadgeBackgroundColor: value => colors.push(value.color) },
   };
+  if (contentScripts) {
+    api.contentScripts = { register: async options => {
+      const script = { options, active: true, unregister: async () => { script.active = false; } };
+      registered.push(script);
+      return script;
+    } };
+  }
   vm.runInNewContext(source(file), {
     [apiName]: api, console: { log() {}, error() {} },
     setInterval: fn => { intervals.set(++next, fn); return next; }, clearInterval: id => intervals.delete(id),
     setTimeout: (fn, ms) => { timeouts.set(++next, { fn, ms }); return next; }, clearTimeout: id => timeouts.delete(id),
     Audio: function () { this.play = async () => { sounds++; }; },
   });
-  return { badges, colors, sent, writes, intervals, timeouts, responses,
+  return { badges, colors, sent, writes, intervals, timeouts, responses, registered,
+    tab(id, active, windowId = 1) { views.set(id, { active, windowId }); },
+    blur(windowId) { focused.set(windowId, false); },
+    async activate(id) { views.set(id, { ...view(id), active: true }); activate({ tabId: id, windowId: view(id).windowId }); await flush(); },
+    async focus(windowId) { if (windowId !== -1) focused.set(windowId, true); focus(windowId); await flush(); },
+    async grant(value) { granted = value; (value ? added : removed)({}); await flush(); },
+    async finish(id) { this.start(id); responses.set(id, true); await this.tick(); responses.set(id, false); await this.tick(); },
+    titles: id => sent.filter(value => value.id === id && value.message.type.endsWith('TitleExclamation')).map(value => value.message.type),
     start(id) { receive({ type: 'startObserving', site: id === 2 ? 'claude' : 'chatgpt' }, { tab: { id } }); },
     remove(id) { remove(id); }, install(reason) { install({ reason }); }, sounds: () => sounds,
     async tick() { for (const fn of [...intervals.values()]) fn(); await flush(); },
@@ -152,10 +194,156 @@ for (const [prefix, api] of [['', 'browser'], ['edge-build/', 'chrome']]) {
   });
 }
 
+function popup(file, apiName, { optional = ['https://perplexity.ai/*', 'https://www.perplexity.ai/*'], granted = false, accept = true } = {}) {
+  const nodes = new Map(), requests = [];
+  const node = () => {
+    const listeners = {};
+    return { checked: false, hidden: true, classList: { add() {}, remove() {} },
+      addEventListener: (name, fn) => { listeners[name] = fn; }, fire: (name, event) => listeners[name](event) };
+  };
+  const document = {
+    getElementById: id => { if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); },
+    querySelector: selector => document.getElementById(selector.slice(1)),
+  };
+  const api = {
+    runtime: { getManifest: () => ({ optional_permissions: optional }) },
+    storage: { local: { get: async () => ({ playSound: true }), set() {} } },
+    permissions: {
+      contains: async () => granted,
+      request: async value => { requests.push(['request', value.origins]); granted = accept; return accept; },
+      remove: async value => { requests.push(['remove', value.origins]); granted = false; return true; },
+    },
+  };
+  vm.runInNewContext(source(file), { [apiName]: api, document, console: { log() {}, error() {} } });
+  return { requests, row: () => document.getElementById('perplexityRow'), box: () => document.getElementById('perplexityCheckbox') };
+}
+
+for (const [prefix, api] of [['', 'browser'], ['edge-build/', 'chrome']]) {
+  test(`${api}: a response finishing in a background tab stays announced until viewed`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.tab(1, false); await bg.finish(1);
+    bg.expire(1000); bg.expire(3000); await flush();
+    assert.equal(bg.badges.at(-1), '!');
+    assert.deepEqual(bg.titles(1), ['showTitleExclamation']);
+    assert.equal(bg.sounds(), 1);
+    await bg.activate(1);
+    assert.equal(bg.badges.at(-1), '');
+    assert.deepEqual(bg.titles(1), ['showTitleExclamation', 'hideTitleExclamation']);
+    assert.equal(bg.sounds(), 1);
+  });
+
+  test(`${api}: an active tab in an unfocused window is unseen until that window is focused`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.tab(1, true, 7); bg.blur(7); await bg.finish(1);
+    bg.expire(1000); bg.expire(3000); assert.equal(bg.badges.at(-1), '!');
+    await bg.focus(-1); assert.equal(bg.badges.at(-1), '!');
+    await bg.focus(7); assert.equal(bg.badges.at(-1), '');
+    assert.equal(bg.titles(1).at(-1), 'hideTitleExclamation');
+  });
+
+  test(`${api}: viewing or closing one unseen tab leaves the others announced`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.tab(1, false); bg.tab(2, false); bg.tab(3, false);
+    await bg.finish(1); await bg.finish(2); await bg.finish(3);
+    await bg.activate(1); assert.equal(bg.badges.at(-1), '!');
+    bg.remove(2); assert.equal(bg.badges.at(-1), '!');
+    bg.remove(3); assert.equal(bg.badges.at(-1), '');
+  });
+
+  test(`${api}: an unseen response outranks generating, which returns once viewed`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.tab(1, false); await bg.finish(1);
+    bg.start(2); bg.responses.set(2, true); await bg.tick();
+    assert.equal(bg.badges.at(-1), '!');
+    await bg.activate(1); assert.equal(bg.badges.at(-1), '…');
+  });
+
+  test(`${api}: a click that starts nothing after a completed response stops polling`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    await bg.finish(1);
+    bg.start(1); for (let i = 0; i < 121; i++) await bg.tick();
+    assert.equal(bg.intervals.size, 0);
+  });
+
+  test(`${api}: a click while generating does not lose the completion`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.start(1); bg.responses.set(1, true); await bg.tick();
+    bg.start(1); bg.responses.set(1, false); await bg.tick();
+    assert.equal(bg.sounds(), 1);
+  });
+
+  test(`${api}: the title prefix survives a site rename and restores the new title`, () => {
+    const page = content(`${prefix}content_script.js`, api, 'chatgpt.com');
+    page.receive({ type: 'showTitleExclamation' });
+    page.document.title = 'Named by the site';
+    assert.equal(page.document.title, '(!) Named by the site');
+    page.receive({ type: 'showTitleExclamation' });
+    assert.equal(page.observers.size, 1);
+    page.receive({ type: 'hideTitleExclamation' });
+    assert.equal(page.document.title, 'Named by the site');
+    assert.equal(page.observers.size, 0);
+  });
+
+  test(`${api}: an open menu or dialog on Claude is not a response`, () => {
+    const claude = content(`${prefix}content_script.js`, api, 'claude.ai');
+    claude.elements.set('div[data-state="open"]', {});
+    assert.equal(claude.status().isGenerating, false);
+  });
+
+  test(`${api}: choosing a menu item such as Retry starts observing`, () => {
+    const page = content(`${prefix}content_script.js`, api, 'claude.ai');
+    page.events.get('click')({ target: { closest: selector => selector.includes('[role="menuitem"]') ? {} : null } });
+    assert.equal(page.sent[0]?.type, 'startObserving');
+  });
+}
+
+test('Perplexity content script registration follows the optional permission', async () => {
+  const bg = background('background.js', 'browser');
+  await flush(); assert.equal(bg.registered.length, 0);
+  await bg.grant(true); await bg.grant(true);
+  assert.equal(bg.registered.length, 1);
+  assert.deepEqual([...bg.registered[0].options.matches], ['https://perplexity.ai/*', 'https://www.perplexity.ai/*']);
+  assert.equal(bg.registered[0].options.js[0].file, 'content_script.js');
+  await bg.grant(false); assert.equal(bg.registered[0].active, false);
+  await bg.grant(true); assert.equal(bg.registered.length, 2);
+
+  const restarted = background('background.js', 'browser', true, { granted: true });
+  await flush(); assert.equal(restarted.registered.length, 1);
+  assert.doesNotThrow(() => background('edge-build/background.js', 'chrome', true, { granted: true, contentScripts: false }));
+});
+
+test('popup Perplexity checkbox reflects and changes the real permission', async () => {
+  const on = popup('popup.js', 'browser', { granted: true });
+  await flush(); assert.equal(on.row().hidden, false); assert.equal(on.box().checked, true);
+  on.box().checked = false; on.box().fire('change', { target: on.box() });
+  assert.equal(on.requests[0][0], 'remove'); await flush(); assert.equal(on.box().checked, false);
+
+  const declined = popup('popup.js', 'browser', { accept: false });
+  await flush(); declined.box().checked = true; declined.box().fire('change', { target: declined.box() });
+  assert.equal(declined.requests[0]?.[0], 'request', 'request must happen inside the user gesture');
+  assert.deepEqual([...declined.requests[0][1]], ['https://perplexity.ai/*', 'https://www.perplexity.ai/*']);
+  await flush(); assert.equal(declined.box().checked, false);
+
+  const legacy = popup('edge-build/popup.js', 'chrome', { optional: [] });
+  await flush(); assert.equal(legacy.row().hidden, true);
+});
+
+test('the Firefox build requires nothing beyond the 0.1.2 permissions', () => {
+  const manifest = JSON.parse(source('manifest.json'));
+  const hosts = ['chat.openai.com', 'chatgpt.com', 'chat.com', 'claude.ai', 'gemini.google.com'].map(host => `https://${host}/*`);
+  assert.deepEqual([...manifest.permissions].sort(), ['storage', ...hosts].sort());
+  assert.deepEqual([...manifest.content_scripts[0].matches].sort(), [...hosts].sort());
+  assert.deepEqual(manifest.optional_permissions, ['https://perplexity.ai/*', 'https://www.perplexity.ai/*']);
+  for (const prefix of ['', 'edge-build/']) {
+    assert.equal(JSON.parse(source(`${prefix}manifest.json`)).background.persistent, true);
+  }
+});
+
 test('both manifests retain current version and selectors; Firefox publication stays gated', () => {
   for (const prefix of ['', 'edge-build/']) {
     const manifest = JSON.parse(source(`${prefix}manifest.json`));
-    for (const host of ['chatgpt.com', 'chat.openai.com', 'chat.com', 'claude.ai', 'gemini.google.com', 'perplexity.ai', 'www.perplexity.ai']) {
+    const optIn = prefix ? ['perplexity.ai', 'www.perplexity.ai'] : [];
+    for (const host of ['chatgpt.com', 'chat.openai.com', 'chat.com', 'claude.ai', 'gemini.google.com', ...optIn]) {
       assert.ok(manifest.content_scripts[0].matches.includes(`https://${host}/*`));
     }
     assert.equal(manifest.version, '2.0.0'); assert.ok(manifest.options_ui.page);

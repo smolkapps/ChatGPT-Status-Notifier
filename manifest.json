@@ -4,14 +4,14 @@
   "version": "2.0.0",
   "description": "A Firefox add-on that lets you know when ChatGPT, Claude, Gemini, or Perplexity has finished typing. Don't forget to pin the addon to your toolbar to be able to see when it finishes typing!",
   "permissions": [
-    "tabs",
     "storage",
-    "activeTab",
     "https://chat.openai.com/*",
     "https://chatgpt.com/*",
     "https://chat.com/*",
     "https://claude.ai/*",
-    "https://gemini.google.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "optional_permissions": [
     "https://perplexity.ai/*",
     "https://www.perplexity.ai/*"
   ],
@@ -22,9 +22,7 @@
         "https://chatgpt.com/*",
         "https://chat.com/*",
         "https://claude.ai/*",
-        "https://gemini.google.com/*",
-        "https://perplexity.ai/*",
-        "https://www.perplexity.ai/*"
+        "https://gemini.google.com/*"
       ],
       "js": [
         "content_script.js"
@@ -35,7 +33,7 @@
     "scripts": [
       "background.js"
     ],
-    "persistent": false
+    "persistent": true
   },
   "icons": {
     "48": "icons/icon48.png",
@@ -64,11 +62,8 @@
     "default_icon": {
       "48": "icons/icon48.png"
     },
-    "default_title": "Is ChatGPT Typing?"
+    "default_title": "AI Chat Status Notifier"
   },
-  "web_accessible_resources": [
-    "content_script.js"
-  ],
   "developer": {
     "name": "Smolk LLC",
     "url": "https://www.smolkin.org/addons/ChatGPT-Status-Notifier.html"

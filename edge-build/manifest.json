@@ -4,9 +4,7 @@
   "version": "2.0.0",
   "description": "Legacy Manifest V2 Edge build of AI Chat Status Notifier.",
   "permissions": [
-    "tabs",
     "storage",
-    "activeTab",
     "https://chat.openai.com/*",
     "https://chatgpt.com/*",
     "https://chat.com/*",
@@ -35,7 +33,7 @@
     "scripts": [
       "background.js"
     ],
-    "persistent": false
+    "persistent": true
   },
   "icons": {
     "48": "icons/icon48.png",
@@ -48,9 +46,6 @@
     },
     "default_title": "AI Chat Status Notifier"
   },
-  "web_accessible_resources": [
-    "content_script.js"
-  ],
   "author": "Smolk LLC",
   "options_ui": {
     "page": "options.html",

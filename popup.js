@@ -1,8 +1,3 @@
-// When the options button is clicked, open the options page
-document.querySelector('#optionsButton').addEventListener('click', () => {
-  browser.runtime.openOptionsPage();
-});
-
 // When the popup page is loaded, populate the checkbox with the current setting
 browser.storage.local.get('playSound').then((result) => {
   document.querySelector('#soundCheckbox').checked = result.playSound;
@@ -12,6 +7,26 @@ browser.storage.local.get('playSound').then((result) => {
 document.querySelector('#soundCheckbox').addEventListener('change', (event) => {
   browser.storage.local.set({ playSound: event.target.checked });
 });
+
+// Perplexity is an optional permission. The legacy Edge manifest requires the
+// hosts instead, so the checkbox stays hidden there.
+const PERPLEXITY = { origins: ['https://perplexity.ai/*', 'https://www.perplexity.ai/*'] };
+
+if ((browser.runtime.getManifest().optional_permissions || []).includes(PERPLEXITY.origins[0])) {
+  const checkbox = document.querySelector('#perplexityCheckbox');
+  const showPermission = () => browser.permissions.contains(PERPLEXITY).then((granted) => {
+    checkbox.checked = granted;
+  });
+  document.querySelector('#perplexityRow').hidden = false;
+  showPermission();
+  checkbox.addEventListener('change', () => {
+    // Firefox only allows request() directly inside the user gesture.
+    const change = checkbox.checked
+      ? browser.permissions.request(PERPLEXITY)
+      : browser.permissions.remove(PERPLEXITY);
+    change.then(showPermission, showPermission);
+  });
+}
 
 // Feedback Logic
 const btnYes = document.getElementById('btnYes');
