@@ -68,3 +68,13 @@ Changes: `tools/build-icons.sh` generates toolbar icons at 16/32/64px with a sol
 Validation: 19/19 Node tests; web-ext 9.1.0 lint 0 errors/notices/warnings. Built package in headless Firefox: dark, light and system-dark themes plus `about:addons` screenshots inspected; local fixture 5s response shows "…" then "!" for 3s; a 45s response also notified (run before the icon change; scripts unchanged). Live signed-out chatgpt.com: new package showed "…" then "!"; 0.1.2 showed nothing for the same prompt. Not run: Edge/Chrome, physical displays, audible playback, live Claude/Gemini/Perplexity.
 
 Next: push, then publish 2.0.0 through the gated `v*` tag workflow. Users stay on the broken 0.1.2 until then. Close issue #1 after the release.
+
+## 2026-12-23 — 0.1.3 extension changes: alert until seen
+
+Goal: tell the user when a response has finished, including when they are on another tab with sound off.
+
+Changes: the "!" badge and "(!) " title mark stay until the tab is viewed (they still clear after 3s/1s if it is already being watched); persistent background; Claude's open menus no longer count as generating; menu items such as Retry are noticed; a click that starts nothing no longer polls forever; Perplexity is an optional permission with a popup checkbox in the Firefox build; unused permissions, resources, code, `sounds.js` and the popup Options button removed. Version untouched. README, INSTALLATION and CHANGELOG are handled separately.
+
+Validation: 40/40 Node tests (new ones failed first); web-ext 9.1.0 lint 0 errors/notices/warnings; go vet and go test pass; the agent's popup/options smoke passes in real Firefox. Built package in headless Firefox against local copies of the sites: a 45s response in a background tab kept badge and title through a site rename until the tab was selected; two unseen tabs, closing a tab and focusing a second window behaved as intended; the popup checkbox raised Firefox's permission prompt, and Perplexity was detected only while the permission was held. Popup checked in light and dark. Not run: live provider sites, audible playback, Edge/Chrome, an upgrade from the published build.
+
+Known limit: a Perplexity tab already open when the permission is granted needs a reload.
