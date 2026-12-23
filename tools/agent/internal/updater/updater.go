@@ -216,7 +216,7 @@ func invokeCoderAgent(ctx context.Context, coder config.CoderConfig, workDir, pr
 
 func verifyWorktree(ctx context.Context, wtDir string) (string, error) {
 	var all bytes.Buffer
-	for _, rel := range []string{"background.js", "content_script.js", "popup.js", "options.js", "sounds.js"} {
+	for _, rel := range []string{"background.js", "content_script.js", "popup.js", "options.js"} {
 		full := filepath.Join(wtDir, rel)
 		if _, err := os.Stat(full); err != nil {
 			continue

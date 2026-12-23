@@ -33,7 +33,7 @@ jobs:
       - name: Syntax-check extension JS
         run: |
           set -e
-          for f in background.js content_script.js popup.js options.js sounds.js edge-build/*.js; do
+          for f in background.js content_script.js popup.js options.js edge-build/*.js; do
             node --check "$f"
           done
 

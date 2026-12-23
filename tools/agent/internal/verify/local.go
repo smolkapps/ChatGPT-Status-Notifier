@@ -17,7 +17,7 @@ func RunLocalChecks(ctx context.Context, repoDir string) []StepResult {
 
 	// 1. JS syntax check across root + edge-build.
 	results = append(results, runStep("js-syntax", func() (Status, string) {
-		files := []string{"background.js", "content_script.js", "popup.js", "options.js", "sounds.js"}
+		files := []string{"background.js", "content_script.js", "popup.js", "options.js"}
 		edgeMatches, _ := filepath.Glob(filepath.Join(repoDir, "edge-build", "*.js"))
 		var checked []string
 		for _, f := range files {

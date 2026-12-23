@@ -44,7 +44,7 @@ jobs:
       - name: Syntax-check JavaScript
         run: |
           set -e
-          for f in background.js content_script.js popup.js options.js sounds.js edge-build/*.js; do
+          for f in background.js content_script.js popup.js options.js edge-build/*.js; do
             echo "checking $f"
             node --check "$f"
           done

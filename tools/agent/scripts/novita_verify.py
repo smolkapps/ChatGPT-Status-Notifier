@@ -24,7 +24,6 @@ UPLOAD_FILES = [
     "popup.js",
     "options.html",
     "options.js",
-    "sounds.js",
     "web-ext-config.mjs",
     "test-button-logic.js",
     ".github/workflows/publish.yml",
@@ -123,7 +122,7 @@ def main() -> int:
         steps.append(run_step(
             sbx,
             "novita-js-syntax",
-            "set -e; cd /tmp/ext && for f in background.js content_script.js popup.js options.js edge-build/*.js; do node --check \"$f\"; done && node --input-type=module --check < sounds.js && echo OK",
+            "set -e; cd /tmp/ext && for f in background.js content_script.js popup.js options.js edge-build/*.js; do node --check \"$f\"; done && echo OK",
             timeout=60,
         ))
         steps.append(run_step(
