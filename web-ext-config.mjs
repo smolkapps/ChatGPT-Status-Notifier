@@ -1,5 +1,5 @@
 // Shared web-ext configuration used by both the CI (lint + build) job and the
-// gated publish/sign job. Keeping the ignore list in one place guarantees the
+// publish job. Keeping the ignore list in one place guarantees the
 // artifact that CI lints/builds is identical to the one that gets signed.
 export default {
   // Files that are NOT part of the shipped Firefox add-on. These are repo

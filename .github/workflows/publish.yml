@@ -33,6 +33,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
       - name: Read manifest version and check for an existing release tag
         id: version
         run: |
@@ -47,12 +52,6 @@ jobs:
             echo "release=true" >> "$GITHUB_OUTPUT"
             echo "v$VERSION is not released yet; publishing"
           fi
-
-      - name: Setup Node.js
-        if: steps.version.outputs.release == 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: 'lts/*'
 
       - name: Run tests
         if: steps.version.outputs.release == 'true'

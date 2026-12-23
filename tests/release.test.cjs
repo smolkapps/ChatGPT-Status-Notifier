@@ -46,9 +46,11 @@ test('release-notes: current version has notes equal to its CHANGELOG section', 
   const version = JSON.parse(read('manifest.json')).version;
   // Everything after the heading line, up to the next level-2 heading.
   const expected = read('CHANGELOG.md').split(`## [${version}]`)[1].split('\n').slice(1).join('\n').split('\n## ')[0].trim();
+  const plain = text => text.replace(/^### (.+)$/gm, '**$1**');
   assert.deepEqual(Object.keys(notes), ['en-US']);
   assert.ok(notes['en-US'].length > 0);
-  assert.equal(notes['en-US'], expected);
+  assert.equal(notes['en-US'], plain(expected));
+  assert.doesNotMatch(notes['en-US'], /^#/m, 'AMO strips Markdown headings');
 });
 
 test('release-notes: a missing or empty section fails and writes nothing', () => {
@@ -100,11 +102,12 @@ test('no step is continue-on-error, so a rejected upload fails the job', () => {
   assert.doesNotMatch(workflow, /continue-on-error:/);
 });
 
-test('tag check runs right after checkout and gates every later step on release == true', () => {
+test('tag check runs before any release work and gates every later step on release == true', () => {
   const all = steps();
   assert.match(all[0], /uses: actions\/checkout@v4/);
-  assert.match(all[1], /id: version/);
-  for (const step of all.slice(2)) {
+  assert.match(all[1], /uses: actions\/setup-node@v4/); // the check itself runs node
+  assert.match(all[2], /id: version/);
+  for (const step of all.slice(3)) {
     assert.equal(ifOf(step), "steps.version.outputs.release == 'true'", step.split('\n')[0]);
   }
 });

@@ -35,7 +35,8 @@ if (start === -1) fail(`CHANGELOG.md has no section for ${version} (expected a l
 let end = lines.findIndex((line, i) => i > start && line.startsWith('## '));
 if (end === -1) end = lines.length;
 
-const notes = lines.slice(start + 1, end).join('\n').trim();
+// AMO renders Markdown here but strips heading tags, so "### Fixed" becomes bold.
+const notes = lines.slice(start + 1, end).join('\n').replace(/^### (.+)$/gm, '**$1**').trim();
 if (notes === '') fail(`the CHANGELOG.md section for ${version} is empty`);
 
 writeFileSync(outputPath, `${JSON.stringify({ version: { release_notes: { 'en-US': notes } } }, null, 2)}\n`);
