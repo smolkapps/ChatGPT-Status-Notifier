@@ -19,6 +19,7 @@ export default {
     '*.md',               // README / CHANGELOG
     '.github/**',
     'icons/*.svg',        // design sources; only the rasterized PNGs ship
+    'icons/source_glyph.png', // input to tools/build-icons.sh
   ],
   build: {
     overwriteDest: true,

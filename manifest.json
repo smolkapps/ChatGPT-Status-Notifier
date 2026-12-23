@@ -46,14 +46,19 @@
     "default_popup": "popup.html",
     "theme_icons": [
       {
-        "light": "icons/icon48_white.png",
-        "dark": "icons/icon48.png",
-        "size": 48
+        "light": "icons/toolbar_light_16.png",
+        "dark": "icons/toolbar_dark_16.png",
+        "size": 16
       },
       {
-        "light": "icons/icon128_white.png",
-        "dark": "icons/icon128.png",
-        "size": 128
+        "light": "icons/toolbar_light_32.png",
+        "dark": "icons/toolbar_dark_32.png",
+        "size": 32
+      },
+      {
+        "light": "icons/toolbar_light_64.png",
+        "dark": "icons/toolbar_dark_64.png",
+        "size": 64
       }
     ],
     "default_icon": {

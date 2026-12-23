@@ -54,3 +54,17 @@ Validation:
 Next steps:
 - Optionally point `verify.firefox_profile` in `~/.config/status-notifier-agent/config.json` to a dedicated Firefox test profile signed into Claude and Perplexity to cover those two auth-gated sites live as well.
 - Push `main` to `origin` (`smolkapps/ChatGPT-Status-Notifier`) and, when ready to ship the live ChatGPT fix to Firefox users, bump `manifest.json` version and tag `v*` to trigger `.github/workflows/publish.yml`.
+
+## 2026-12-23 — Issue #1: dark mode visibility and "didn't work at all"
+
+Goal: determine whether issue #1 still applies, and fix what remains.
+
+Findings, measured in real Firefox 159 with the published 0.1.0 and 0.1.2 packages:
+- The report (2025-11-04) was against 0.1.0, which had only a black toolbar icon. 0.1.2 added a white variant and Firefox selects it correctly, but its hairline strokes fade at 16px: 17% of the slot reached 3:1 contrast on a dark toolbar. `about:addons` still showed black on near-black.
+- "Didn't work at all" still applies to the published version. 0.1.2 does not recognise ChatGPT's current "Stop generating" button, so it never reacts. With the older markup its "!" badge was not observed, and its event page stopped at 30s. Unreleased 2.0.0 source already fixes detection, badge visibility and long responses.
+
+Changes: `tools/build-icons.sh` generates toolbar icons at 16/32/64px with a solid bubble and heavier knot (46-48% of the slot at 3:1), and puts the general icon on a light tile for places that cannot switch by theme (`about:addons`, Edge). `tests/icons.test.cjs` measures contrast at 16px and failed before the change.
+
+Validation: 19/19 Node tests; web-ext 9.1.0 lint 0 errors/notices/warnings. Built package in headless Firefox: dark, light and system-dark themes plus `about:addons` screenshots inspected; local fixture 5s response shows "…" then "!" for 3s; a 45s response also notified (run before the icon change; scripts unchanged). Live signed-out chatgpt.com: new package showed "…" then "!"; 0.1.2 showed nothing for the same prompt. Not run: Edge/Chrome, physical displays, audible playback, live Claude/Gemini/Perplexity.
+
+Next: push, then publish 2.0.0 through the gated `v*` tag workflow. Users stay on the broken 0.1.2 until then. Close issue #1 after the release.
