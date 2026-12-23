@@ -47,9 +47,9 @@ function content(file, apiName, hostname) {
 }
 
 function background(file, apiName, sound = true, { granted = false, contentScripts = true } = {}) {
-  let receive, remove, install, activate, focus, added, removed, next = 0, sounds = 0;
+  let receive, remove, install, activate, focus, updated, added, removed, next = 0, sounds = 0;
   // Tabs are being looked at unless a test says otherwise.
-  const views = new Map(), focused = new Map(), registered = [];
+  const views = new Map(), focused = new Map(), registered = [], injected = [], openTabs = [];
   const view = id => views.get(id) || { active: true, windowId: 1 };
   const intervals = new Map(), timeouts = new Map(), responses = new Map();
   const badges = [], colors = [], sent = [], writes = [];
@@ -68,8 +68,10 @@ function background(file, apiName, sound = true, { granted = false, contentScrip
     tabs: {
       onRemoved: { addListener: fn => { remove = fn; } },
       onActivated: { addListener: fn => { activate = fn; } },
+      onUpdated: { addListener: fn => { updated = fn; } },
+      executeScript: async (id, { file }) => { injected.push([id, file]); },
       get: async id => ({ id, ...view(id) }),
-      query: async ({ windowId }) => [...views].filter(([, tab]) => tab.active && tab.windowId === windowId).map(([id, tab]) => ({ id, ...tab })),
+      query: async ({ windowId, url }) => url ? openTabs : [...views].filter(([, tab]) => tab.active && tab.windowId === windowId).map(([id, tab]) => ({ id, ...tab })),
       sendMessage: (id, message) => {
         sent.push({ id, message });
         if (message.type !== 'checkStatus') return Promise.resolve();
@@ -93,7 +95,9 @@ function background(file, apiName, sound = true, { granted = false, contentScrip
     setTimeout: (fn, ms) => { timeouts.set(++next, { fn, ms }); return next; }, clearTimeout: id => timeouts.delete(id),
     Audio: function () { this.play = async () => { sounds++; }; },
   });
-  return { badges, colors, sent, writes, intervals, timeouts, responses, registered,
+  return { badges, colors, sent, writes, intervals, timeouts, responses, registered, injected, openTabs,
+    update(id, status) { updated(id, { status }); },
+    observe(id, site) { receive({ type: 'startObserving', site }, { tab: { id } }); },
     tab(id, active, windowId = 1) { views.set(id, { active, windowId }); },
     blur(windowId) { focused.set(windowId, false); },
     async activate(id) { views.set(id, { ...view(id), active: true }); activate({ tabId: id, windowId: view(id).windowId }); await flush(); },
@@ -183,7 +187,24 @@ for (const [prefix, api] of [['', 'browser'], ['edge-build/', 'chrome']]) {
     assert.equal(bg.sounds(), 0); assert.equal(bg.intervals.size, 0); assert.equal(bg.badges.at(-1), '');
     bg.start(2); bg.responses.set(2, true); await bg.tick();
     bg.responses.set(2, () => Promise.reject(new Error('fixture navigation'))); await bg.tick();
-    assert.equal(bg.intervals.size, 0); assert.equal(bg.badges.at(-1), '');
+    assert.equal(bg.badges.at(-1), ''); assert.equal(bg.sounds(), 0);
+    for (let i = 0; i < 121; i++) await bg.tick();
+    assert.equal(bg.intervals.size, 0, 'a page that never comes back is not polled forever');
+  });
+
+  test(`${api}: reloading mid-response is not a completion, and the resumed response still alerts`, async () => {
+    const page = (pageId, isGenerating) => () => Promise.resolve({ pageId, isGenerating, site: 'chatgpt' });
+    // The reload may be caught mid-load (no receiver) or fall between two checks.
+    for (const gap of [true, false]) {
+      const bg = background(`${prefix}background.js`, api);
+      bg.start(1); bg.responses.set(1, page('old', true)); await bg.tick();
+      if (gap) { bg.responses.set(1, () => Promise.reject(new Error('no receiver'))); await bg.tick(); }
+      bg.responses.set(1, page('new', false)); await bg.tick();
+      assert.equal(bg.sounds(), 0); assert.equal(bg.badges.at(-1), '');
+      bg.responses.set(1, page('new', true)); await bg.tick(); assert.equal(bg.badges.at(-1), '…');
+      bg.responses.set(1, page('new', false)); await bg.tick();
+      assert.equal(bg.sounds(), 1); assert.equal(bg.badges.at(-1), '!');
+    }
   });
 
   test(`${api}: muted completion and extension update preserve saved sound choice`, async () => {
@@ -239,6 +260,29 @@ for (const [prefix, api] of [['', 'browser'], ['edge-build/', 'chrome']]) {
     await bg.focus(-1); assert.equal(bg.badges.at(-1), '!');
     await bg.focus(7); assert.equal(bg.badges.at(-1), '');
     assert.equal(bg.titles(1).at(-1), 'hideTitleExclamation');
+  });
+
+  test(`${api}: a tab activated in an unfocused window has not been seen`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.tab(1, false, 7); bg.blur(7); await bg.finish(1);
+    await bg.activate(1); assert.equal(bg.badges.at(-1), '!');
+    await bg.focus(7); assert.equal(bg.badges.at(-1), '');
+  });
+
+  test(`${api}: a reloaded unseen tab gets its title mark back; a seen one does not`, async () => {
+    const bg = background(`${prefix}background.js`, api);
+    bg.tab(1, false); await bg.finish(1);
+    bg.update(1, 'loading'); assert.equal(bg.titles(1).length, 1);
+    bg.update(1, 'complete'); assert.deepEqual(bg.titles(1), ['showTitleExclamation', 'showTitleExclamation']);
+    await bg.activate(1); const before = bg.titles(1).length;
+    bg.update(1, 'complete'); assert.equal(bg.titles(1).length, before);
+  });
+
+  test(`${api}: each page load reports its own id`, async () => {
+    const id = async page => (await page.receive({ type: 'checkStatus' })).pageId;
+    const page = content(`${prefix}content_script.js`, api, 'chatgpt.com');
+    assert.equal(await id(page), await id(page));
+    assert.notEqual(await id(page), await id(content(`${prefix}content_script.js`, api, 'chatgpt.com')));
   });
 
   test(`${api}: viewing or closing one unseen tab leaves the others announced`, async () => {
@@ -306,6 +350,14 @@ test('Perplexity content script registration follows the optional permission', a
   assert.equal(bg.registered[0].options.js[0].file, 'content_script.js');
   await bg.grant(false); assert.equal(bg.registered[0].active, false);
   await bg.grant(true); assert.equal(bg.registered.length, 2);
+
+  // Turning it on also covers tabs that are already open; turning it off silences them.
+  const live = background('background.js', 'browser');
+  live.openTabs.push({ id: 4 }); await flush();
+  live.observe(4, 'perplexity'); assert.equal(live.intervals.size, 0);
+  await live.grant(true); assert.deepEqual(live.injected, [[4, '/content_script.js']]);
+  live.observe(4, 'perplexity'); assert.equal(live.intervals.size, 1);
+  live.observe(5, 'chatgpt'); assert.equal(live.intervals.size, 2);
 
   const restarted = background('background.js', 'browser', true, { granted: true });
   await flush(); assert.equal(restarted.registered.length, 1);

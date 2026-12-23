@@ -120,6 +120,14 @@ function stopCheckingTab(tabId) {
     }
 }
 
+// A reload or navigation ends the watched page, not the response. Go back to
+// waiting for one to start, without announcing anything.
+function restartWatch(state) {
+    state.isGenerating = false;
+    state.hasStarted = false;
+    state.checks = 0;
+}
+
 function startBackgroundPolling(tabId) {
     const state = tabStates[tabId];
     if (!state || state.intervalId !== null) return;
@@ -138,6 +146,9 @@ function startBackgroundPolling(tabId) {
         browser.tabs.sendMessage(tabId, { type: "checkStatus" }).then((response) => {
             if (!state.isChecking || tabStates[tabId] !== state || !response) return;
             
+            if (state.pageId !== undefined && state.pageId !== response.pageId) restartWatch(state);
+            state.pageId = response.pageId;
+
             const isGenerating = response.isGenerating;
             const site = response.site || state.site;
             const prevState = state.isGenerating;
@@ -167,9 +178,10 @@ function startBackgroundPolling(tabId) {
             evaluateGlobalState(site);
             
         }).catch((err) => {
-            // Tab might have been closed, navigated away, or disconnected
-            if (tabStates[tabId] !== state) return;
-            stopCheckingTab(tabId);
+            // No page is listening: the tab is reloading, or left the site
+            if (tabStates[tabId] !== state || !state.isChecking) return;
+            if (state.isGenerating) restartWatch(state);
+            if (++state.checks > 120) stopCheckingTab(tabId);
             evaluateGlobalState(state.site);
         }).finally(() => {
             state.inFlight = false;
@@ -182,6 +194,8 @@ browser.runtime.onMessage.addListener((message, sender) => {
     if (message.type === "startObserving" && sender.tab) {
         const tabId = sender.tab.id;
         const site = message.site || "unknown"; 
+        // An open tab keeps its content script after Perplexity is turned off
+        if (site === "perplexity" && browser.contentScripts && !perplexityScript) return;
         
         // If already polling, reset the check counter
         if (tabStates[tabId]) {
@@ -207,7 +221,15 @@ browser.tabs.onRemoved.addListener((tabId) => {
     evaluateGlobalState();
 });
 
-browser.tabs.onActivated.addListener(({ tabId }) => markSeen(tabId));
+// Closing a tab can activate its neighbour in a window nobody is looking at
+browser.tabs.onActivated.addListener(({ tabId }) => {
+    isViewing(tabId).then((viewing) => { if (viewing) markSeen(tabId); });
+});
+
+// A reload replaces the marked title
+browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
+    if (changeInfo.status === "complete" && unseenTabs.has(tabId)) setTitleMark(tabId, true);
+});
 
 browser.windows.onFocusChanged.addListener((windowId) => {
     if (windowId === browser.windows.WINDOW_ID_NONE) return;
@@ -235,8 +257,21 @@ function syncPerplexityScript() {
     });
 }
 
+// Registration only covers later page loads, so start in open tabs too. A tab that
+// already has the script rejects the second copy, which redeclares its constants.
+function startInOpenPerplexityTabs() {
+    browser.tabs.query({ url: PERPLEXITY_ORIGINS }).then((tabs) => {
+        for (const tab of tabs) {
+            browser.tabs.executeScript(tab.id, { file: "/content_script.js" }).catch((e) => console.log(e));
+        }
+    });
+}
+
 if (browser.contentScripts) {
-    browser.permissions.onAdded.addListener(syncPerplexityScript);
+    browser.permissions.onAdded.addListener(() => {
+        syncPerplexityScript();
+        startInOpenPerplexityTabs();
+    });
     browser.permissions.onRemoved.addListener(syncPerplexityScript);
     syncPerplexityScript();
 }

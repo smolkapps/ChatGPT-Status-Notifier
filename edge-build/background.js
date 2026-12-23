@@ -9,7 +9,7 @@
  * @param {Object} sender
  * @param {Function} sendResponse
  * @returns {Promise<void>}
- *
+ * 
  * Badge the app icon with "typing…" when AI (ChatGPT or Claude) is generating a response.
  * Also play a sound when the response is ready.
  */
@@ -25,16 +25,16 @@ function evaluateGlobalState(lastActiveSite) {
     }
     let anyGenerating = false;
     let activeSite = lastActiveSite || "unknown";
-
+    
     // Check if any tab is currently generating
     for (const id in tabStates) {
         if (tabStates[id] && tabStates[id].isGenerating) {
             anyGenerating = true;
             activeSite = tabStates[id].site;
-            break;
+            break; 
         }
     }
-
+    
     if (anyGenerating) {
         chrome.browserAction.setBadgeText({ text: "…" });
         const badgeColor = activeSite === 'claude' ? "#7F5AF0" : "#00FF00"; // Purple for Claude, Green for ChatGPT
@@ -89,7 +89,7 @@ function playNotificationSound(site) {
                 let audioBase64 = ding;
                 var audio = new Audio(audioBase64);
                 let playPromise = audio.play();
-
+                
                 // Handle the play promise to catch any errors
                 if (playPromise !== undefined) {
                     playPromise.then(() => {
@@ -120,10 +120,18 @@ function stopCheckingTab(tabId) {
     }
 }
 
+// A reload or navigation ends the watched page, not the response. Go back to
+// waiting for one to start, without announcing anything.
+function restartWatch(state) {
+    state.isGenerating = false;
+    state.hasStarted = false;
+    state.checks = 0;
+}
+
 function startBackgroundPolling(tabId) {
     const state = tabStates[tabId];
     if (!state || state.intervalId !== null) return;
-
+    
     // Give each tab its own dedicated polling interval instead of a global loop
     // to prevent asynchronous message clashing and dropped state transitions
     state.intervalId = setInterval(() => {
@@ -137,6 +145,9 @@ function startBackgroundPolling(tabId) {
         state.inFlight = true;
         chrome.tabs.sendMessage(tabId, { type: "checkStatus" }).then((response) => {
             if (!state.isChecking || tabStates[tabId] !== state || !response) return;
+            
+            if (state.pageId !== undefined && state.pageId !== response.pageId) restartWatch(state);
+            state.pageId = response.pageId;
 
             const isGenerating = response.isGenerating;
             const site = response.site || state.site;
@@ -149,11 +160,11 @@ function startBackgroundPolling(tabId) {
             state.isGenerating = isGenerating;
             state.site = site;
             state.checks++;
-
+            
             if (isGenerating && !state.hasStarted) {
                 state.hasStarted = true;
             }
-
+            
             if (!isGenerating && prevState && state.hasStarted) {
                 // Finished generating!
                 announceCompletion(site, tabId);
@@ -163,26 +174,29 @@ function startBackgroundPolling(tabId) {
                 // Never started generating after 60 seconds (120 checks). Abort polling to save resources.
                 stopCheckingTab(tabId);
             }
-
+            
             evaluateGlobalState(site);
-
+            
         }).catch((err) => {
-            // Tab might have been closed, navigated away, or disconnected
-            if (tabStates[tabId] !== state) return;
-            stopCheckingTab(tabId);
+            // No page is listening: the tab is reloading, or left the site
+            if (tabStates[tabId] !== state || !state.isChecking) return;
+            if (state.isGenerating) restartWatch(state);
+            if (++state.checks > 120) stopCheckingTab(tabId);
             evaluateGlobalState(state.site);
         }).finally(() => {
             state.inFlight = false;
         });
-
+        
     }, 500);
 }
 
 chrome.runtime.onMessage.addListener((message, sender) => {
     if (message.type === "startObserving" && sender.tab) {
         const tabId = sender.tab.id;
-        const site = message.site || "unknown";
-
+        const site = message.site || "unknown"; 
+        // An open tab keeps its content script after Perplexity is turned off
+        if (site === "perplexity" && chrome.contentScripts && !perplexityScript) return;
+        
         // If already polling, reset the check counter
         if (tabStates[tabId]) {
             tabStates[tabId].checks = 0;
@@ -192,7 +206,7 @@ chrome.runtime.onMessage.addListener((message, sender) => {
         } else {
             tabStates[tabId] = { isChecking: true, isGenerating: false, site: site, hasStarted: false, checks: 0, intervalId: null };
         }
-
+        
         startBackgroundPolling(tabId);
     }
 });
@@ -207,7 +221,15 @@ chrome.tabs.onRemoved.addListener((tabId) => {
     evaluateGlobalState();
 });
 
-chrome.tabs.onActivated.addListener(({ tabId }) => markSeen(tabId));
+// Closing a tab can activate its neighbour in a window nobody is looking at
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+    isViewing(tabId).then((viewing) => { if (viewing) markSeen(tabId); });
+});
+
+// A reload replaces the marked title
+chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+    if (changeInfo.status === "complete" && unseenTabs.has(tabId)) setTitleMark(tabId, true);
+});
 
 chrome.windows.onFocusChanged.addListener((windowId) => {
     if (windowId === chrome.windows.WINDOW_ID_NONE) return;
@@ -235,8 +257,21 @@ function syncPerplexityScript() {
     });
 }
 
+// Registration only covers later page loads, so start in open tabs too. A tab that
+// already has the script rejects the second copy, which redeclares its constants.
+function startInOpenPerplexityTabs() {
+    chrome.tabs.query({ url: PERPLEXITY_ORIGINS }).then((tabs) => {
+        for (const tab of tabs) {
+            chrome.tabs.executeScript(tab.id, { file: "/content_script.js" }).catch((e) => console.log(e));
+        }
+    });
+}
+
 if (chrome.contentScripts) {
-    chrome.permissions.onAdded.addListener(syncPerplexityScript);
+    chrome.permissions.onAdded.addListener(() => {
+        syncPerplexityScript();
+        startInOpenPerplexityTabs();
+    });
     chrome.permissions.onRemoved.addListener(syncPerplexityScript);
     syncPerplexityScript();
 }

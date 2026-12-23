@@ -77,4 +77,16 @@ Changes: the "!" badge and "(!) " title mark stay until the tab is viewed (they 
 
 Validation: 40/40 Node tests (new ones failed first); web-ext 9.1.0 lint 0 errors/notices/warnings; go vet and go test pass; the agent's popup/options smoke passes in real Firefox. Built package in headless Firefox against local copies of the sites: a 45s response in a background tab kept badge and title through a site rename until the tab was selected; two unseen tabs, closing a tab and focusing a second window behaved as intended; the popup checkbox raised Firefox's permission prompt, and Perplexity was detected only while the permission was held. Popup checked in light and dark. Not run: live provider sites, audible playback, Edge/Chrome, an upgrade from the published build.
 
-Known limit: a Perplexity tab already open when the permission is granted needs a reload.
+## 2026-12-23 — 0.1.3 release review and automatic publishing
+
+Version: 0.1.3, continuing from the published 0.1.2. The 2.0.0 number was never released.
+
+Release: `publish.yml` now runs on every push to `main` and submits to AMO when the manifest version has no `v<version>` tag. A rejected upload fails the run. Notes come from `CHANGELOG.md`.
+
+Permissions: a new required host makes Firefox hold an update until each user approves it, so Perplexity is optional. Firefox's own comparison of 0.1.2 and the built 0.1.3 shows nothing added and no prompt.
+
+Independent review found several defects in the release candidate, fixed here with tests: reloading mid-response announced a false completion and missed the real one; a reloaded unseen tab lost its title mark; a tab activated in an unfocused window counted as seen; turning Perplexity on or off had no effect in tabs already open.
+
+Validation: 62/62 Node tests; lint 0 errors/notices/warnings; the review's reproductions replayed on the built package in Firefox 159, all corrected. Live signed-out chatgpt.com with the user on another tab: "…", then "!" and the title mark until the chat was opened. Not run: live Claude, Gemini or Perplexity, audible playback, Edge, windows narrower than 500px.
+
+Known limit: pressing Stop yourself, or switching to another chat mid-response, still alerts.

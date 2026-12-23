@@ -194,6 +194,7 @@ document.addEventListener('click', (e) => {
 // The "(!) " title mark. Sites rename their tabs, so keep the mark on whatever
 // the current title is until the background says the tab has been seen.
 const TITLE_MARK = "(!) ";
+const PAGE_ID = Math.random(); // lets the background tell a reload from a finished response
 let titleObserver = null;
 
 function addTitleMark() {
@@ -204,7 +205,7 @@ function addTitleMark() {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "checkStatus") {
-    return Promise.resolve(checkAITypingStatus());
+    return Promise.resolve({ ...checkAITypingStatus(), pageId: PAGE_ID });
   } else if (message.type === "showTitleExclamation") {
     addTitleMark();
     if (!titleObserver) {

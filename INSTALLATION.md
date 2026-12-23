@@ -12,7 +12,7 @@ For temporary source testing in a disposable profile:
 2. Click **Load Temporary Add-on** and select the root `manifest.json`.
 3. Pin the add-on to the toolbar and open a supported site.
 4. Send a response using the site's visible controls. The background script checks each participating tab. The global toolbar badge shows `…` while a response is generating and `!` for three seconds when one finishes. The completed tab's title briefly shows `(!)`.
-5. Use the popup's **Sound** checkbox, or the add-on's preferences in `about:addons`, to change the saved sound setting. After turning on **Perplexity**, reload any Perplexity tab that was already open.
+5. Use the popup's **Sound** checkbox, or the add-on's preferences in `about:addons`, to change the saved sound setting.
 
 Complex web apps may pause DOM rendering in entirely hidden tabs; background polling does not eliminate that provider limitation. It does not require focus or suppress completion alerts based on focus.
 
