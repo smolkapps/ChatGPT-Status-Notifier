@@ -249,9 +249,14 @@ func verifyExtensionPages(ctx context.Context, wd *wdClient, repoDir, addonID st
 	// to verify UI controls and persistence in real Firefox with zero JS errors.
 	const shim = `<script>
 window.__testStore = { playSound: true };
-window.__openedOptions = false;
+window.__permission = false;
 window.browser = {
-  runtime: { openOptionsPage: () => { window.__openedOptions = true; } },
+  runtime: { getManifest: () => ({ optional_permissions: ['https://perplexity.ai/*', 'https://www.perplexity.ai/*'] }) },
+  permissions: {
+    contains: async () => window.__permission,
+    request: async () => (window.__permission = true),
+    remove: async () => !(window.__permission = false)
+  },
   storage: {
     local: {
       get: async (k) => ({ [k]: window.__testStore[k] }),
@@ -293,16 +298,19 @@ window.browser = {
 
 	val, err := wd.execSync(ctx, `
 		const cb = document.querySelector('#soundCheckbox');
+		const perplexity = document.querySelector('#perplexityCheckbox');
 		const btnYes = document.querySelector('#btnYes');
 		const btnNo = document.querySelector('#btnNo');
 		const linkRate = document.querySelector('#linkRate');
 		const linkEmail = document.querySelector('#linkEmail');
-		if (!cb || !btnYes || !btnNo || !linkRate || !linkEmail) return { ok: false, reason: 'missing popup controls' };
+		if (!cb || !perplexity || !btnYes || !btnNo || !linkRate || !linkEmail) return { ok: false, reason: 'missing popup controls' };
 		btnYes.click();
 		const yesRevealed = !linkRate.classList.contains('hidden');
 		cb.checked = false;
 		cb.dispatchEvent(new Event('change', { bubbles: true }));
-		return { ok: yesRevealed && window.__testStore.playSound === false, yesRevealed, stored: window.__testStore.playSound };
+		perplexity.click();
+		const requested = window.__permission === true;
+		return { ok: yesRevealed && requested && window.__testStore.playSound === false, yesRevealed, requested, stored: window.__testStore.playSound };
 	`, nil)
 	if err != nil {
 		return "", fmt.Errorf("popup smoke script: %w", err)
