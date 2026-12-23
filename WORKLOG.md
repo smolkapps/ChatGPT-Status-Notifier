@@ -90,3 +90,11 @@ Independent review found several defects in the release candidate, fixed here wi
 Validation: 62/62 Node tests; lint 0 errors/notices/warnings; the review's reproductions replayed on the built package in Firefox 159, all corrected. Live signed-out chatgpt.com with the user on another tab: "…", then "!" and the title mark until the chat was opened. Not run: live Claude, Gemini or Perplexity, audible playback, Edge, windows narrower than 500px.
 
 Known limit: pressing Stop yourself, or switching to another chat mid-response, still alerts.
+
+## 2026-12-23 — First automatic release attempt
+
+`main` was pushed at 2ec6201. The self-hosted runner's disk was saturated and Setup Node.js made no progress for 46 minutes, so both runs were cancelled and `STUDIO_CI_UBUNTU_LATEST` was set to the documented hosted value, `"ubuntu-latest"`. Hosted runners are free for this public repository, and releases no longer wait on local builds. To go back, restore the self-hosted label list recorded in the 2026-10-16 change.
+
+Run 51304734356 passed tests and lint on the hosted runner. AMO then refused the upload with a 403: the account owner must accept the updated Firefox Add-on Distribution Agreement. Nothing was submitted and no tag was created; 0.1.2 is still the public version.
+
+Next: the owner accepts the agreement, the publish workflow runs again, AMO's version list and tag `v0.1.3` are checked, then the product page is deployed.

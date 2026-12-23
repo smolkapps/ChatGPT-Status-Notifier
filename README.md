@@ -63,6 +63,8 @@ To release a version:
 
 A push that does not change the version does nothing. Tags record what was released, so do not move or delete a tag to re-release. Use a new version number instead. The run needs the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`.
 
+If the upload fails with a 403 asking you to accept the Firefox Add-on Distribution Agreement, the add-on's owner has to accept it at <https://addons.mozilla.org/en-US/developers/addon/api/key/>. Then run the workflow again.
+
 ## Usage
 
 After successfully installing the ChatGPT Status Notifier, follow these steps to pin it to your Firefox toolbar and start using it:
