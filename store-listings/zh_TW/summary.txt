@@ -1,0 +1,1 @@
+當 ChatGPT、Claude、Gemini 或 Perplexity 回應完成時，以工具列徽章、分頁標記與選用音效提醒您。

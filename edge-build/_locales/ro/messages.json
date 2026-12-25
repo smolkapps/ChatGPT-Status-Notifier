@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "Notificare Stare Chat IA",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "Insignă în bară, marcaj pe filă și sunet opțional când ChatGPT, Claude, Gemini sau Perplexity termină răspunsul.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ generează un răspuns…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "Notificare Stare Chat IA — Răspuns gata",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "Sunet",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Notifică și pe Perplexity",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "Îți este utilă extensia?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "Da",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "Nu",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "Ne bucurăm să auzim asta.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "Ne pare rău să auzim asta.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "Lasă o recenzie în magazin",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "Raportează o problemă (Suport e-mail)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "Opțiuni",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "Redă un sunet când IA termină de generat răspunsul",
+    "description": "Checkbox label on the extension options page."
+  }
+}

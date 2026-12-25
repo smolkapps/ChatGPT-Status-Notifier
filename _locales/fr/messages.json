@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "Notificateur d’État de Chat IA",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "Badge, alerte d’onglet et son optionnel dès que ChatGPT, Claude, Gemini ou Perplexity a fini de répondre.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ génère une réponse…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "Notificateur d’État de Chat IA — Réponse prête",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "Son",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Notifier aussi sur Perplexity",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "Cette extension vous plaît-elle ?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "Oui",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "Non",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "Ravis de l’apprendre.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "Désolés de l’apprendre.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "Laisser un avis sur la boutique",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "Signaler un problème (Assistance e-mail)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "Options",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "Jouer un son lorsqu’une IA a terminé sa réponse",
+    "description": "Checkbox label on the extension options page."
+  }
+}

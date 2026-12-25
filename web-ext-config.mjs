@@ -9,6 +9,7 @@ export default {
     'META-INF/**',        // leftover signature dir from a previously-signed .xpi
     'porting_to_chrome/**',
     'edge-build/**',       // separate legacy Edge source package
+    'store-listings/**',   // store listing copy for AMO and Chrome Web Store
     'tests/**',            // source regression tests
     'tools/**',            // local/scheduled feedback & verification agent
     'test-*.js',

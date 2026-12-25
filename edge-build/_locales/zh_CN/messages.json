@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "AI 聊天状态提醒",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "当 ChatGPT、Claude、Gemini 或 Perplexity 回复完成时，通过工具栏角标、标签页标记与可选提示音提醒您。",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ 正在生成回复…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "AI 聊天状态提醒 — 回复已完成",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "声音提示",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "同时在 Perplexity 上提醒",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "这款扩展对您有帮助吗？",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "有帮助",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "不太满意",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "很高兴能帮到您。",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "很抱歉带来不便。",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "前往扩展商店留下评价",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "反馈问题（邮件支持）",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "选项",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "当 AI 完成回复时播放提示音",
+    "description": "Checkbox label on the extension options page."
+  }
+}

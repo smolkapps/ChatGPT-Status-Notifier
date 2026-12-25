@@ -1,21 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Options</title>
+  <meta charset="UTF-8">
+  <title data-i18n="optionsTitle">Options</title>
   <style>
+    body {
+      margin: 0;
+      padding: 16px 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1c1b22;
+      background-color: #ffffff;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0 0 12px 0;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      text-align: start;
+    }
+
+    .setting-row input[type="checkbox"] {
+      margin-block-start: 3px;
+      flex-shrink: 0;
+    }
+
     @media (prefers-color-scheme: dark) {
       body {
-        background-color: #333;
-        color: #fff;
+        background-color: #2b2a33;
+        color: #fbfbfe;
       }
     }
   </style>
 </head>
 <body>
-  <h1>Options</h1>
-  <label>
+  <h1 data-i18n="optionsTitle">Options</h1>
+  <label class="setting-row">
     <input type="checkbox" id="playSoundCheckbox">
-    Play a sound when AI finishes its response
+    <span data-i18n="optionsPlaySound">Play a sound when an AI finishes its response</span>
   </label>
   <script src="options.js"></script>
 </body>

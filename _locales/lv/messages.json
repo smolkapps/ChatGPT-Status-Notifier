@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "MI tērzēšanas statusa paziņotājs",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "Joslas emblēma, cilnes atzīme un skaņa, kad ChatGPT, Claude, Gemini vai Perplexity pabeidz atbildi.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ ģenerē atbildi…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "MI tērzēšanas statusa paziņotājs — Atbilde gatava",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "Skaņa",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Paziņot arī vietnē Perplexity",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "Vai jums patīk šis paplašinājums?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "Jā",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "Nē",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "Prieks to dzirdēt.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "Žēl to dzirdēt.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "Atstāt atsauksmi papildinājumu veikalā",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "Ziņot par problēmu (E-pasta atbalsts)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "Opcijas",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "Atskaņot skaņu, kad MI pabeidz savu atbildi",
+    "description": "Checkbox label on the extension options page."
+  }
+}

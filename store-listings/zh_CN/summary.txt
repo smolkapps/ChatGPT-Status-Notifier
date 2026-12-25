@@ -1,0 +1,1 @@
+当 ChatGPT、Claude、Gemini 或 Perplexity 回复完成时，通过工具栏角标、标签页标记与可选提示音提醒您。

@@ -36,6 +36,7 @@ The source has no compilation step. Use [web-ext](https://extensionworkshop.com/
 ```sh
 web-ext lint --source-dir=. --self-hosted
 node --test tests/*.test.cjs
+python3 tests/test_extension_i18n.py
 web-ext build --source-dir=. --overwrite-dest
 ```
 
@@ -83,7 +84,7 @@ Once pinned, navigate to [ChatGPT](https://chatgpt.com/), [Claude](https://claud
 
 Remember to ensure that the addon is enabled in your Firefox Extensions settings for it to function correctly.
 
-> **Note on Languages:** If you use these AI platforms in a language other than English and the extension doesn't seem to recognize when the AI is typing, please let us know! The extension relies on certain background text elements, and we'd love to add support for your language.
+> **Note on Languages:** The extension interface and store listings are localized across 54 languages (see `_locales/` and `store-listings/`). If you use supported AI platforms in a non-English interface and a site change prevents typing detection, please open an issue so we can update the selector fallbacks.
 
 ## Contributing
 

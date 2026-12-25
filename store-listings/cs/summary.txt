@@ -1,0 +1,1 @@
+Odznak na liště, značka panelu a volitelný zvuk, když ChatGPT, Claude, Gemini nebo Perplexity dokončí odpověď.

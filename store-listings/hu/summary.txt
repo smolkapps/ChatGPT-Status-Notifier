@@ -1,0 +1,1 @@
+Eszköztárjelvény, lapjelzés és választható hang, amikor a ChatGPT, Claude, Gemini vagy Perplexity befejezi a választ.

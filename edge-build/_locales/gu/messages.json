@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "AI ચેટ સ્ટેટસ નોટિફાયર",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ChatGPT, Claude, Gemini કે Perplexity જવાબ પૂરો કરે ત્યારે ટૂલબાર બેજ, ટેબ એલર્ટ અને વૈકલ્પિક અવાજ.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ જવાબ તૈયાર કરી રહ્યું છે…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "AI ચેટ સ્ટેટસ નોટિફાયર — જવાબ તૈયાર છે",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "અવાજ",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Perplexity પર પણ જાણ કરો",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "શું તમને આ એક્સટેન્શન ગમ્યું?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "હા",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "ના",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "જાણીને આનંદ થયો.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "જાણીને દુઃખ થયું.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "એડ-ઓન સ્ટોર પર રિવ્યૂ આપો",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "સમસ્યા જણાવો (ઈમેલ સપોર્ટ)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "વિકલ્પો",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "AI જવાબ પૂરો કરે ત્યારે અવાજ વગાડો",
+    "description": "Checkbox label on the extension options page."
+  }
+}

@@ -98,3 +98,21 @@ Known limit: pressing Stop yourself, or switching to another chat mid-response, 
 Run 51304734356 passed tests and lint on the hosted runner. AMO then refused the upload with a 403: the account owner must accept the updated Firefox Add-on Distribution Agreement. Nothing was submitted and no tag was created; 0.1.2 is still the public version.
 
 Next: the owner accepts the agreement, the publish workflow runs again, AMO's version list and tag `v0.1.3` are checked, then the product page is deployed.
+
+## 2026-12-25 — Global WebExtension i18n and store listing localization (54 locales)
+
+Goal: wire full WebExtension localization across the Firefox root package, legacy Edge package, and store metadata without altering any third-party AI DOM detection selectors.
+
+Changes:
+- Configured `"default_locale": "en"`, `"name": "__MSG_appName__"`, `"description": "__MSG_appDesc__"`, and `"default_title": "__MSG_appName__"` in `manifest.json` and `edge-build/manifest.json`.
+- Wired `browser.i18n` / `chrome.i18n` across `background.js` (stateful localized toolbar tooltips for idle, `$SITE$` generating, and unread response ready), `popup.html`/`popup.js`, and `options.html`/`options.js` (including automatic `lang` and `dir="rtl"` hydration, logical CSS properties, tall-script line-height headroom, and emoji-free controls). Left all third-party AI site DOM selectors in `content_script.js` untouched.
+- Generated 54 localized WebExtension catalogs under `_locales/<locale>/messages.json` (mirrored to `edge-build/_locales/<locale>/messages.json`) and companion AMO & Chrome Web Store listings under `store-listings/<locale>/` (`name.txt`, `summary.txt`, `cws-description.txt`, `amo-description.md`, locked via `store-listings/policy_revision.json`), covering all supported Chrome Web Store / Firefox AMO locales plus Burmese (`my`).
+- Added `tests/test_extension_i18n.py` (wired into `.github/workflows/ci.yml`) enforcing strict JSON validity, `default_locale: "en"`, 100% key and `$PLACEHOLDER$` parity, Chrome Web Store character limits (`len(appName) <= 45`, `len(appDesc) <= 132`), UI-to-store terminology parity, native-script checks, and third-party DOM selector preservation. Added `'store-listings/**'` to `web-ext-config.mjs` `ignoreFiles`.
+
+Validation:
+- `python3 tests/test_extension_i18n.py`: 5/5 pass across all 54 locales.
+- `node --check` across all 8 root and `edge-build/` JS scripts: pass.
+- `node --test tests/*.test.cjs`: 66/66 pass (including new background tooltip and RTL popup i18n unit tests, icon contrast checks, and release workflow checks).
+- `cd tools/agent && go vet ./... && go test ./...`: 5/5 test packages pass.
+- `npx --yes web-ext@9.1.0 lint --source-dir=. --self-hosted`: 0 errors, 0 notices, 0 warnings; `web-ext build` produces a clean unsigned `.zip` containing `_locales/**`.
+- Headless Firefox via `geckodriver`: temporary add-on `{47d018dd-59c1-4de0-abca-c010ca272a81}` installed cleanly; `popup.html` and `options.html` verified interactively across 5 structural canary locales (`en`, `de`, `ja`, `ar` RTL, `my` Burmese tall script) with zero clipping or errors.

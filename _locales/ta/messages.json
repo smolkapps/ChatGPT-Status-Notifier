@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "AI அரட்டை நிலை அறிவிப்பான்",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ChatGPT, Claude, Gemini அல்லது Perplexity பதிலை முடித்ததும் கருவிப்பட்டை குறி, தாவல் அறிவிப்பு மற்றும் ஒலி.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ பதிலை உருவாக்குகிறது…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "AI அரட்டை நிலை அறிவிப்பான் — பதில் தயார்",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "ஒலி",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Perplexity தளத்திலும் அறிவி",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "இந்த நீட்சி உங்களுக்குப் பயனுள்ளதாக உள்ளதா?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "ஆம்",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "இல்லை",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "கேட்க மகிழ்ச்சியாக உள்ளது.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "கேட்க வருத்தமாக உள்ளது.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "நீட்சி அங்காடியில் மதிப்புரை எழுதவும்",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "சிக்கலைத் தெரிவிக்கவும் (மின்னஞ்சல் உதவி)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "விருப்பங்கள்",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "AI தனது பதிலை முடித்ததும் ஒலியை எழுப்பு",
+    "description": "Checkbox label on the extension options page."
+  }
+}

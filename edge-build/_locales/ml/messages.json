@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "AI ചാറ്റ് സ്റ്റാറ്റസ് നോട്ടിഫയർ",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ChatGPT, Claude, Gemini, Perplexity മറുപടി പൂർത്തിയാക്കുമ്പോൾ ടൂൾബാർ ബാഡ്ജും ടാബ് അറിയിപ്പും ശബ്ദവും.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ മറുപടി തയ്യാറാക്കുന്നു…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "AI ചാറ്റ് സ്റ്റാറ്റസ് നോട്ടിഫയർ — മറുപടി തയ്യാർ",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "ശബ്ദം",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Perplexity-യിലും അറിയിക്കുക",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "ഈ എക്സ്റ്റൻഷൻ നിങ്ങൾക്ക് ഉപകാരപ്രദമാണോ?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "അതെ",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "അല്ല",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "അറിഞ്ഞതിൽ സന്തോഷം.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "അറിഞ്ഞതിൽ ഖേദിക്കുന്നു.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "ആഡ്-ഓൺ സ്റ്റോറിൽ അഭിപ്രായം രേഖപ്പെടുത്തുക",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "പ്രശ്നം അറിയിക്കുക (ഇമെയിൽ സഹായം)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "ഓപ്ഷനുകൾ",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "AI മറുപടി പൂർത്തിയാക്കുമ്പോൾ ശബ്ദം കേൾപ്പിക്കുക",
+    "description": "Checkbox label on the extension options page."
+  }
+}

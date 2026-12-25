@@ -11,7 +11,7 @@ then
         filename="addon_v00$counter.zip"
     done
     echo "Creating $filename"
-    zip -r build/$filename . -x "*.git*" "*todo.md" "*images/*" "*.DS_Store" "*.zip*" "*build/*"
+    zip -r build/$filename . -x "*.git*" "*todo.md" "*images/*" "*.DS_Store" "*.zip*" "*build/*" "*store-listings/*" "*tests/*" "*tools/*" "*edge-build/*" "*porting_to_chrome/*"
 else
     echo "Please update it before proceeding."
     exit 1

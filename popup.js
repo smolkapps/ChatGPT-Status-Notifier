@@ -1,3 +1,35 @@
+function getMessage(key, substitutions) {
+  if (browser.i18n && typeof browser.i18n.getMessage === 'function') {
+    return browser.i18n.getMessage(key, substitutions) || '';
+  }
+  return '';
+}
+
+function applyLocalization() {
+  if (document.documentElement) {
+    const uiLang = browser.i18n && typeof browser.i18n.getUILanguage === 'function'
+      ? browser.i18n.getUILanguage()
+      : '';
+    if (uiLang) {
+      document.documentElement.lang = uiLang;
+    }
+    const bidiDir = getMessage('@@bidi_dir') || (/^(ar|fa|he|iw|ur)\b/i.test(uiLang) ? 'rtl' : '');
+    if (bidiDir) {
+      document.documentElement.dir = bidiDir;
+    }
+  }
+  if (typeof document.querySelectorAll === 'function') {
+    for (const el of document.querySelectorAll('[data-i18n]')) {
+      const msg = getMessage(el.getAttribute('data-i18n'));
+      if (msg) {
+        el.textContent = msg;
+      }
+    }
+  }
+}
+
+applyLocalization();
+
 // When the popup page is loaded, populate the checkbox with the current setting
 browser.storage.local.get('playSound').then((result) => {
   document.querySelector('#soundCheckbox').checked = result.playSound;
@@ -37,13 +69,13 @@ const linkRate = document.getElementById('linkRate');
 const linkEmail = document.getElementById('linkEmail');
 
 btnYes.addEventListener('click', () => {
-    feedbackPrompt.innerText = "Awesome!";
-    feedbackButtons.classList.add('hidden');
-    linkRate.classList.remove('hidden');
+  feedbackPrompt.textContent = getMessage('popupFeedbackThanksPositive') || 'Glad to hear it.';
+  feedbackButtons.classList.add('hidden');
+  linkRate.classList.remove('hidden');
 });
 
 btnNo.addEventListener('click', () => {
-    feedbackPrompt.innerText = "We're sorry to hear that!";
-    feedbackButtons.classList.add('hidden');
-    linkEmail.classList.remove('hidden');
+  feedbackPrompt.textContent = getMessage('popupFeedbackThanksNegative') || 'Sorry to hear that.';
+  feedbackButtons.classList.add('hidden');
+  linkEmail.classList.remove('hidden');
 });

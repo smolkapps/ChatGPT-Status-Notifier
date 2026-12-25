@@ -52,6 +52,9 @@ jobs:
       - name: Test notification behavior
         run: node --test tests/*.test.cjs
 
+      - name: Verify extension i18n and store listings
+        run: python3 tests/test_extension_i18n.py
+
       # Produce the distributable .zip exactly as the publish job would, proving
       # the package builds cleanly.
       - name: Build add-on (web-ext build)

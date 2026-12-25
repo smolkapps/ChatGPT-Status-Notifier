@@ -1,0 +1,1 @@
+Selo na barra, alerta na aba e som opcional quando ChatGPT, Claude, Gemini ou Perplexity termina de responder.

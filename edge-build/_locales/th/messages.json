@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "ตัวแจ้งเตือนสถานะแชต AI",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ป้ายแถบเครื่องมือ เตือนชื่อแท็บ และเสียงเตือนเมื่อ ChatGPT, Claude, Gemini หรือ Perplexity ตอบเสร็จ",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ กำลังสร้างคำตอบ…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "ตัวแจ้งเตือนสถานะแชต AI — คำตอบพร้อมแล้ว",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "เสียงเตือน",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "แจ้งเตือนบน Perplexity ด้วย",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "คุณชอบส่วนขยายนี้ไหม?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "ชอบ",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "ไม่",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "ดีใจที่ได้ยินเช่นนั้น",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "เสียใจที่ได้ยินเช่นนั้น",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "เขียนรีวิวบนร้านค้าส่วนขยาย",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "แจ้งปัญหาการใช้งาน (อีเมลฝ่ายสนับสนุน)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "ตัวเลือก",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "เล่นเสียงเมื่อ AI พิมพ์คำตอบเสร็จ",
+    "description": "Checkbox label on the extension options page."
+  }
+}

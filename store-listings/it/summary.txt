@@ -1,0 +1,1 @@
+Badge, avviso nella scheda e suono opzionale quando ChatGPT, Claude, Gemini o Perplexity finisce di rispondere.

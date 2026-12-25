@@ -1,0 +1,1 @@
+ChatGPT, Claude, Gemini, Perplexity 답변이 끝나면 툴바 배지, 탭 표시, 알림음으로 알려줍니다.

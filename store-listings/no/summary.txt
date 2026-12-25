@@ -1,0 +1,1 @@
+Verktøylinjemerke, fanevarsel og valgfri lyd når ChatGPT, Claude, Gemini eller Perplexity er ferdig med å svare.

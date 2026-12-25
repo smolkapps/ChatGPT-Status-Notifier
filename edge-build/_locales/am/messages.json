@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "የAI ውይይት ሁኔታ አሳዋቂ",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ChatGPT፣ Claude፣ Gemini ወይም Perplexity ምላሽ ሲጨርሱ የመሣሪያ አሞሌ ምልክት፣ የትር ማስጠንቀቂያና ድምፅ።",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ ምላሽ እያዘጋጀ ነው…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "የAI ውይይት ሁኔታ አሳዋቂ — ምላሹ ዝግጁ ነው",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "ድምፅ",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "በPerplexity ላይም አሳውቅ",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "ይህን ቅጥያ ወደውታል?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "አዎ",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "አይ",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "ይህን መስማት ያስደስታል።",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "ይህን በመስማታችን እናዝናለን።",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "በቅጥያ መደብሩ ላይ ግምገማ ይጻፉ",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "ችግር ያሳውቁ (የኢሜይል ድጋፍ)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "አማራጮች",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "AI ምላሹን ሲጨርስ ድምፅ አሰማ",
+    "description": "Checkbox label on the extension options page."
+  }
+}

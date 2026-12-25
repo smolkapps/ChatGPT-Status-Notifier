@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "AI ချတ် အခြေအနေ အသိပေးစနစ်",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ChatGPT, Claude, Gemini သို့မဟုတ် Perplexity စာပြန်ပြီးချိန်တွင် တူးလ်ဘားအမှတ်၊ တက်ဘ်သတိပေးချက်နှင့် အသံဖြင့် သတိပေးပါသည်။",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ က အဖြေရေးသားနေပါသည်…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "AI ချတ် အခြေအနေ အသိပေးစနစ် — အဖြေအဆင်သင့်ဖြစ်ပါပြီ",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "အသံသတိပေးချက်",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Perplexity တွင်လည်း အသိပေးပါ",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "ဤ extension ကို အသုံးပြုရတာ အဆင်ပြေပါသလား။",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "အဆင်ပြေပါတယ်",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "မပြေပါ",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "ကြားရတာ ဝမ်းသာပါတယ်။",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "အဆင်မပြေမှုအတွက် စိတ်မကောင်းပါ။",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "Add-on Store တွင် သုံးသပ်ချက်ရေးပေးပါ",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "ပြဿနာတင်ပြရန် (အီးမေးလ် အကူအညီ)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "ဆက်တင်များ",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "AI စာပြန်ပြီးသွားသည့်အခါ အသံဖွင့်ပေးပါ",
+    "description": "Checkbox label on the extension options page."
+  }
+}

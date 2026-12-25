@@ -1,80 +1,128 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <title>AI Chat Status Notifier</title>
+  <title data-i18n="appName">AI Chat Status Notifier</title>
   <style>
+    [hidden] { display: none !important; }
+
+    body {
+      min-width: 240px;
+      max-width: 340px;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1c1b22;
+      background-color: #ffffff;
+    }
+
     .container {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 10px;
+      align-items: stretch;
+      padding: 12px 14px;
     }
-    
+
+    .setting-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      text-align: start;
+    }
+
+    .setting-row + .setting-row {
+      margin-block-start: 8px;
+    }
+
+    .setting-row input[type="checkbox"] {
+      margin-block-start: 3px;
+      flex-shrink: 0;
+    }
+
     @media (prefers-color-scheme: dark) {
       body {
-        background-color: #333;
-        color: #fff;
+        background-color: #2b2a33;
+        color: #fbfbfe;
       }
       button {
-        background-color: #555;
-        color: #fff;
-        border: 1px solid #777;
+        background-color: #42414d;
+        color: #fbfbfe;
+        border: 1px solid #666575;
       }
-      .feedback-section .feedback-link { color: #88ccff; }
+      .feedback-section {
+        border-block-start-color: #52525e;
+      }
+      .feedback-section .feedback-link {
+        color: #88ccff;
+      }
     }
-    
+
     .feedback-section {
-      margin-top: 15px;
-      padding-top: 10px;
-      border-top: 1px solid #ccc;
+      margin-block-start: 14px;
+      padding-block-start: 10px;
+      border-block-start: 1px solid #d7d7db;
       text-align: center;
       width: 100%;
       font-size: 13px;
     }
+
     .feedback-buttons {
       display: flex;
-      justify-content: space-evenly;
-      margin-top: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-block-start: 8px;
     }
+
     .feedback-buttons button {
       cursor: pointer;
-      padding: 4px 12px;
+      padding: 5px 14px;
+      min-height: 30px;
       border-radius: 4px;
+      font: inherit;
+      line-height: 1.4;
     }
+
     .hidden { display: none !important; }
+
     .feedback-link {
       display: inline-block;
-      margin-top: 8px;
+      margin-block-start: 8px;
       text-decoration: none;
-      font-weight: bold;
-      color: #0066cc;
+      font-weight: 600;
+      color: #0060df;
+    }
+
+    .feedback-link:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 
 <body>
   <div class="container">
-    <label>
+    <label class="setting-row">
       <input type="checkbox" id="soundCheckbox">
-      Sound
+      <span data-i18n="popupSoundLabel">Sound</span>
     </label>
-    <label id="perplexityRow" style="margin-top: 8px;" hidden>
+    <label id="perplexityRow" class="setting-row" hidden>
       <input type="checkbox" id="perplexityCheckbox">
-      Also notify on Perplexity
+      <span data-i18n="popupPerplexityLabel">Also notify on Perplexity</span>
     </label>
-    
+
     <div class="feedback-section" id="feedbackContainer">
-      <div id="feedbackPrompt">Are you enjoying the extension?</div>
-      
+      <div id="feedbackPrompt" data-i18n="popupFeedbackPrompt">Are you enjoying the extension?</div>
+
       <div class="feedback-buttons" id="feedbackButtons">
-        <button id="btnYes">Yes 👍</button>
-        <button id="btnNo">No 👎</button>
+        <button id="btnYes" type="button" data-i18n="popupFeedbackYes">Yes</button>
+        <button id="btnNo" type="button" data-i18n="popupFeedbackNo">No</button>
       </div>
-      
-      <a href="https://addons.mozilla.org/en-US/firefox/addon/ai-status-notifier/reviews/" target="_blank" id="linkRate" class="feedback-link hidden">Rate us on the Add-on Store!</a>
-      <a href="mailto:addons@smolkin.org?subject=Feedback%20on%20AI%20Chat%20Status%20Notifier" target="_blank" id="linkEmail" class="feedback-link hidden">Help us improve (Email Support)</a>
+
+      <a href="https://addons.mozilla.org/firefox/addon/ai-status-notifier/reviews/" target="_blank" rel="noopener noreferrer" id="linkRate" class="feedback-link hidden" data-i18n="popupRateLink">Leave a review on the Add-on Store</a>
+      <a href="mailto:addons@smolkin.org?subject=Feedback%20on%20AI%20Chat%20Status%20Notifier" target="_blank" rel="noopener noreferrer" id="linkEmail" class="feedback-link hidden" data-i18n="popupEmailSupportLink">Report an issue (Email Support)</a>
     </div>
   </div>
   <script src="popup.js"></script>

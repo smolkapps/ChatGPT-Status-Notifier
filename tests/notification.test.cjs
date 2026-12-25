@@ -407,3 +407,108 @@ test('both manifests retain supported sites; publish workflow is wired to main',
   assert.match(workflow, /workflow_dispatch:/); assert.match(workflow, /push:\s*\n\s*branches:\s*\n\s*- main/);
   assert.doesNotMatch(workflow, /tags:\s*\n\s*- 'v\*'/);
 });
+
+for (const [prefix, api] of [['', 'browser'], ['edge-build/', 'chrome']]) {
+  test(`${api}: background updates localized toolbar tooltip across generating, ready, and idle states`, async () => {
+    const titles = [];
+    const catalog = {
+      appName: () => 'Notificador IA',
+      tooltipGenerating: ([site]) => `${site} está respondiendo…`,
+      tooltipResponseReady: () => 'Notificador IA — Respuesta lista',
+    };
+    let receive;
+    const intervals = new Map(), responses = new Map();
+    let next = 0;
+    const mockApi = {
+      i18n: { getMessage: (key, subs) => (catalog[key] ? catalog[key](subs || []) : '') },
+      runtime: { onMessage: { addListener: fn => { receive = fn; } }, onInstalled: { addListener() {} } },
+      windows: { WINDOW_ID_NONE: -1, onFocusChanged: { addListener() {} }, get: async id => ({ id, focused: false }) },
+      permissions: { contains: async () => false, onAdded: { addListener() {} }, onRemoved: { addListener() {} } },
+      tabs: {
+        onRemoved: { addListener() {} },
+        onActivated: { addListener() {} },
+        onUpdated: { addListener() {} },
+        get: async id => ({ id, active: false, windowId: 1 }),
+        query: async () => [],
+        sendMessage: id => Promise.resolve({ isGenerating: Boolean(responses.get(id)), site: 'chatgpt' }),
+      },
+      storage: { local: { get: async () => ({ playSound: false }), set() {} } },
+      browserAction: {
+        setBadgeText() {},
+        setBadgeBackgroundColor() {},
+        setTitle: ({ title }) => titles.push(title),
+      },
+    };
+    vm.runInNewContext(source(`${prefix}background.js`), {
+      [api]: mockApi,
+      console: { log() {}, error() {} },
+      setInterval: fn => { intervals.set(++next, fn); return next; },
+      clearInterval: id => intervals.delete(id),
+      setTimeout: () => ++next,
+      clearTimeout() {},
+    });
+    receive({ type: 'startObserving', site: 'chatgpt' }, { tab: { id: 1 } });
+    responses.set(1, true);
+    for (const fn of [...intervals.values()]) fn();
+    await flush();
+    assert.equal(titles.at(-1), 'ChatGPT está respondiendo…');
+    responses.set(1, false);
+    for (const fn of [...intervals.values()]) fn();
+    await flush();
+    assert.equal(titles.at(-1), 'Notificador IA — Respuesta lista');
+  });
+
+  test(`${api}: popup hydrates RTL direction, data-i18n labels, and feedback responses`, () => {
+    const nodes = new Map();
+    const makeNode = (i18nKey = '') => {
+      const listeners = {};
+      return {
+        checked: false,
+        hidden: true,
+        textContent: '',
+        classList: { add() {}, remove() {} },
+        getAttribute: name => (name === 'data-i18n' ? i18nKey : null),
+        addEventListener: (name, fn) => { listeners[name] = fn; },
+        fire: name => listeners[name](),
+      };
+    };
+    const soundSpan = makeNode('popupSoundLabel');
+    nodes.set('feedbackPrompt', makeNode('popupFeedbackPrompt'));
+    nodes.set('btnYes', makeNode('popupFeedbackYes'));
+    nodes.set('btnNo', makeNode('popupFeedbackNo'));
+    const docEl = { lang: 'en', dir: 'ltr' };
+    const document = {
+      documentElement: docEl,
+      getElementById: id => { if (!nodes.has(id)) nodes.set(id, makeNode()); return nodes.get(id); },
+      querySelector: selector => document.getElementById(selector.slice(1)),
+      querySelectorAll: () => [soundSpan, nodes.get('feedbackPrompt'), nodes.get('btnYes'), nodes.get('btnNo')],
+    };
+    const messages = {
+      '@@bidi_dir': 'rtl',
+      popupSoundLabel: 'صوت التنبيه',
+      popupFeedbackPrompt: 'هل تعجبك الإضافة؟',
+      popupFeedbackYes: 'نعم',
+      popupFeedbackNo: 'لا',
+      popupFeedbackThanksPositive: 'يسعدنا سماع ذلك.',
+      popupFeedbackThanksNegative: 'نأسف لسماع ذلك.',
+    };
+    const mockApi = {
+      i18n: {
+        getUILanguage: () => 'ar',
+        getMessage: key => messages[key] || '',
+      },
+      runtime: { getManifest: () => ({ optional_permissions: [] }) },
+      storage: { local: { get: async () => ({ playSound: true }), set() {} } },
+      permissions: { contains: async () => false, request: async () => false, remove: async () => true },
+    };
+    vm.runInNewContext(source(`${prefix}popup.js`), { [api]: mockApi, document, console: { log() {}, error() {} } });
+    assert.equal(docEl.lang, 'ar');
+    assert.equal(docEl.dir, 'rtl');
+    assert.equal(soundSpan.textContent, 'صوت التنبيه');
+    assert.equal(nodes.get('feedbackPrompt').textContent, 'هل تعجبك الإضافة؟');
+    nodes.get('btnYes').fire('click');
+    assert.equal(nodes.get('feedbackPrompt').textContent, 'يسعدنا سماع ذلك.');
+    nodes.get('btnNo').fire('click');
+    assert.equal(nodes.get('feedbackPrompt').textContent, 'نأسف لسماع ذلك.');
+  });
+}

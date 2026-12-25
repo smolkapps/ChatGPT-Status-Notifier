@@ -1,0 +1,68 @@
+{
+  "appName": {
+    "message": "AI చాట్ స్థితి నోటిఫైయర్",
+    "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
+  },
+  "appDesc": {
+    "message": "ChatGPT, Claude, Gemini లేదా Perplexity సమాధానం పూర్తి చేయగానే టూల్‌బార్ బ్యాడ్జ్, ట్యాబ్ అలర్ట్, ధ్వని.",
+    "description": "Short extension description in manifest.json and store summary (max 132 characters)."
+  },
+  "tooltipGenerating": {
+    "message": "$SITE$ సమాధానాన్ని రూపొందిస్తోంది…",
+    "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "ChatGPT"
+      }
+    }
+  },
+  "tooltipResponseReady": {
+    "message": "AI చాట్ స్థితి నోటిఫైయర్ — సమాధానం సిద్ధం",
+    "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
+  },
+  "popupSoundLabel": {
+    "message": "ధ్వని",
+    "description": "Checkbox label in the toolbar popup to toggle the completion sound."
+  },
+  "popupPerplexityLabel": {
+    "message": "Perplexity లో కూడా తెలియజేయి",
+    "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
+  },
+  "popupFeedbackPrompt": {
+    "message": "ఈ ఎక్స్‌టెన్షన్ మీకు నచ్చిందా?",
+    "description": "Feedback question shown at the bottom of the toolbar popup."
+  },
+  "popupFeedbackYes": {
+    "message": "అవును",
+    "description": "Positive response button for the popup feedback question."
+  },
+  "popupFeedbackNo": {
+    "message": "కాదు",
+    "description": "Negative response button for the popup feedback question."
+  },
+  "popupFeedbackThanksPositive": {
+    "message": "విన్నందుకు సంతోషం.",
+    "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
+  },
+  "popupFeedbackThanksNegative": {
+    "message": "విన్నందుకు చింతిస్తున్నాము.",
+    "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
+  },
+  "popupRateLink": {
+    "message": "యాడ్-ఆన్ స్టోర్‌లో సమీక్ష రాయండి",
+    "description": "Link text inviting satisfied users to review the add-on."
+  },
+  "popupEmailSupportLink": {
+    "message": "సమస్యను నివేదించండి (ఈమెయిల్ సపోర్ట్)",
+    "description": "Link text opening an email to support when the user reports a problem."
+  },
+  "optionsTitle": {
+    "message": "ఎంపికలు",
+    "description": "Page title and heading for the extension options page."
+  },
+  "optionsPlaySound": {
+    "message": "AI తన సమాధానాన్ని పూర్తి చేసినప్పుడు ధ్వనిని ప్లే చేయి",
+    "description": "Checkbox label on the extension options page."
+  }
+}

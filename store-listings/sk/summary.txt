@@ -1,0 +1,1 @@
+Odznak na lište, značka karty a voliteľný zvuk, keď ChatGPT, Claude, Gemini alebo Perplexity dokončí odpoveď.

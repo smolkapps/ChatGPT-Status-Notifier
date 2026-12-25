@@ -1,0 +1,1 @@
+ChatGPT・Claude・Gemini・Perplexityの回答完了をツールバーバッジ、タブ表示、通知音でお知らせします。

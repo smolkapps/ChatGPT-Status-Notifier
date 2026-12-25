@@ -1,0 +1,1 @@
+Plakietka, oznaczenie karty i opcjonalny dźwięk, gdy ChatGPT, Claude, Gemini lub Perplexity skończy odpowiadać.

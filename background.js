@@ -17,10 +17,31 @@ let badgeClearTimeout = null;
 let tabStates = {}; // Map of tabId -> { isChecking: boolean, isGenerating: boolean, site: string, hasStarted: boolean, checks: number, intervalId: number }
 const unseenTabs = new Set(); // Tabs with a finished response the user has not looked at
 
+const SITE_LABELS = {
+    chatgpt: "ChatGPT",
+    claude: "Claude",
+    gemini: "Gemini",
+    perplexity: "Perplexity"
+};
+
+function getLocalizedMessage(key, substitutions) {
+    if (browser.i18n && typeof browser.i18n.getMessage === "function") {
+        return browser.i18n.getMessage(key, substitutions) || "";
+    }
+    return "";
+}
+
+function setActionTitle(title) {
+    if (title && browser.browserAction && typeof browser.browserAction.setTitle === "function") {
+        browser.browserAction.setTitle({ title });
+    }
+}
+
 // Evaluates all tracked tabs and updates the extension badge accordingly
 function evaluateGlobalState(lastActiveSite) {
     if (unseenTabs.size > 0 || badgeClearTimeout !== null) {
         browser.browserAction.setBadgeText({ text: "!" });
+        setActionTitle(getLocalizedMessage("tooltipResponseReady"));
         return;
     }
     let anyGenerating = false;
@@ -39,8 +60,11 @@ function evaluateGlobalState(lastActiveSite) {
         browser.browserAction.setBadgeText({ text: "…" });
         const badgeColor = activeSite === 'claude' ? "#7F5AF0" : "#00FF00"; // Purple for Claude, Green for ChatGPT
         browser.browserAction.setBadgeBackgroundColor({ color: badgeColor });
+        const siteLabel = SITE_LABELS[activeSite] || "AI";
+        setActionTitle(getLocalizedMessage("tooltipGenerating", [siteLabel]));
     } else {
         browser.browserAction.setBadgeText({ text: "" });
+        setActionTitle(getLocalizedMessage("appName"));
     }
 }
 

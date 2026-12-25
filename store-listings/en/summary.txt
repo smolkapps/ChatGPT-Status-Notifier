@@ -1,0 +1,1 @@
+Toolbar badge, tab alert, and optional sound when ChatGPT, Claude, Gemini, or Perplexity finishes a response.
