@@ -55,6 +55,11 @@ jobs:
       - name: Verify extension i18n and store listings
         run: python3 tests/test_extension_i18n.py
 
+      # The scheduled verifier copies a fixed file list to its sandbox; a test that
+      # reads a file missing from that list fails there but not here.
+      - name: Verify the scheduled verifier uploads every file the tests need
+        run: python3 tools/agent/scripts/test_novita_verify.py
+
       # Produce the distributable .zip exactly as the publish job would, proving
       # the package builds cleanly.
       - name: Build add-on (web-ext build)

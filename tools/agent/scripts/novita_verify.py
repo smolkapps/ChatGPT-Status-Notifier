@@ -36,6 +36,7 @@ UPLOAD_FILES = [
 UPLOAD_DIRS = [
     "icons",
     "_locales",
+    "store-listings",
     "edge-build",
     "tests",
 ]

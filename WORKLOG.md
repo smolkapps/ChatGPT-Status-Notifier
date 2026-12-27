@@ -128,3 +128,13 @@ Merged `fix/novita-verify-i18n-upload`, which uploads the new files the sandbox 
 Validation: 6/6 i18n tests, 66/66 Node tests, 1/1 verifier upload test, web-ext lint 0/0/0.
 
 Next: push (this triggers the release), confirm tag `v0.1.3` and AMO's version list, then update the store listing text in every language AMO supports, and the product page, once 0.1.3 is public.
+
+## 2026-12-27 — 0.1.3 submitted; verifier works on its schedule
+
+Release: run 52096964979 submitted 0.1.3 from ca62960 and pushed tag `v0.1.3`. AMO lists it as `unreviewed`; 0.1.2 stays public until Mozilla approves it.
+
+Store listing: the translated listing text existed only in this repo. `tools/release-notes.mjs` now sends it with each release, for the 34 AMO languages we have text for (AMO offers 44). The English store name is not sent, so releases do not rename the page. 0.1.3 was submitted before this change, so its listing needs one manual update after approval. The text describes 0.1.3 and must not go live while 0.1.2 is public.
+
+Scheduled verifier on the Mac: Full Disk Access removed the hang on opening this repository. The next stall was `uv` unpacking into its cache on an overloaded external drive, so the LaunchAgent now sets `UV_CACHE_DIR` to the agent's own state folder. A full run under launchd finished in 65s with overall PASS (live ChatGPT and Gemini pass; Claude and Perplexity need a login). That run also caught `store-listings/` missing from the sandbox upload list; fixed, and the upload test now runs in CI.
+
+Next: after approval, update the listing and the product page to 0.1.3.
