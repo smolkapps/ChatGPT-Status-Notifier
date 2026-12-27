@@ -68,6 +68,8 @@ test('release-notes: listing text is sent in every language AMO offers and we tr
   assert.deepEqual(Object.keys(description).sort(), expected);
   assert.deepEqual(Object.keys(name).sort(), expected.filter(code => code !== 'en-US'), 'a release must not rename the store page');
   assert.equal(description.de, read('store-listings/de/amo-description.md').trim());
+  assert.match(read('store-listings/fa/amo-description.md'), /\u200c/);
+  assert.doesNotMatch(description.fa, /\u200c/, 'AMO deletes this character, joining Persian words');
   for (const text of Object.values(name)) assert.ok(text.length > 0 && text.length <= 50);
   for (const text of Object.values(summary)) assert.ok(text.length > 0 && text.length <= 250);
 });

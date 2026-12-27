@@ -52,8 +52,9 @@ if (end === -1) end = lines.length;
 const notes = lines.slice(start + 1, end).join('\n').replace(/^### (.+)$/gm, '**$1**').trim();
 if (notes === '') fail(`the CHANGELOG.md section for ${version} is empty`);
 
+// AMO deletes zero-width non-joiners, which would run Persian words together.
 const listing = file => Object.fromEntries(Object.entries(LISTINGS).map(([locale, folder]) =>
-  [locale, readFileSync(new URL(`store-listings/${folder}/${file}`, root), 'utf8').trim()]));
+  [locale, readFileSync(new URL(`store-listings/${folder}/${file}`, root), 'utf8').trim().replaceAll('\u200c', ' ')]));
 const { 'en-US': _englishName, ...name } = listing('name.txt');
 
 const metadata = {
