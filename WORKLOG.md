@@ -156,3 +156,9 @@ The owner-approved reply is on issue #1 and the issue is closed.
 The two one-star AMO reviews still show replies saying 0.1.2 fixed the problem. AMO refuses API keys for review replies (401; its ratings API accepts only a signed-in session), so the owner has to paste the corrected text. AMO emails a reviewer about a new reply but not an edited one.
 
 Next: owner updates the two replies. Translating the product page is with the localization campaign.
+
+## 2026-12-27 — Review replies corrected and store icon replaced
+
+Both one-star AMO reviews now carry the owner-approved replies about 0.1.3, posted from a signed-in Firefox and read back from the public API. The store page still used the old black icon, which nearly disappears in dark mode; it now uses `icons/icon128.png`.
+
+Next: watch reviews and daily users.
