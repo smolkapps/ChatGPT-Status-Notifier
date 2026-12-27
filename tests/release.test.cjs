@@ -53,6 +53,25 @@ test('release-notes: current version has notes equal to its CHANGELOG section', 
   assert.doesNotMatch(notes['en-US'], /^#/m, 'AMO strips Markdown headings');
 });
 
+test('release-notes: listing text is sent in every language AMO offers and we translate', () => {
+  const out = path.join(tmpDir(), 'amo.json');
+  execFileSync(process.execPath, [releaseNotesTool, out], { stdio: 'pipe' });
+  const { name, summary, description } = JSON.parse(fs.readFileSync(out, 'utf8'));
+  // PROD_LANGUAGES in mozilla/addons-server; AMO rejects any other code.
+  const amo = ['cs', 'de', 'dsb', 'el', 'en-CA', 'en-GB', 'en-US', 'es-AR', 'es-CL', 'es-ES', 'es-MX', 'fa', 'fi', 'fr',
+    'fur', 'fy-NL', 'he', 'hr', 'hsb', 'hu', 'ia', 'it', 'ja', 'ka', 'kab', 'ko', 'nb-NO', 'nl', 'nn-NO', 'pl', 'pt-BR',
+    'pt-PT', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv-SE', 'tr', 'uk', 'vi', 'zh-CN', 'zh-TW'];
+  // No translation of ours, or English that would only repeat the default.
+  const untranslated = ['dsb', 'en-CA', 'en-GB', 'fur', 'fy-NL', 'hsb', 'ia', 'ka', 'kab', 'sq'];
+  const expected = amo.filter(code => !untranslated.includes(code));
+  assert.deepEqual(Object.keys(summary).sort(), expected);
+  assert.deepEqual(Object.keys(description).sort(), expected);
+  assert.deepEqual(Object.keys(name).sort(), expected.filter(code => code !== 'en-US'), 'a release must not rename the store page');
+  assert.equal(description.de, read('store-listings/de/amo-description.md').trim());
+  for (const text of Object.values(name)) assert.ok(text.length > 0 && text.length <= 50);
+  for (const text of Object.values(summary)) assert.ok(text.length > 0 && text.length <= 250);
+});
+
 test('release-notes: a missing or empty section fails and writes nothing', () => {
   const dir = tmpDir();
   fs.mkdirSync(path.join(dir, 'tools'));
