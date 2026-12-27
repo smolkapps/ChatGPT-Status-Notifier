@@ -1,13 +1,7 @@
 package feedback
 
 import (
-	"bytes"
 	"context"
-	"crypto/hmac"
-	"crypto/rand"
-	"crypto/sha256"
-	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -125,7 +119,7 @@ func FetchAMOReviews(ctx context.Context, client *http.Client, baseURL, slug str
 			Author:             author,
 			Title:              fmt.Sprintf("AMO %d★ review (v%s)", r.Score, version),
 			Body:               strings.TrimSpace(r.Body),
-			URL:                fmt.Sprintf("https://addons.mozilla.org/en-US/firefox/addon/%s/reviews/%d/", url.PathEscape(slug), r.ID),
+			URL:                AMOReviewURL(slug, r.ID),
 			Score:              r.Score,
 			Version:            version,
 			AMOReviewID:        r.ID,
@@ -136,60 +130,11 @@ func FetchAMOReviews(ctx context.Context, client *http.Client, baseURL, slug str
 	return out, nil
 }
 
-// SignAMOJWT generates an HS256 JWT accepted by addons.mozilla.org API v5.
-func SignAMOJWT(issuer, secret string, now time.Time) (string, error) {
-	if issuer == "" || secret == "" {
-		return "", fmt.Errorf("AMO_JWT_ISSUER and AMO_JWT_SECRET are required")
-	}
-	nonce := make([]byte, 16)
-	if _, err := rand.Read(nonce); err != nil {
-		return "", err
-	}
-	enc := base64.RawURLEncoding.EncodeToString
-	header, _ := json.Marshal(map[string]string{"alg": "HS256", "typ": "JWT"})
-	claims, _ := json.Marshal(map[string]any{
-		"iss": issuer,
-		"jti": hex.EncodeToString(nonce),
-		"iat": now.Unix(),
-		"exp": now.Add(3 * time.Minute).Unix(),
-	})
-	signingInput := enc(header) + "." + enc(claims)
-	mac := hmac.New(sha256.New, []byte(secret))
-	mac.Write([]byte(signingInput))
-	sig := enc(mac.Sum(nil))
-	return signingInput + "." + sig, nil
-}
-
-// PostAMOReply posts a developer reply to a Mozilla Add-ons review.
-func PostAMOReply(ctx context.Context, client *http.Client, baseURL, issuer, secret string, reviewID int64, body string) (string, error) {
-	if baseURL == "" {
-		baseURL = DefaultAMOBaseURL
-	}
-	if client == nil {
-		client = &http.Client{Timeout: 20 * time.Second}
-	}
-	token, err := SignAMOJWT(issuer, secret, time.Now().UTC())
-	if err != nil {
-		return "", err
-	}
-	payload, _ := json.Marshal(map[string]string{"body": strings.TrimSpace(body)})
-	endpoint := fmt.Sprintf("%s/api/v5/ratings/rating/%d/reply/", strings.TrimRight(baseURL, "/"), reviewID)
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(payload))
-	if err != nil {
-		return "", err
-	}
-	req.Header.Set("Authorization", "JWT "+token)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "status-notifier-agent/1.0")
-
-	resp, err := client.Do(req)
-	if err != nil {
-		return "", fmt.Errorf("post AMO reply: %w", err)
-	}
-	defer resp.Body.Close()
-	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return "", fmt.Errorf("AMO reply HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(raw)))
-	}
-	return endpoint, nil
+// AMOReviewURL returns the public Mozilla Add-ons page for a specific review.
+// Developer replies must be pasted manually in a signed-in browser: AMO's
+// RatingViewSet does not enable JWT authentication and returns HTTP 401 to
+// AMO_JWT_ISSUER/AMO_JWT_SECRET keys. Mozilla also emails reviewers only when
+// a reply is newly posted, not when an existing reply is edited.
+func AMOReviewURL(slug string, reviewID int64) string {
+	return fmt.Sprintf("https://addons.mozilla.org/en-US/firefox/addon/%s/reviews/%d/", url.PathEscape(slug), reviewID)
 }

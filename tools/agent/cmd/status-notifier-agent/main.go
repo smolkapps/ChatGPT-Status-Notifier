@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
@@ -426,14 +427,18 @@ func cmdRespond(ctx context.Context, args []string) error {
 		return err
 	}
 	id := fs.Arg(0)
+	return runRespond(ctx, cfg, store, id, *message, *messageFile, *confirm, os.Stdout, os.Stdin, isInteractiveStdin())
+}
+
+func runRespond(ctx context.Context, cfg *config.Config, store *state.Store, id, message, messageFile string, confirm bool, out io.Writer, in io.Reader, interactive bool) error {
 	var e feedback.PendingEntry
 	if err := store.LoadPending(id, &e); err != nil {
 		return err
 	}
 
-	replyText := strings.TrimSpace(*message)
-	if *messageFile != "" {
-		data, err := os.ReadFile(*messageFile)
+	replyText := strings.TrimSpace(message)
+	if messageFile != "" {
+		data, err := os.ReadFile(messageFile)
 		if err != nil {
 			return err
 		}
@@ -446,29 +451,44 @@ func cmdRespond(ctx context.Context, args []string) error {
 		return fmt.Errorf("no drafted response found for %s; pass --message or run `triage %s` first", id, id)
 	}
 
-	target := e.Item.URL
+	target := strings.TrimSpace(e.Item.URL)
+	if target == "" && e.Item.Source == feedback.SourceAMO && cfg.AMOSlug != "" && e.Item.AMOReviewID > 0 {
+		target = feedback.AMOReviewURL(cfg.AMOSlug, e.Item.AMOReviewID)
+	}
 	if target == "" {
 		target = e.Item.ReplyToEmail
 	}
-	fmt.Printf("=== EXACT RESPONSE PREVIEW ===\n")
-	fmt.Printf("Item ID: %s\nSource:  %s\nTarget:  %s\nAuthor:  %s\nTitle:   %s\n", e.Item.ID, e.Item.Source, target, e.Item.Author, e.Item.Title)
-	fmt.Printf("--- VERBATIM REPLY BODY ---\n%s\n--- END VERBATIM REPLY BODY ---\n", replyText)
+	fmt.Fprintf(out, "=== EXACT RESPONSE PREVIEW ===\n")
+	fmt.Fprintf(out, "Item ID: %s\nSource:  %s\nTarget:  %s\nAuthor:  %s\nTitle:   %s\n", e.Item.ID, e.Item.Source, target, e.Item.Author, e.Item.Title)
+	fmt.Fprintf(out, "--- VERBATIM REPLY BODY ---\n%s\n--- END VERBATIM REPLY BODY ---\n", replyText)
 
-	if !*confirm {
-		if !isInteractiveStdin() {
-			fmt.Printf("\nApproval required. Re-run with --confirm to send this exact text:\n  status-notifier-agent respond --confirm %q\n", id)
+	if e.Item.Source == feedback.SourceAMO {
+		fmt.Fprintf(out, "\nMozilla Add-ons (AMO) review replies cannot be posted with JWT API keys\n")
+		fmt.Fprintf(out, "(POST /api/v5/ratings/rating/<id>/reply/ returns HTTP 401; RatingViewSet accepts only a signed-in web session).\n")
+		fmt.Fprintf(out, "Open the review in a signed-in browser and paste the exact text above:\n  %s\n", target)
+		fmt.Fprintf(out, "Note: Mozilla emails the reviewer only when a reply is newly posted, not when an existing reply is edited.\n")
+		fmt.Fprintf(out, "Item %q remains pending until the next `poll` sees the live reply (or run `dismiss`).\n", id)
+		return nil
+	}
+
+	if !confirm {
+		if !interactive {
+			fmt.Fprintf(out, "\nApproval required. Re-run with --confirm to send this exact text:\n  status-notifier-agent respond --confirm %q\n", id)
 			return nil
 		}
-		fmt.Print("\nSend this exact verbatim reply? Type 'yes' to confirm: ")
-		reader := bufio.NewReader(os.Stdin)
+		fmt.Fprint(out, "\nSend this exact verbatim reply? Type 'yes' to confirm: ")
+		reader := bufio.NewReader(in)
 		ans, _ := reader.ReadString('\n')
 		if strings.ToLower(strings.TrimSpace(ans)) != "yes" {
-			fmt.Println("Canceled. Nothing sent.")
+			fmt.Fprintln(out, "Canceled. Nothing sent.")
 			return nil
 		}
 	}
 
-	var replyURL string
+	var (
+		replyURL string
+		err      error
+	)
 	switch e.Item.Source {
 	case feedback.SourceGitHubIssue, feedback.SourceGitHubComment:
 		ghToken := feedback.ResolveGitHubToken(cfg.Secret("GH_TOKEN"))
@@ -479,19 +499,7 @@ func cmdRespond(ctx context.Context, args []string) error {
 		if err != nil {
 			return err
 		}
-		fmt.Printf("Posted GitHub comment: %s\n", replyURL)
-	case feedback.SourceAMO:
-		issuer := cfg.Secret("AMO_JWT_ISSUER")
-		secret := cfg.Secret("AMO_JWT_SECRET")
-		if issuer == "" || secret == "" {
-			fmt.Printf("AMO_JWT_ISSUER / AMO_JWT_SECRET not set locally.\nOpen AMO reply page to post manually: %s\n", e.Item.URL)
-			return nil
-		}
-		replyURL, err = feedback.PostAMOReply(ctx, nil, "", issuer, secret, e.Item.AMOReviewID, replyText)
-		if err != nil {
-			return err
-		}
-		fmt.Printf("Posted AMO developer reply: %s\n", replyURL)
+		fmt.Fprintf(out, "Posted GitHub comment: %s\n", replyURL)
 	default:
 		return fmt.Errorf("automated reply delivery not configured for source %q (recipient: %s); send via your mail responder after approval", e.Item.Source, e.Item.ReplyToEmail)
 	}
@@ -763,11 +771,10 @@ func cmdStatus(args []string) error {
 		fmt.Printf(" (%s)", strings.Join(parts, ", "))
 	}
 	fmt.Println()
-	fmt.Printf("SecretsConfigured: novita=%v notte=%v telegram=%v amo_jwt=%v\n",
+	fmt.Printf("SecretsConfigured: novita=%v notte=%v telegram=%v\n",
 		cfg.Secret(cfg.Verify.NovitaKeyEnv) != "",
 		cfg.Secret(cfg.Verify.NotteKeyEnv) != "",
 		cfg.Secret(cfg.Notify.TelegramTokenEnv) != "" && cfg.Secret(cfg.Notify.TelegramChatEnv) != "",
-		cfg.Secret("AMO_JWT_ISSUER") != "" && cfg.Secret("AMO_JWT_SECRET") != "",
 	)
 	return nil
 }

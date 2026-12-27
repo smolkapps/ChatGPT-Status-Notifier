@@ -6,7 +6,6 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"time"
 )
 
 func TestClassifyAMONoise(t *testing.T) {
@@ -78,7 +77,7 @@ func TestClassifyAMONoise(t *testing.T) {
 	}
 }
 
-func TestFetchAMOReviewsAndSignJWT(t *testing.T) {
+func TestFetchAMOReviews(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet && strings.Contains(r.URL.Path, "/ratings/rating/") {
 			w.Header().Set("Content-Type", "application/json")
@@ -86,15 +85,6 @@ func TestFetchAMOReviewsAndSignJWT(t *testing.T) {
 				{"id":101,"created":"2026-12-17T08:00:00Z","score":5,"body":null,"user":{"name":"spam cc77.xyz"},"version":{"version":"2.0.0"},"reply":null},
 				{"id":102,"created":"2026-12-18T01:00:00Z","score":2,"body":"Gemini stopped notifying","user":{"name":"Bob"},"version":{"version":"2.0.0"},"reply":null}
 			]}`))
-			return
-		}
-		if r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/102/reply/") {
-			if !strings.HasPrefix(r.Header.Get("Authorization"), "JWT ") {
-				w.WriteHeader(http.StatusUnauthorized)
-				return
-			}
-			w.WriteHeader(http.StatusCreated)
-			_, _ = w.Write([]byte(`{"id":999}`))
 			return
 		}
 		w.WriteHeader(http.StatusNotFound)
@@ -114,17 +104,9 @@ func TestFetchAMOReviewsAndSignJWT(t *testing.T) {
 	if items[1].NoiseReason != "" || items[1].ID != "amo:102" {
 		t.Fatalf("expected actionable amo:102, got %+v", items[1])
 	}
-
-	tok, err := SignAMOJWT("user:123:456", "supersecret", time.Unix(1700000000, 0))
-	if err != nil {
-		t.Fatalf("SignAMOJWT: %v", err)
-	}
-	if len(strings.Split(tok, ".")) != 3 {
-		t.Fatalf("invalid JWT shape: %q", tok)
-	}
-
-	if _, err := PostAMOReply(context.Background(), srv.Client(), srv.URL, "user:123:456", "supersecret", 102, "Thanks, checking Gemini now."); err != nil {
-		t.Fatalf("PostAMOReply: %v", err)
+	wantURL := "https://addons.mozilla.org/en-US/firefox/addon/ai-status-notifier/reviews/102/"
+	if items[1].URL != wantURL {
+		t.Fatalf("expected review URL %q, got %q", wantURL, items[1].URL)
 	}
 }
 
