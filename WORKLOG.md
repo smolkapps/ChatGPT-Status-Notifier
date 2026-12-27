@@ -138,3 +138,13 @@ Store listing: the translated listing text existed only in this repo. `tools/rel
 Scheduled verifier on the Mac: Full Disk Access removed the hang on opening this repository. The next stall was `uv` unpacking into its cache on an overloaded external drive, so the LaunchAgent now sets `UV_CACHE_DIR` to the agent's own state folder. A full run under launchd finished in 65s with overall PASS (live ChatGPT and Gemini pass; Claude and Perplexity need a login). That run also caught `store-listings/` missing from the sandbox upload list; fixed, and the upload test now runs in CI.
 
 Next: after approval, update the listing and the product page to 0.1.3.
+
+## 2026-12-27 — 0.1.3 public, store page translated, website live
+
+AMO approved 0.1.3 within minutes of the upload. The public package's scripts, pages and Norwegian text match tag `v0.1.3`, and it ran correctly in Firefox 159 against a local copy of ChatGPT.
+
+Store page: name, summary and description are live in 34 languages. AMO deletes zero-width non-joiners, which joined Persian words, so the release script now sends spaces instead. It also drops right-to-left marks from the Hebrew text, which does not change the words.
+
+Website: the product page, add-ons index, home page link, `llms.txt` and sitemap describe 0.1.3. Pages checked at 1365px and 390px, light and dark; all assets return 200.
+
+Next: post the owner-approved replies on issue #1 and the two one-star reviews, then close the issue.
