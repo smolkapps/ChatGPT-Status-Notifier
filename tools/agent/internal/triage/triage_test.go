@@ -52,3 +52,22 @@ func TestTriageItemOpenAICompatAndInjectionQuarantine(t *testing.T) {
 		t.Fatalf("expected injection_detected=true")
 	}
 }
+
+func TestClaudeTriageArgsDisableToolsAndMCP(t *testing.T) {
+	args := claudeTriageArgs("claude-sonnet-4-6")
+	var hasToolsEmpty, hasStrictMCP, hasAllowedTools bool
+	for i, a := range args {
+		if a == "--tools" && i+1 < len(args) && args[i+1] == "" {
+			hasToolsEmpty = true
+		}
+		if a == "--strict-mcp-config" {
+			hasStrictMCP = true
+		}
+		if a == "--allowedTools" {
+			hasAllowedTools = true
+		}
+	}
+	if !hasToolsEmpty || !hasStrictMCP || hasAllowedTools {
+		t.Fatalf("unexpected claude triage flags: %q", args)
+	}
+}

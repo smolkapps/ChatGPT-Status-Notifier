@@ -10,7 +10,7 @@ Zero-token daily feedback watcher and 4-week verification/repair agent for **AI 
 - When **no** new actionable feedback exists, updates state and exits cleanly (`llm_tokens=0`).
 - When **new actionable feedback** arrives:
   1. Persists the item under `<state_dir>/pending/` (`0600`).
-  2. Runs a **confined, zero-tool LLM triage pass** (pure HTTPS OpenAI-compatible chat completion or `claude -p --allowedTools ""` / read-only `codex exec`) with strict untrusted-data delimiters and prompt-injection quarantine.
+  2. Runs a **confined, zero-tool LLM triage pass** (pure HTTPS OpenAI-compatible chat completion or `claude -p --tools "" --strict-mcp-config` / read-only `codex exec`) with strict untrusted-data delimiters and prompt-injection quarantine.
   3. Produces both choices for the maintainer:
      - **Option 1 — Quick response:** `status-notifier-agent respond <item-id>` (prints exact target + verbatim body; requires explicit `--confirm` or interactive `yes` before posting to GitHub or AMO).
      - **Option 2 — Update the app:** `status-notifier-agent update --open-pr <item-id>` (creates an isolated git worktree/branch, invokes the configured coding agent, verifies `node --check` + `node --test tests/*.test.cjs`, commits on the branch, and optionally opens a Draft PR — never pushes to `main` or publishes to AMO).
