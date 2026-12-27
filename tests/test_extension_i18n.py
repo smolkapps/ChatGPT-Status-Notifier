@@ -15,6 +15,10 @@ REQUIRED_LOCALES = {
     "ta", "te", "th", "vi", "id", "ms", "ja", "ko", "zh_CN", "zh_TW", "my",
 }
 
+# Firefox names Norwegian nb-NO and nn-NO and never falls back to Chrome's "no",
+# so without these copies Norwegian users would see English.
+FIREFOX_LOCALE_ALIASES = {"nb": "no", "nn": "no"}
+
 EXPECTED_SCRIPT_REGEX = {
     "am": re.compile(r"[\u1200-\u137F]"),
     "ar": re.compile(r"[\u0600-\u06FF]"),
@@ -118,6 +122,16 @@ class ExtensionI18nTests(unittest.TestCase):
                 root_msg.read_bytes(),
                 edge_msg.read_bytes(),
                 f"edge-build/_locales/{locale}/messages.json drifted from _locales/{locale}/messages.json",
+            )
+
+    def test_firefox_locale_aliases_match_their_source(self) -> None:
+        for alias, source in FIREFOX_LOCALE_ALIASES.items():
+            alias_msg = self.locales_dir / alias / "messages.json"
+            self.assertTrue(alias_msg.is_file(), f"Missing _locales/{alias}/ (Firefox does not read _locales/{source}/)")
+            self.assertEqual(
+                alias_msg.read_bytes(),
+                (self.locales_dir / source / "messages.json").read_bytes(),
+                f"_locales/{alias}/ drifted from _locales/{source}/",
             )
 
     def test_key_parity_placeholders_and_character_limits(self) -> None:
@@ -253,7 +267,11 @@ class ExtensionI18nTests(unittest.TestCase):
         rev = policy.get("policy_revision")
         self.assertTrue(isinstance(rev, str) and rev, "policy_revision must be a non-empty string")
 
-        shipped = sorted(p.name for p in self.locales_dir.iterdir() if p.is_dir())
+        shipped = sorted(
+            p.name
+            for p in self.locales_dir.iterdir()
+            if p.is_dir() and p.name not in FIREFOX_LOCALE_ALIASES
+        )
         self.assertEqual(policy.get("locales"), shipped)
         synced = policy.get("locales_synced", {})
         self.assertEqual(set(synced.keys()), set(shipped))

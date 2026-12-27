@@ -14,3 +14,4 @@ node_modules/
 
 # Local compiled agent binary
 tools/agent/bin/
+__pycache__/

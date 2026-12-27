@@ -14,7 +14,7 @@
 
 ### Added
 - Perplexity support. It is off by default; turn it on from the toolbar button.
-- Localized interface and store metadata across 54 languages (including Burmese).
+- The add-on now appears in your Firefox language, with more than 45 languages included.
 
 ## [0.0.4] - 2023-05-17
 

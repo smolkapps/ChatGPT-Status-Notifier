@@ -84,7 +84,7 @@ Once pinned, navigate to [ChatGPT](https://chatgpt.com/), [Claude](https://claud
 
 Remember to ensure that the addon is enabled in your Firefox Extensions settings for it to function correctly.
 
-> **Note on Languages:** The extension interface and store listings are localized across 54 languages (see `_locales/` and `store-listings/`). If you use supported AI platforms in a non-English interface and a site change prevents typing detection, please open an issue so we can update the selector fallbacks.
+> **Note on Languages:** The extension interface and store listings are translated (see `_locales/` and `store-listings/`). If you use supported AI platforms in a non-English interface and a site change prevents typing detection, please open an issue so we can update the selector fallbacks.
 
 ## Contributing
 

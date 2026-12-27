@@ -116,3 +116,15 @@ Validation:
 - `cd tools/agent && go vet ./... && go test ./...`: 5/5 test packages pass.
 - `npx --yes web-ext@9.1.0 lint --source-dir=. --self-hosted`: 0 errors, 0 notices, 0 warnings; `web-ext build` produces a clean unsigned `.zip` containing `_locales/**`.
 - Headless Firefox via `geckodriver`: temporary add-on `{47d018dd-59c1-4de0-abca-c010ca272a81}` installed cleanly; `popup.html` and `options.html` verified interactively across 5 structural canary locales (`en`, `de`, `ja`, `ar` RTL, `my` Burmese tall script) with zero clipping or errors.
+
+## 2026-12-27 — Agreement accepted; Norwegian fix before the 0.1.3 release
+
+The owner accepted the AMO agreement (recorded by AMO at 09:12 UTC). AMO still lists 0.1.2 as the newest upload.
+
+Reviewed the localization commit before releasing it. Firefox's own locale matching (159.0.1) never selects `_locales/no`, because Firefox names Norwegian `nb-NO` and `nn-NO`; Norwegian users would have seen English. Added `nb` and `nn` copies with a test that failed first. `am`, `es_419`, `fil`, `ml` and `sw` are also never selected, because Firefox has no matching interface language; they stay for Chrome and Edge.
+
+Merged `fix/novita-verify-i18n-upload`, which uploads the new files the sandbox verifier needs.
+
+Validation: 6/6 i18n tests, 66/66 Node tests, 1/1 verifier upload test, web-ext lint 0/0/0.
+
+Next: push (this triggers the release), confirm tag `v0.1.3` and AMO's version list, then update the store listing text in every language AMO supports, and the product page, once 0.1.3 is public.
