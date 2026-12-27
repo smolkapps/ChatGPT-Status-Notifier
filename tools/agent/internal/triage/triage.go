@@ -172,16 +172,27 @@ func callOpenAICompat(ctx context.Context, client *http.Client, baseURL, apiKey,
 	return parsed.Choices[0].Message.Content, nil
 }
 
-// callConfinedClaudeCLI executes `claude -p` with an empty tool allowlist so untrusted feedback cannot run tools.
+func claudeTriageArgs(model string) []string {
+	args := []string{"-p", "--tools", "", "--strict-mcp-config", "--system-prompt", systemPrompt}
+	if model != "" {
+		args = append(args, "--model", model)
+	}
+	return args
+}
+
+// callConfinedClaudeCLI executes `claude -p` with all tools and MCP servers disabled in an empty temp directory.
 func callConfinedClaudeCLI(ctx context.Context, bin, model, userPrompt string) (string, error) {
 	if bin == "" {
 		bin = "claude"
 	}
-	args := []string{"-p", "--allowedTools", "", "--system-prompt", systemPrompt}
-	if model != "" {
-		args = append(args, "--model", model)
+	emptyDir, err := os.MkdirTemp("", "status-notifier-triage-*")
+	if err != nil {
+		return "", fmt.Errorf("claude triage tempdir: %w", err)
 	}
-	cmd := exec.CommandContext(ctx, bin, args...)
+	defer os.RemoveAll(emptyDir)
+
+	cmd := exec.CommandContext(ctx, bin, claudeTriageArgs(model)...)
+	cmd.Dir = emptyDir
 	cmd.Stdin = strings.NewReader(userPrompt)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

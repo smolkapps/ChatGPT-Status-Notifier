@@ -8,10 +8,12 @@ the sandbox in `finally`, and verifies the sandbox is no longer running.
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import pathlib
 import sys
+import tarfile
 import time
 import urllib.request
 from novita_sandbox import CommandExitException, Sandbox
@@ -26,10 +28,14 @@ UPLOAD_FILES = [
     "options.js",
     "web-ext-config.mjs",
     "test-button-logic.js",
+    "CHANGELOG.md",
+    "tools/release-notes.mjs",
+    ".github/workflows/ci.yml",
     ".github/workflows/publish.yml",
 ]
 UPLOAD_DIRS = [
     "icons",
+    "_locales",
     "edge-build",
     "tests",
 ]
@@ -53,6 +59,17 @@ def collect_repo_files(repo_dir: pathlib.Path) -> list[tuple[str, bytes]]:
             rel = p.relative_to(repo_dir).as_posix()
             files.append((rel, p.read_bytes()))
     return files
+
+
+def build_upload_tarball(files: list[tuple[str, bytes]]) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for rel, data in files:
+            info = tarfile.TarInfo(name=rel)
+            info.size = len(data)
+            info.mode = 0o644
+            tf.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
 
 
 def run_step(sbx: Sandbox, name: str, command: str, timeout: int = 180) -> dict:
@@ -105,18 +122,19 @@ def main() -> int:
         return 2
 
     files = collect_repo_files(repo_dir)
+    tarball = build_upload_tarball(files)
     sbx = Sandbox.create(timeout=300, api_key=api_key)
     sandbox_id = getattr(sbx, "sandbox_id", "") or ""
     steps: list[dict] = []
     try:
         t0 = time.monotonic()
-        for rel, data in files:
-            sbx.files.write(f"/tmp/ext/{rel}", data)
+        sbx.files.write("/tmp/ext.tgz", tarball)
+        sbx.commands.run("mkdir -p /tmp/ext && tar -xzf /tmp/ext.tgz -C /tmp/ext && rm -f /tmp/ext.tgz", timeout=60)
         steps.append({
             "name": "novita-upload",
             "status": "PASS",
             "duration_ms": int((time.monotonic() - t0) * 1000),
-            "output": f"uploaded {len(files)} files",
+            "output": f"uploaded {len(files)} files ({len(tarball)} bytes tar.gz)",
         })
 
         steps.append(run_step(
