@@ -1,1 +1,1 @@
-Insignă în bară, marcaj pe filă și sunet opțional când ChatGPT, Claude, Gemini sau Perplexity termină răspunsul.
+Indicator în bara de instrumente, alertă pe filă și sunet opțional când ChatGPT, Claude, Gemini sau Perplexity termină un răspuns.

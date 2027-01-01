@@ -1,1 +1,1 @@
-MI tērzēšanas statusa paziņotājs
+Paziņojumi par MI tērzēšanas statusu

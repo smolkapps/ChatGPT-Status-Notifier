@@ -1,1 +1,1 @@
-Badge, alerte d’onglet et son optionnel dès que ChatGPT, Claude, Gemini ou Perplexity a fini de répondre.
+Badge dans la barre d’outils, alerte d’onglet et son facultatif dès que ChatGPT, Claude, Gemini ou Perplexity termine une réponse.

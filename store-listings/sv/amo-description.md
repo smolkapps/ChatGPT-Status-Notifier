@@ -1,14 +1,14 @@
-Statusavisering för AI-chatt bevakar dina öppna AI-chattflikar och meddelar dig direkt när ChatGPT, Claude, Gemini eller Perplexity har skrivit klart sitt svar, så att du kan arbeta vidare i en annan flik.
+Statusavisering för AI-chatt bevakar dina aktiva AI-chattflikar och säger till så fort ChatGPT, Claude, Gemini eller Perplexity har skrivit klart sitt svar. Du kan arbeta vidare i en annan flik utan att behöva gå tillbaka och titta efter.
 
 **Så fungerar det**
-- Bricka i verktygsfältet: visar "…" medan svaret skapas och "!" när ett oläst svar är färdigt.
-- Flikmarkering: lägger till "(!) " före flikrubriken tills du öppnar fliken.
-- Valfri ljudsignal: slå på eller av "Ljud" direkt i popup-menyn eller under alternativ.
-- Valfritt stöd för Perplexity: kryssa i "Meddela även på Perplexity" i verktygsfältets meny när du vill aktivera Perplexity.
-- Stöd för flera flikar: håller isär flera pågående chattar i olika fönster.
+- Statusmarkering i verktygsfältet: visar ”…” medan svaret kommer in och ”!” när svaret är klart i en flik du ännu inte har tittat på.
+- Kvarstående flikmarkering: lägger till ”(!) ” först i flikens titel när svaret är klart och oläst. Markeringen finns kvar tills du tittar på fliken.
+- Valfri ljudsignal: slå på eller av ”Ljud” direkt i menyn som öppnas från verktygsfältet eller på sidan med alternativ.
+- Valfritt stöd för Perplexity: aktivera ”Avisera även om svar från Perplexity” i menyn som öppnas från verktygsfältet när du vill få aviseringar om svar därifrån.
+- Bevakning av flera flikar: följer flera samtidiga AI-chattar var för sig, även i olika webbläsarfönster.
 
 **Integritet och behörigheter**
-Körs helt lokalt i din webbläsare. Inga meddelanden, chattar, webbhistorik eller analysdata sparas eller skickas vidare. Behörigheterna gäller enbart de AI-tjänster som stöds, och Perplexity är avstängt som standard i Firefox.
+Tillägget körs helt lokalt i din webbläsare. Inga instruktioner till AI:n, inget chattinnehåll, ingen webbhistorik och inga analysdata sparas eller skickas någonstans. Åtkomsten till webbplatser är strikt begränsad till de AI-chattdomäner som stöds. Stödet för Perplexity är valfritt och avstängt som standard i Firefox.
 
 **Tips**
-Fäst tillägget i verktygsfältet så att statusbrickan alltid syns. Vissa webbappar bromsar DOM-uppdateringar i helt dolda flikar; bäst resultat får du om chattfliken är aktiv i ett bakgrundsfönster.
+Fäst tillägget i webbläsarens verktygsfält så att statusmarkeringen alltid syns. Komplexa webbappar kan begränsa hur ofta dokumentobjektmodellen (DOM) uppdateras i helt dolda fönster. Tillägget upptäcker färdiga svar snabbast när AI-chatten är den aktiva fliken i ett bakgrundsfönster.

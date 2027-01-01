@@ -1,1 +1,1 @@
-Symbolleisten-Badge, Tab-Hinweis und Ton, sobald ChatGPT, Claude, Gemini oder Perplexity fertig geantwortet hat.
+Symbolleisten-Badge, Tab-Hinweis und optionaler Signalton, sobald ChatGPT, Claude, Gemini oder Perplexity fertig geantwortet hat.

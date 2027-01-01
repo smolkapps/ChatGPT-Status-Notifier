@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Obvestilo o stanju AI-klepeta",
+    "message": "Obvestila o stanju klepetov z UI",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Značka v vrstici, oznaka zavihka in izbirni zvok, ko ChatGPT, Claude, Gemini ali Perplexity dokonča odgovor.",
+    "message": "Značka v orodni vrstici, opozorilo na zavihku in izbirni zvok, ko ChatGPT, Claude, Gemini ali Perplexity dokonča odgovor.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Obvestilo o stanju AI-klepeta — Odgovor je pripravljen",
+    "message": "Obvestila o stanju klepetov z UI — Odgovor je pripravljen",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -50,11 +50,11 @@
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Ocenite v trgovini z dodatki",
+    "message": "Napišite mnenje v trgovini z dodatki",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Prijavite težavo (E-poštna podpora)",
+    "message": "Prijavite težavo (podpora po e-pošti)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

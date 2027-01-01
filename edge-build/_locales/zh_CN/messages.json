@@ -38,7 +38,7 @@
     "description": "Positive response button for the popup feedback question."
   },
   "popupFeedbackNo": {
-    "message": "不太满意",
+    "message": "没有帮助",
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {

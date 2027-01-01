@@ -1,14 +1,14 @@
-DI pokalbio būsenos pranešiklis stebi atvertas DI pokalbių korteles ir iškart praneša, kai tik ChatGPT, Claude, Gemini arba Perplexity baigia rašyti atsakymą, kad galėtumėte ramiai dirbti kitoje kortelėje.
+DI pokalbių būsenos pranešimai stebi atvertas DI pokalbių korteles ir iškart praneša, kai „ChatGPT“, „Claude“, „Gemini“ ar „Perplexity“ baigia rašyti atsakymą. Taip galite dirbti kitoje kortelėje ir vis negrįžti tikrinti, ar atsakymas jau paruoštas.
 
 **Kaip tai veikia**
-- Įrankių juostos ženklelis: rodo „…“, kol atsakymas generuojamas, ir „!“, kai neperskaitytoje kortelėje atsakymas jau baigtas.
-- Kortelės pavadinimo žyma: prideda „(!) “ prieš kortelės antraštę, kol ją peržiūrėsite.
-- Pasirenkamas garso signalas: įjunkite arba išjunkite „Garsas“ iššokančiame meniu arba parinkčių puslapyje.
-- Pasirenkamas „Perplexity“ palaikymas: pažymėkite „Pranešti ir „Perplexity“ svetainėje“ įrankių juostos meniu, jei norite pranešimų ir iš „Perplexity“.
-- Kelių kortelių stebėjimas: atskirai seka vienu metu vykstančius pokalbius skirtinguose naršyklės languose.
+- Įrankių juostos ženklelis rodo „…“, kol rašomas atsakymas, ir „!“, kai atsakymas baigtas, o jo dar neperžiūrėjote.
+- Žyma „(!) “ rodoma kortelės pavadinimo pradžioje, kai atsakymas paruoštas, ir lieka ten, kol peržiūrite kortelę.
+- Garso signalą galite įjungti arba išjungti naudodami parinktį „Garsas“ plėtinio meniu įrankių juostoje arba parinkčių puslapyje.
+- Jei norite gauti pranešimus apie „Perplexity“ atsakymus, plėtinio meniu įrankių juostoje įjunkite parinktį *Pranešti ir apie „Perplexity“ atsakymus*.
+- Plėtinys atskirai stebi vienu metu vykstančius DI pokalbius keliuose naršyklės languose.
 
 **Privatumas ir leidimai**
-Veikia tik vietoje jūsų naršyklėje. Jokios užklausos, pokalbių tekstai, naršymo istorija ar analizės duomenys nėra saugomi ar kam nors siunčiami. Prieiga suteikiama tik palaikomoms DI svetainėms, o „Firefox“ naršyklėje „Perplexity“ pagal numatytuosius nustatymus yra išjungtas.
+Plėtinys veikia tik jūsų naršyklėje. Užklausos, pokalbių turinys, naršymo istorija ir analizės duomenys niekada nesaugomi ir niekur nesiunčiami. Plėtinys gali pasiekti tik palaikomų DI pokalbių svetainių domenus. „Firefox“ naršyklėje „Perplexity“ stebėjimą reikia įjungti atskirai.
 
 **Patarimai**
-Prisekite plėtinį prie įrankių juostos, kad būsenos ženklelis visada būtų matomas. Sudėtingos žiniatinklio programos visiškai paslėptose kortelėse gali pristabdyti DOM atnaujinimus; greičiausiai aptinkama, kai pokalbio kortelė paliekama aktyvi foniniame lange.
+Prisekite plėtinį prie naršyklės įrankių juostos, kad visada matytumėte būsenos ženklelį. Sudėtingos žiniatinklio programos visiškai paslėptuose languose gali rečiau atnaujinti DOM. Plėtinys greičiausiai pastebi, kad atsakymas paruoštas, kai DI pokalbio kortelė paliekama aktyvi foniniame lange.

@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Perplexity પર પણ જાણ કરો",
+    "message": "Perplexity માટે પણ સૂચનાઓ આપો",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "શું તમને આ એક્સટેન્શન ગમ્યું?",
+    "message": "શું તમને આ એક્સટેન્શન ગમે છે?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {

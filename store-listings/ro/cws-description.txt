@@ -1,14 +1,14 @@
-Notificare Stare Chat IA urmărește filele deschise cu conversații IA și te anunță imediat ce ChatGPT, Claude, Gemini sau Perplexity a terminat de scris răspunsul, ca să poți lucra în altă filă fără verificări repetate.
+Notificări despre starea conversațiilor cu IA urmărește filele cu conversații active cu IA și te anunță imediat ce ChatGPT, Claude, Gemini sau Perplexity termină de scris un răspuns. Astfel, poți lucra în altă filă fără să revii mereu să verifici dacă răspunsul e gata.
 
 Cum funcționează
-• Insignă pe bara de instrumente: afișează „…” în timpul generării și „!” când răspunsul este gata într-o filă necitită.
-• Marcaj în titlul filei: adaugă „(!) ” înaintea titlului până când deschizi acea filă.
-• Semnal sonor opțional: activează sau dezactivează „Sunet” direct din meniul pictogramei sau din opțiuni.
-• Suport Perplexity la cerere: bifează „Notifică și pe Perplexity” în fereastra popup pentru a primi alerte și pe Perplexity.
-• Monitorizare multi-filă: urmărește independent conversații simultane în mai multe ferestre.
+• Indicator de stare pe bara de instrumente: afișează „…” cât timp se generează un răspuns și „!” când răspunsul s-a încheiat într-o filă pe care încă nu ai consultat-o de atunci.
+• Marcaj persistent pe filă: adaugă „(!) ” la începutul titlului filei cu răspunsul finalizat până când revii la acea filă.
+• Semnal sonor opțional: activează sau dezactivează opțiunea „Sunet” din meniul butonului de pe bara de instrumente sau din pagina de opțiuni.
+• Notificări opționale pentru Perplexity: activează „Notifică și pentru Perplexity” din meniul butonului de pe bara de instrumente când vrei să primești alerte pentru acest serviciu.
+• Urmărirea mai multor file: extensia urmărește separat conversațiile cu IA care se desfășoară în paralel în ferestrele browserului.
 
 Confidențialitate și permisiuni
-Rulează exclusiv local în browserul tău. Niciun mesaj, text din conversații, istoric de navigare sau indicator analitic nu este stocat ori transmis. Permisiunile sunt limitate strict la domeniile IA acceptate, iar Perplexity este dezactivat implicit în Firefox.
+Extensia rulează exclusiv local, în browserul tău. Solicitările adresate IA, conținutul conversațiilor, istoricul de navigare și datele de analiză nu sunt niciodată stocate sau transmise. Extensia poate accesa numai domeniile serviciilor de conversație cu IA compatibile. În Firefox, accesul la Perplexity rămâne opțional și se acordă la cerere.
 
 Sfaturi
-Fixează extensia în bara de instrumente pentru a vedea permanent insigna de stare. Unele aplicații web încetinesc actualizarea DOM-ului în filele complet ascunse; păstrarea conversației ca filă activă într-o fereastră din fundal oferă cea mai rapidă detectare.
+Fixează extensia pe bara de instrumente a browserului ca să vezi permanent indicatorul de stare. Aplicațiile web complexe pot limita frecvența actualizărilor DOM în ferestrele complet ascunse. Pentru ca extensia să detecteze cât mai repede finalizarea răspunsului, lasă conversația în fila activă a unei ferestre din fundal.

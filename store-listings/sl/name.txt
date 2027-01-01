@@ -1,1 +1,1 @@
-Obvestilo o stanju AI-klepeta
+Obvestila o stanju klepetov z UI

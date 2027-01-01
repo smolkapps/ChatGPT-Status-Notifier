@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Obavijest o statusu AI chata",
+    "message": "Obavijesti o statusu AI razgovora",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Značka na traci, oznaka kartice i neobavezni zvuk kad ChatGPT, Claude, Gemini ili Perplexity dovrši odgovor.",
+    "message": "Značka na alatnoj traci, upozorenje na kartici i zvuk po izboru kad ChatGPT, Claude, Gemini ili Perplexity dovrši odgovor.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Obavijest o statusu AI chata — Odgovor je spreman",
+    "message": "Obavijesti o statusu AI razgovora — Odgovor je spreman",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Obavijesti i na Perplexityju",
+    "message": "Obavijesti i za Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -54,15 +54,15 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Prijavite problem (Podrška e-poštom)",
+    "message": "Prijavite problem (podrška e-poštom)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
-    "message": "Opcije",
+    "message": "Postavke",
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Reproduciraj zvuk kada AI dovrši odgovor",
+    "message": "Reproduciraj zvuk kad umjetna inteligencija dovrši odgovor",
     "description": "Checkbox label on the extension options page."
   }
 }

@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Report an issue (Email Support)",
+    "message": "Report an issue (email support)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

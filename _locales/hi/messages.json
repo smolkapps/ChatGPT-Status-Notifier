@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT, Claude, Gemini या Perplexity का जवाब पूरा होते ही टूलबार बैज, टैब अलर्ट और वैकल्पिक ध्वनि।",
+    "message": "ChatGPT, Claude, Gemini या Perplexity का जवाब पूरा होते ही टूलबार बैज और टैब अलर्ट मिलते हैं, चाहें तो आवाज़ के साथ।",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Perplexity पर भी सूचित करें",
+    "message": "Perplexity के लिए भी सूचनाएँ पाएँ",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -46,7 +46,7 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "यह जानकर खेद हुआ।",
+    "message": "यह सुनकर बुरा लगा।",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "समस्या की रिपोर्ट करें (ईमेल सहायता)",
+    "message": "ईमेल से समस्या की रिपोर्ट करें",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "AI का जवाब पूरा होने पर ध्वनि बजाएँ",
+    "message": "AI का जवाब पूरा होने पर अलर्ट की आवाज़ बजाएँ",
     "description": "Checkbox label on the extension options page."
   }
 }

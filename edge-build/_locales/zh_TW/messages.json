@@ -30,7 +30,7 @@
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "這個擴充功能好用嗎？",
+    "message": "這個擴充套件好用嗎？",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -46,7 +46,7 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "很抱歉造成不便。",
+    "message": "很抱歉沒能讓您滿意。",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {

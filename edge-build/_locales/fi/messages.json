@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Työkalupalkin merkki, välilehti-ilmoitus ja ääni, kun ChatGPT, Claude, Gemini tai Perplexity saa vastauksen valmiiksi.",
+    "message": "Työkalupalkin merkki, välilehti-ilmoitus ja valinnainen ääni, kun ChatGPT, Claude, Gemini tai Perplexity saa vastauksen valmiiksi.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Tekoälychatin tilailmoitin — Vastaus valmis",
+    "message": "Tekoälychatin tilailmoitin – vastaus valmis",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Ilmoita myös Perplexityssä",
+    "message": "Ilmoita myös Perplexityn vastauksista",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Onko laajennuksesta ollut hyötyä?",
+    "message": "Pidätkö laajennuksesta?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Ilmoita ongelmasta (Sähköpostituki)",
+    "message": "Ilmoita ongelmasta (sähköpostituki)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

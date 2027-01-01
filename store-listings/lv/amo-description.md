@@ -1,14 +1,14 @@
-MI tērzēšanas statusa paziņotājs uzrauga atvērtās MI sarunu cilnes un paziņo tūlīt, tiklīdz ChatGPT, Claude, Gemini vai Perplexity pabeidz rakstīt atbildi, lai jūs varētu netraucēti strādāt citā cilnē.
+Paplašinājums “Paziņojumi par MI tērzēšanas statusu” uzrauga atvērtās MI sarunu cilnes un paziņo, tiklīdz ChatGPT, Claude, Gemini vai Perplexity pabeidz rakstīt atbildi. Varat strādāt citā cilnē, ik pa brīdim nepārbaudot, vai atbilde jau ir gatava.
 
 **Kā tas darbojas**
-- Rīkjoslas statusa emblēma: rāda “…” atbildes ģenerēšanas laikā un “!”, kad nelasītā cilnē atbilde ir pabeigta.
-- Cilnes virsraksta atzīme: pievieno “(!) ” cilnes nosaukuma sākumā, līdz atverat šo cilni.
-- Izvēles skaņas signāls: ieslēdziet vai izslēdziet “Skaņa” uznirstošajā izvēlnē vai opciju lapā.
-- Izvēles Perplexity atbalsts: atzīmējiet “Paziņot arī vietnē Perplexity” rīkjoslas izvēlnē, kad vēlaties brīdinājumus arī no Perplexity.
-- Vairāku ciļņu uzraudzība: neatkarīgi seko vienlaicīgām sarunām dažādos pārlūka logos.
+- Rīkjoslas statusa atzīme rāda “…”, kamēr tiek ģenerēta atbilde, un “!”, ja atbilde ir gatava, bet vēl neesat skatījis attiecīgo cilni.
+- Kad atbilde ir gatava, cilnes virsraksta sākumā tiek pievienots “(!) ”, kas tur paliek, līdz pārslēdzaties uz šo cilni.
+- Skaņas signālu var ieslēgt vai izslēgt ar iestatījumu “Skaņa” rīkjoslas uznirstošajā panelī vai iestatījumu lapā.
+- Lai saņemtu paziņojumus arī par Perplexity atbildēm, rīkjoslas uznirstošajā panelī ieslēdziet iestatījumu “Paziņot arī par Perplexity atbildēm”.
+- Paplašinājums uzrauga katru MI sarunu atsevišķi, arī tad, ja vairākas sarunas vienlaikus notiek dažādos pārlūka logos.
 
 **Privātums un atļaujas**
-Darbojas pilnībā lokāli jūsu pārlūkprogrammā. Nekādas uzvednes, sarunu saturs, pārlūkošanas vēsture vai analītikas dati netiek saglabāti vai nosūtīti. Piekļuve ir ierobežota tikai ar atbalstītajiem MI domēniem, un Firefox pārlūkā Perplexity pēc noklusējuma ir izslēgts.
+Paplašinājums darbojas tikai jūsu pārlūkā. Uzvednes, sarunu saturs, pārlūkošanas vēsture un analītikas dati netiek saglabāti vai nekur nosūtīti. Paplašinājumam ir piekļuve tikai atbalstīto MI tērzēšanas vietņu domēniem. Pārlūkā Firefox piekļuve Perplexity pēc noklusējuma ir izslēgta, un to var ieslēgt pēc izvēles.
 
 **Padomi**
-Piespraudiet paplašinājumu rīkjoslai, lai statusa emblēma vienmēr būtu redzama. Sarežģītas tīmekļa lietotnes pilnībā paslēptās cilnēs var apturēt DOM atjauninājumus; visātrākā noteikšana darbojas, ja saruna paliek aktīvā cilne fona logā.
+Piespraudiet paplašinājumu pārlūka rīkjoslai, lai statusa atzīme vienmēr būtu redzama. Sarežģītas tīmekļa lietotnes pilnībā paslēptos logos var atjaunināt DOM retāk. Paplašinājums visātrāk konstatē, ka atbilde ir gatava, ja MI sarunas cilne paliek aktīva fonā esošā pārlūka logā.

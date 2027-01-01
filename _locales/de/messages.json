@@ -4,11 +4,11 @@
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Symbolleisten-Badge, Tab-Hinweis und Ton, sobald ChatGPT, Claude, Gemini oder Perplexity fertig geantwortet hat.",
+    "message": "Symbolleisten-Badge, Tab-Hinweis und optionaler Signalton, sobald ChatGPT, Claude, Gemini oder Perplexity fertig geantwortet hat.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
-    "message": "$SITE$ erstellt eine Antwort…",
+    "message": "$SITE$ erstellt eine Antwort …",
     "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
     "placeholders": {
       "site": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "KI-Chat-Statusmelder — Antwort bereit",
+    "message": "KI-Chat-Statusmelder – Antwort bereit",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -42,11 +42,11 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "Freut uns zu hören.",
+    "message": "Das freut uns.",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Schade zu hören.",
+    "message": "Das tut uns leid.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Ton abspielen, sobald eine KI ihre Antwort beendet hat",
+    "message": "Ton abspielen, sobald eine KI-Antwort fertig ist",
     "description": "Checkbox label on the extension options page."
   }
 }

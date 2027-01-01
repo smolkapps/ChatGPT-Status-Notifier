@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Powiadomienia o Statusie Czatu AI",
+    "message": "Powiadomienia o statusie czatu AI",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Plakietka, oznaczenie karty i opcjonalny dźwięk, gdy ChatGPT, Claude, Gemini lub Perplexity skończy odpowiadać.",
+    "message": "Znaczek na pasku narzędzi, alert na karcie i opcjonalny dźwięk, gdy ChatGPT, Claude, Gemini lub Perplexity skończy odpowiadać.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Powiadomienia o Statusie Czatu AI — Odpowiedź gotowa",
+    "message": "Powiadomienia o statusie czatu AI — Odpowiedź gotowa",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Powiadamiaj też w Perplexity",
+    "message": "Powiadamiaj też o odpowiedziach z Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Czy rozszerzenie Ci się przydaje?",
+    "message": "Czy podoba Ci się to rozszerzenie?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Zgłoś problem (Wsparcie e-mail)",
+    "message": "Zgłoś problem (e-mailem do pomocy technicznej)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

@@ -1,14 +1,14 @@
-Upozornění na stav AI chatu sleduje otevřené panely s AI konverzacemi a dá vám vědět v okamžiku, kdy ChatGPT, Claude, Gemini nebo Perplexity dopíše odpověď, takže můžete v klidu pracovat v jiném panelu.
+Upozornění na stav AI chatu sleduje otevřené panely s AI chaty. Jakmile ChatGPT, Claude, Gemini nebo Perplexity dopíše odpověď, dá vám vědět. Mezitím můžete pracovat v jiném panelu a nemusíte se pořád vracet a kontrolovat, jestli už je odpověď hotová.
 
 Jak to funguje
-• Odznak na liště nástrojů: zobrazuje „…“ během generování a „!“ po dokončení nepřečtené odpovědi.
-• Označení názvu panelu: přidá před titulek „(!) “, dokud panel neotevřete.
-• Volitelný zvukový signál: přepněte „Zvuk“ přímo v nabídce ikony nebo v možnostech.
-• Volitelná podpora Perplexity: zaškrtněte „Upozorňovat i na Perplexity“ v nabídce na liště, kdykoli chcete sledovat i Perplexity.
-• Sledování více panelů: hlídá souběžné konverzace v různých oknech prohlížeče nezávisle na sobě.
+• Odznak na liště nástrojů ukazuje „…“, dokud se odpověď generuje, a „!“, jakmile je v panelu hotová nepřečtená odpověď.
+• Na začátek názvu panelu s hotovou nepřečtenou odpovědí přidá doplněk „(!) “. Značka zmizí, jakmile se do panelu přepnete.
+• Zvukový signál zapnete nebo vypnete volbou „Zvuk“ v nabídce doplňku na liště nebo na stránce s možnostmi.
+• Upozornění pro Perplexity můžete kdykoli zapnout volbou „Upozorňovat i na odpovědi z Perplexity“ v nabídce doplňku na liště.
+• Doplněk sleduje každý chat samostatně, i když máte otevřených víc chatů v různých oknech prohlížeče.
 
 Soukromí a oprávnění
-Běží zcela lokálně ve vašem prohlížeči. Žádné dotazy, texty konverzací, historie prohlížení ani analytická data se nikam neukládají ani neodesílají. Přístup je omezen pouze na podporované domény AI chatů a Perplexity je ve Firefoxu ve výchozím stavu vypnuté.
+Doplněk funguje výhradně ve vašem prohlížeči. Zadání, obsah chatů, historie prohlížení ani analytická data se nikde neukládají ani nikam neodesílají. Doplněk má přístup výhradně k doménám podporovaných AI chatů. Upozornění pro Perplexity jsou ve Firefoxu ve výchozím nastavení vypnutá a můžete si je zapnout.
 
 Tipy
-Připněte si rozšíření na lištu nástrojů, aby byl odznak stavu stále viditelný. Některé webové aplikace omezují vykreslování DOMu ve zcela skrytých panelech; nejspolehlivěji funguje, když chat zůstane aktivním panelem v okně na pozadí.
+Připněte doplněk na lištu nástrojů, abyste měli odznak se stavem odpovědi stále na očích. Složité webové aplikace mohou ve zcela skrytých oknech zpomalovat aktualizace DOM. Doplněk rozpozná hotovou odpověď nejrychleji, když chat necháte jako aktivní panel v okně na pozadí.

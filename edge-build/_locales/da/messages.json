@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Statusnotifikation til AI-chat",
+    "message": "Statusbeskeder for AI-chat",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Værktøjslinjebadge, fanemarkering og valgfri lyd, når ChatGPT, Claude, Gemini eller Perplexity er færdig med at svare.",
+    "message": "Mærke på værktøjslinjen, fanemarkering og valgfri lyd, når ChatGPT, Claude, Gemini eller Perplexity er færdig med at svare.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Statusnotifikation til AI-chat — Svar klart",
+    "message": "Statusbeskeder for AI-chat — Svaret er færdigt",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Giv også besked på Perplexity",
+    "message": "Giv også besked om svar fra Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -50,11 +50,11 @@
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Skriv en anmeldelse i butikken",
+    "message": "Skriv en anmeldelse i butikken for udvidelser",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Rapportér et problem (E-mailsupport)",
+    "message": "Meld et problem (support via e-mail)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

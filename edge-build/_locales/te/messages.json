@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT, Claude, Gemini లేదా Perplexity సమాధానం పూర్తి చేయగానే టూల్‌బార్ బ్యాడ్జ్, ట్యాబ్ అలర్ట్, ధ్వని.",
+    "message": "ChatGPT, Claude, Gemini లేదా Perplexity సమాధానం పూర్తవగానే టూల్‌బార్ బ్యాడ్జ్, ట్యాబ్ అలర్ట్, ఐచ్ఛిక సౌండ్‌తో తెలియజేస్తుంది.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Perplexity లో కూడా తెలియజేయి",
+    "message": "Perplexityలో కూడా తెలియజేయండి",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -42,11 +42,11 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "విన్నందుకు సంతోషం.",
+    "message": "అది తెలిసి సంతోషంగా ఉంది.",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "విన్నందుకు చింతిస్తున్నాము.",
+    "message": "అది తెలిసి బాధగా ఉంది.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "సమస్యను నివేదించండి (ఈమెయిల్ సపోర్ట్)",
+    "message": "సమస్యను నివేదించండి (ఈమెయిల్ ద్వారా సపోర్ట్‌ను సంప్రదించండి)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "AI తన సమాధానాన్ని పూర్తి చేసినప్పుడు ధ్వనిని ప్లే చేయి",
+    "message": "AI సమాధానం పూర్తవగానే ధ్వని వినిపించాలి",
     "description": "Checkbox label on the extension options page."
   }
 }

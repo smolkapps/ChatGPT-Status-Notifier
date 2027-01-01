@@ -162,3 +162,23 @@ Next: owner updates the two replies. Translating the product page is with the lo
 Both one-star AMO reviews now carry the owner-approved replies about 0.1.3, posted from a signed-in Firefox and read back from the public API. The store page still used the old black icon, which nearly disappears in dark mode; it now uses `icons/icon128.png`.
 
 Next: watch reviews and daily users.
+
+## 2027-01-01 — Pass-2 target-language native-speaker audit across UI, Store, and Web
+
+Goal: complete the mandatory Pass-2 100%-target-language Character-0 native-speaker localization check across all three applicable surfaces (UI `_locales/`, Store `store-listings/` + live AMO, and Web `smolkin.org/addons/`) for AI Status Notifier 0.1.3.
+
+Audit method: ran isolated single-language Character-0 native-speaker reviews (zero English preambles, zero multi-language bundles) across all 54 unique non-English locale tracks covering all 55 non-English UI catalogs (`nb` mirrored to `no`), all 54 non-English store listings, and all 34 localized `/addons/` pages, using independent frontier models (`gpt-6.2-sol` for 50 locales; failover to `claude-opus-5-5-high` via `agy-3p` for `uk`, `vi`, `zh_CN`, `zh_TW`, plus Character-0 polish cap-tightening for 33 length-capped items). Prompt catalog sourced from `agent-fleet-config/guides/native-speaker-review-prompts.json` (46 tracks) plus verified Character-0 target-language prompts for the 8 locales absent from that catalog (`am`, `bg`, `et`, `fil`, `lt`, `lv`, `sr`, `sw`).
+
+Changes:
+- UI (`_locales/` + byte-identical `edge-build/_locales/`): refined 347 strings across all 55 non-English locales while preserving `$SITE$` placeholders, `appName <= 45`, and `appDesc <= 132`. Promoted Norwegian Nynorsk (`nn`) from a Bokmål alias copy to an independent Nynorsk translation across UI, Store (`store-listings/nn/`, `tools/release-notes.mjs` `'nn-NO': 'nn'`, `store-listings/policy_revision.json`), and live AMO `nn-NO`. Staged on `main` for the next XPI release; `0.1.3` (`v0.1.3`) remains the published signed AMO binary.
+- Store (`store-listings/` + live AMO addon `2798018`): updated all 54 non-English store listings (fixing Pass-1 semantic drifts such as hidden-window vs hidden-tab phrasing, unread-completed tab marker conditions, and regional idioms, while maintaining 1:1 exact citations of `popupSoundLabel` and `popupPerplexityLabel` and preserving Persian ZWNJ in repo files while sending spaces to AMO). Patched live AMO across all 34 AMO locales (`name` for 33 non-English locales, `summary` and `description` for all 34) and verified public API read-back.
+- Web (`smolkin.org/addons/`): updated 731 localized slots across 131 files in all 34 non-English locale directories (`ChatGPT-Status-Notifier.html`, `ChatGPT-Status-Notifier.json`, `index.html`, `index.json`), localized previously English `aria-label="Breadcrumb"` and `aria-label="Primary"` attributes (updating the CSS selector to `header nav[aria-label]` to preserve styling), verified 1:1 AMO/UI title alignment and Mozilla Firefox UI labels, preserved balanced RTL Bidi isolates (`\u2066`/`\u2068`...`\u2069`) on `ar`/`he`/`fa`, and pushed `ff-only` to `prod/master` and `origin/master`.
+
+Validation:
+- `node --check` on all 8 root & `edge-build/` JS files: PASS.
+- `node --test tests/*.test.cjs`: 67/67 PASS (including new `nn-NO` independent Nynorsk assertions).
+- `python3 tests/test_extension_i18n.py`: 6/6 PASS across all 56 shipped locales and 55 store listing directories.
+- `python3 tools/agent/scripts/test_novita_verify.py`: 1/1 PASS.
+- `web-ext lint --source-dir=. --self-hosted`: 0 errors, 0 notices, 0 warnings.
+- Deterministic HTML/JSON-LD/ARIA/CSS/RTL validator across all 34 localized `/addons/` directories (136 files): 0 issues.
+- Live read-back verified for all 34 AMO locales (`GET /api/v5/addons/addon/ai-status-notifier/`) and all 35 `smolkin.org/addons/` URLs (`HTTP 200`).

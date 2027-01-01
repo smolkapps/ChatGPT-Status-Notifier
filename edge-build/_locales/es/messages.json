@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Aviso de Estado de Chat IA",
+    "message": "Notificador de estado de chats con IA",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Insignia, aviso en pestaña y sonido opcional cuando ChatGPT, Claude, Gemini o Perplexity termina de responder.",
+    "message": "Insignia en la barra, aviso en la pestaña y sonido opcional cuando ChatGPT, Claude, Gemini o Perplexity termina de responder.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Aviso de Estado de Chat IA — Respuesta lista",
+    "message": "Notificador de estado de chats con IA — Respuesta lista",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -30,7 +30,7 @@
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "¿Te resulta útil la extensión?",
+    "message": "¿Te gusta la extensión?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -46,15 +46,15 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Sentimos oír eso.",
+    "message": "Sentimos que sea así.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Dejar una reseña en la tienda",
+    "message": "Dejar una reseña en la tienda de complementos",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Informar de un problema (Soporte)",
+    "message": "Informar de un problema (soporte por correo electrónico)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

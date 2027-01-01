@@ -1,1 +1,1 @@
-ChatGPT, Claude, Gemini veya Perplexity yanıtı bitirdiğinde araç çubuğu rozeti, sekme işareti ve isteğe bağlı ses.
+ChatGPT, Claude, Gemini veya Perplexity yanıtını tamamladığında araç çubuğu rozeti, sekme uyarısı ve isteğe bağlı sesli bildirim.

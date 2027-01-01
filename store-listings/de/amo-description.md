@@ -1,14 +1,14 @@
-Der KI-Chat-Statusmelder überwacht geöffnete KI-Chats und informiert dich sofort, wenn ChatGPT, Claude, Gemini oder Perplexity eine Antwort fertiggestellt hat – damit du in anderen Tabs weiterarbeiten kannst, ohne ständig nachzusehen.
+Der KI-Chat-Statusmelder überwacht deine aktiven KI-Chat-Tabs und benachrichtigt dich, sobald ChatGPT, Claude, Gemini oder Perplexity eine Antwort fertig geschrieben hat. So kannst du in einem anderen Tab weiterarbeiten, ohne ständig nachzusehen.
 
-**Funktionsweise**
-- Symbolleisten-Badge: zeigt „…“ während die Antwort geschrieben wird und „!“, sobald eine ungelesene Antwort fertig ist.
-- Tab-Markierung: stellt dem Tab-Titel „(!) “ voran, bis du den Tab wieder öffnest.
-- Optionaler Signalton: schalte „Ton“ direkt im Popup oder in den Einstellungen ein oder aus.
-- Optionale Perplexity-Unterstützung: aktiviere bei Bedarf „Auch bei Perplexity benachrichtigen“ über das Symbolleisten-Popup.
-- Mehrere Tabs gleichzeitig: verfolgt parallele Chats unabhängig über mehrere Browserfenster hinweg.
+**So funktioniert es**
+- Symbolleisten-Badge zeigt „…“, solange eine Antwort geschrieben wird, und „!“, sobald eine fertige Antwort im Tab ungelesen ist.
+- Bei einer ungelesenen fertigen Antwort steht „(!) “ vor dem Tab-Titel, bis du zu diesem Tab wechselst.
+- Den optionalen Signalton kannst du über „Ton“ direkt im Symbolleisten-Popup oder in den Einstellungen ein- und ausschalten.
+- Perplexity-Benachrichtigungen kannst du bei Bedarf im Symbolleisten-Popup über „Auch bei Perplexity benachrichtigen“ aktivieren.
+- Die Erweiterung überwacht mehrere laufende KI-Chats unabhängig voneinander, auch über mehrere Browserfenster hinweg.
 
 **Datenschutz und Berechtigungen**
-Läuft vollständig lokal in deinem Browser. Es werden keinerlei Eingaben, Chatverläufe, Browserdaten oder Statistiken gespeichert oder übertragen. Der Seitenzugriff beschränkt sich strikt auf die unterstützten KI-Dienste; Perplexity ist in Firefox standardmäßig deaktiviert.
+Die Erweiterung läuft vollständig lokal in deinem Browser. Sie speichert und überträgt weder Prompts noch Chatinhalte, den Browserverlauf oder Analysedaten. Der Zugriff ist auf die Domains der unterstützten KI-Chats beschränkt. In Firefox ist die Unterstützung für Perplexity optional und standardmäßig deaktiviert.
 
-**Hinweise**
-Hefte die Erweiterung an die Symbolleiste an, damit das Status-Badge jederzeit sichtbar bleibt. Komplexe Web-Apps drosseln DOM-Aktualisierungen teils in komplett verdeckten Tabs; am zuverlässigsten funktioniert die Erkennung, wenn der Chat-Tab in seinem Fenster aktiv bleibt.
+**Tipps**
+Hefte die Erweiterung an die Symbolleiste an, damit das Status-Badge sichtbar bleibt. Komplexe Web-Apps können DOM-Aktualisierungen in vollständig ausgeblendeten Fenstern drosseln. Die Erweiterung erkennt fertige Antworten am schnellsten, wenn der KI-Chat im Hintergrundfenster der aktive Tab bleibt.

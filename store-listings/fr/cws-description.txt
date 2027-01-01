@@ -1,14 +1,14 @@
-Notificateur d’État de Chat IA surveille vos onglets de discussion IA et vous prévient dès que ChatGPT, Claude, Gemini ou Perplexity termine sa réponse, afin que vous puissiez travailler ailleurs sans revenir vérifier sans cesse.
+Suivi des réponses IA avec alertes surveille les onglets où vous discutez avec une IA et vous prévient dès que ChatGPT, Claude, Gemini ou Perplexity termine sa réponse. Vous pouvez ainsi travailler dans un autre onglet sans revenir vérifier sans cesse.
 
 Fonctionnement
-• Badge dans la barre d’outils : affiche « … » pendant la génération et « ! » lorsqu’une réponse est prête dans un onglet non consulté.
-• Marqueur d’onglet persistant : ajoute « (!) » au titre de l’onglet jusqu’à ce que vous l’ouvriez.
-• Signal sonore optionnel : activez ou coupez « Son » depuis le menu du bouton ou la page d’options.
-• Prise en charge de Perplexity à la demande : cochez « Notifier aussi sur Perplexity » dans le menu déroulant pour activer Perplexity.
-• Suivi multi-onglets : gère plusieurs discussions simultanées dans différentes fenêtres.
+• Badge dans la barre d’outils : affiche « … » pendant la rédaction et « ! » lorsqu’une réponse est prête dans un onglet que vous n’avez pas encore consulté depuis la fin de la réponse.
+• Indicateur persistant dans l’onglet : ajoute le préfixe « (!) » suivi d’une espace au titre de l’onglet tant que vous n’y êtes pas revenu après la fin de la réponse.
+• Signal sonore facultatif : activez ou désactivez l’option « Son » depuis le menu du bouton de la barre d’outils ou la page des options.
+• Alertes Perplexity à la demande : activez « Activer aussi les alertes pour Perplexity » dans le menu du bouton de la barre d’outils pour recevoir ces alertes.
+• Suivi de plusieurs onglets : chaque conversation en cours est suivie séparément, même lorsque les onglets sont répartis dans plusieurs fenêtres du navigateur.
 
 Confidentialité et autorisations
-Fonctionne intégralement en local dans votre navigateur. Aucun prompt, contenu de conversation, historique ou télémétrie n’est enregistré ni transmis. Les autorisations se limitent aux sites d’IA pris en charge, et Perplexity reste désactivé par défaut sur Firefox.
+L’extension fonctionne entièrement en local dans votre navigateur. Elle n’enregistre ni ne transmet vos requêtes, le contenu de vos conversations, votre historique de navigation ou des données de mesure d’audience. L’accès est strictement limité aux domaines des services d’IA conversationnelle pris en charge. Dans Firefox, l’accès à Perplexity est facultatif et désactivé par défaut.
 
 Conseils
-Épinglez l’extension à votre barre d’outils pour garder le badge sous les yeux. Certaines applications web suspendent le rendu du DOM dans les onglets complètement masqués ; laisser le chat au premier plan d’une fenêtre d’arrière-plan assure la détection la plus réactive.
+Épinglez l’extension à la barre d’outils du navigateur pour garder le badge visible. Certaines applications web complexes peuvent ralentir les mises à jour du DOM dans les fenêtres entièrement masquées. Pour que l’extension détecte la fin des réponses le plus vite possible, laissez la conversation dans l’onglet actif d’une fenêtre en arrière-plan.

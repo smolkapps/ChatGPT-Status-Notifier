@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "התראת מצב לצ׳אט AI",
+    "message": "התראות על מצב התשובה בצ׳אט AI",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "תג בסרגל, סימון בכרטיסייה וצליל אופציונלי כש־ChatGPT,‏ Claude,‏ Gemini או Perplexity מסיימים להשיב.",
+    "message": "תג בסרגל הכלים, סימון בכרטיסייה ואפשרות להשמעת צליל כש־ChatGPT,‏ Claude,‏ Gemini או Perplexity מסיימים להשיב.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
-    "message": "$SITE$ מייצר תשובה…",
+    "message": "$SITE$ כותב תשובה…",
     "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
     "placeholders": {
       "site": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "התראת מצב לצ׳אט AI — התשובה מוכנה",
+    "message": "התראות על מצב התשובה בצ׳אט AI — התשובה מוכנה",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "להתריע גם ב־Perplexity",
+    "message": "התראות גם על תשובות מ־Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "האם התוסף שימושי לך?",
+    "message": "האם נעים לך להשתמש בתוסף?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {

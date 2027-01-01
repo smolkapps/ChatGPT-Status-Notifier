@@ -1,14 +1,14 @@
-O Notificador de Estado de Chat IA vigia os seus separadores de conversação com IA e avisa no momento em que o ChatGPT, Claude, Gemini ou Perplexity termina de escrever uma resposta, para poder trabalhar noutro separador sem verificar constantemente.
+O Notificador do estado das conversas com IA acompanha os separadores ativos com conversas com IA e avisa assim que o ChatGPT, o Claude, o Gemini ou o Perplexity acaba de escrever uma resposta. Assim, pode trabalhar noutro separador sem ter de voltar constantemente à conversa.
 
 **Como funciona**
-- Emblema na barra de ferramentas: mostra "…" enquanto a resposta está a ser gerada e "!" quando termina num separador por ler.
-- Marcador no separador: adiciona "(!) " ao título do separador até voltar à conversa.
-- Sinal sonoro opcional: ative ou desative "Som" a partir do menu da barra de ferramentas ou das opções.
-- Suporte opcional para Perplexity: selecione "Notificar também no Perplexity" no menu do ícone quando pretender alertas no Perplexity.
-- Vários separadores em paralelo: acompanha conversas simultâneas em diferentes janelas do navegador.
+- Indicador de estado na barra de ferramentas: mostra «…» enquanto o texto da resposta está a aparecer e «!» quando a resposta fica pronta e ainda não foi lida.
+- Marcador persistente no separador: acrescenta «(!) » no início do título dos separadores com respostas concluídas por ler. O marcador desaparece quando abre o separador.
+- Sinal sonoro opcional: ative ou desative «Som» diretamente no painel que se abre a partir da barra de ferramentas ou na página de opções.
+- Notificações opcionais para o Perplexity: ative «Notificar também no Perplexity» no painel da barra de ferramentas quando quiser receber esses alertas.
+- Acompanhamento de vários separadores: acompanha cada conversa com IA de forma independente, mesmo quando decorrem em simultâneo em janelas diferentes do navegador.
 
 **Privacidade e permissões**
-Corre inteiramente no seu navegador. Nenhuma mensagem, conversa, histórico de navegação ou estatística é guardada ou transmitida. O acesso limita-se aos domínios de IA suportados, mantendo o Perplexity opcional por predefinição no Firefox.
+A extensão funciona inteiramente no seu navegador. Nunca guarda nem envia os pedidos que escreve, o conteúdo das conversas, o histórico de navegação ou dados de análise. O acesso está estritamente limitado aos domínios dos serviços de conversa com IA compatíveis. No Firefox, o acesso ao Perplexity é opcional por predefinição.
 
 **Sugestões**
-Afixe a extensão na barra de ferramentas para manter o emblema visível. Algumas aplicações web suspendem atualizações do DOM em separadores totalmente ocultos; manter a conversa selecionada numa janela em segundo plano oferece a deteção mais fiável.
+Fixe a extensão na barra de ferramentas do navegador para manter visível o indicador de estado. As aplicações web mais complexas podem reduzir a frequência das atualizações do DOM em janelas totalmente ocultas. Para uma deteção mais rápida, mantenha selecionado o separador da conversa com IA numa janela em segundo plano.

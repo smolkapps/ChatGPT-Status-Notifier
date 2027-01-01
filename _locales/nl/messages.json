@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "AI-chat Statusmelder",
+    "message": "Statusmelder voor AI-chats",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Werkbalkbadge, tabmelding en optioneel geluid zodra ChatGPT, Claude, Gemini of Perplexity klaar is met antwoorden.",
+    "message": "Werkbalkbadge, tabbladmelding en optioneel geluid zodra ChatGPT, Claude, Gemini of Perplexity klaar is met antwoorden.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "AI-chat Statusmelder — Antwoord klaar",
+    "message": "Statusmelder voor AI-chats — Antwoord klaar",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Ook melden op Perplexity",
+    "message": "Ook meldingen voor Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Bevalt deze extensie?",
+    "message": "Bevalt deze extensie je?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -50,11 +50,11 @@
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Beoordeling achterlaten in de store",
+    "message": "Een beoordeling achterlaten in de add-onwinkel",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Probleem melden (E-mailsupport)",
+    "message": "Een probleem melden bij de helpdesk (via e-mail)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Speel een geluid af zodra een AI klaar is met antwoorden",
+    "message": "Speel een geluid af zodra een AI zijn antwoord heeft voltooid",
     "description": "Checkbox label on the extension options page."
   }
 }

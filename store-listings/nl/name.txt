@@ -1,1 +1,1 @@
-AI-chat Statusmelder
+Statusmelder voor AI-chats

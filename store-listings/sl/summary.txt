@@ -1,1 +1,1 @@
-Značka v vrstici, oznaka zavihka in izbirni zvok, ko ChatGPT, Claude, Gemini ali Perplexity dokonča odgovor.
+Značka v orodni vrstici, opozorilo na zavihku in izbirni zvok, ko ChatGPT, Claude, Gemini ali Perplexity dokonča odgovor.

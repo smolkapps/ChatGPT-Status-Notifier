@@ -1,1 +1,1 @@
-Značka na traci, oznaka kartice i neobavezni zvuk kad ChatGPT, Claude, Gemini ili Perplexity dovrši odgovor.
+Značka na alatnoj traci, upozorenje na kartici i zvuk po izboru kad ChatGPT, Claude, Gemini ili Perplexity dovrši odgovor.

@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const LISTINGS = {
   'en-US': 'en', cs: 'cs', de: 'de', el: 'el', 'es-AR': 'es_419', 'es-CL': 'es_419',
   'es-ES': 'es', 'es-MX': 'es_419', fa: 'fa', fi: 'fi', fr: 'fr', he: 'he', hr: 'hr',
-  hu: 'hu', it: 'it', ja: 'ja', ko: 'ko', 'nb-NO': 'no', nl: 'nl', 'nn-NO': 'no',
+  hu: 'hu', it: 'it', ja: 'ja', ko: 'ko', 'nb-NO': 'no', nl: 'nl', 'nn-NO': 'nn',
   pl: 'pl', 'pt-BR': 'pt_BR', 'pt-PT': 'pt_PT', ro: 'ro', ru: 'ru', sk: 'sk', sl: 'sl',
   sr: 'sr', 'sv-SE': 'sv', tr: 'tr', uk: 'uk', vi: 'vi', 'zh-CN': 'zh_CN', 'zh-TW': 'zh_TW',
 };

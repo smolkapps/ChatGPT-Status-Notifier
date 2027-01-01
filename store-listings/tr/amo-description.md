@@ -1,14 +1,14 @@
-Yapay Zeka Sohbet Durumu Bildirici açık yapay zeka sohbet sekmelerinizi izler; ChatGPT, Claude, Gemini veya Perplexity yanıt yazmayı bitirdiği anda sizi uyarır. Böylece sürekli sekmeye dönüp bakmadan başka işlerinize odaklanabilirsiniz.
+Yapay Zekâ Sohbet Durumu Bildiricisi, etkin yapay zekâ sohbet sekmelerinizi izler ve ChatGPT, Claude, Gemini veya Perplexity yanıt yazmayı bitirir bitirmez sizi uyarır. Böylece yanıt hazır mı diye tekrar tekrar kontrol etmeden başka bir sekmede çalışabilirsiniz.
 
-**Nasıl çalışır**
-- Araç çubuğu durum rozeti: yanıt yazılırken "…", okunmamış bir sekmede yanıt tamamlandığında "!" gösterir.
-- Sekme başlığı işareti: siz sekmeyi açana kadar sekme başlığının önüne "(!) " ekler.
-- İsteğe bağlı sesli uyarı: "Ses" seçeneğini araç çubuğu menüsünden veya seçenekler sayfasından açıp kapatın.
-- İsteğe bağlı Perplexity desteği: Perplexity bildirimleri için açılır menüden "Perplexity için de bildir" kutusunu işaretleyin.
-- Çoklu sekme takibi: farklı pencerelerdeki eşzamanlı sohbetleri birbirinden bağımsız olarak izler.
+**Nasıl çalışır?**
+- Araç çubuğundaki durum rozeti, yanıt oluşturulurken "…", henüz okumadığınız bir yanıt tamamlandığında ise "!" gösterir.
+- Kalıcı sekme işareti, yanıtı tamamlanmış ancak henüz okunmamış sekmelerin başına "(!) " ekler. İşaret, ilgili sekmeye geçene kadar kalır.
+- İsteğe bağlı sesli uyarıyı açıp kapatmak için araç çubuğundaki açılır panelden veya seçenekler sayfasından "Ses" ayarını kullanın.
+- Perplexity bildirimlerini istediğiniz zaman araç çubuğundaki açılır panelden "Perplexity için de bildirim gönder" seçeneğini açarak etkinleştirebilirsiniz.
+- Eklenti, tarayıcı pencerelerinde aynı anda süren yapay zekâ sohbetlerini birbirinden bağımsız olarak izler.
 
 **Gizlilik ve izinler**
-Tamamen tarayıcınızda yerel olarak çalışır. Hiçbir istem, sohbet metni, tarama geçmişi veya kullanım verisi kaydedilmez ya da dışarı gönderilmez. Site erişimi yalnızca desteklenen yapay zeka alan adlarıyla sınırlıdır ve Perplexity, Firefox’ta varsayılan olarak kapalıdır.
+Eklenti, tüm işlemleri tarayıcınızda yerel olarak yapar. İstemler, sohbet içerikleri, tarama geçmişi ve analiz verileri hiçbir zaman kaydedilmez veya herhangi bir yere gönderilmez. Erişim yalnızca desteklenen yapay zekâ sohbet sitelerinin alan adlarıyla sınırlıdır. Firefox’ta Perplexity desteği varsayılan olarak kapalıdır ve isteğe bağlı olarak etkinleştirilebilir.
 
 **İpuçları**
-Durum rozetini her zaman görmek için eklentiyi araç çubuğuna sabitleyin. Bazı kapsamlı web uygulamaları tamamen gizli sekmelerde DOM güncellemelerini yavaşlatabilir; sohbeti arka plandaki bir pencerede etkin sekme olarak bırakmak en hızlı algılamayı sağlar.
+Güncel durum rozetini sürekli görebilmek için eklentiyi tarayıcınızın araç çubuğuna sabitleyin. Karmaşık web uygulamaları, tamamen gizlenmiş pencerelerde DOM güncellemelerini yavaşlatabilir. Yanıtın tamamlandığını en hızlı şekilde algılamak için sohbet sekmesini arka plandaki bir pencerede etkin sekme olarak bırakın.

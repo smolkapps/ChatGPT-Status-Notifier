@@ -1,1 +1,1 @@
-ChatGPT, Claude, Gemini, Perplexity 답변이 끝나면 툴바 배지, 탭 표시, 알림음으로 알려줍니다.
+ChatGPT, Claude, Gemini, Perplexity에서 답변 생성이 끝나면 도구 모음 배지와 탭 제목 표시로 알려줍니다. 알림음도 켤 수 있습니다.

@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "AI चॅट स्थिती सूचक",
+    "message": "AI चॅट स्थितिदर्शक",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT, Claude, Gemini किंवा Perplexity चे उत्तर पूर्ण होताच टूलबार बॅज, टॅब अलर्ट आणि ऐच्छिक आवाज.",
+    "message": "ChatGPT, Claude, Gemini किंवा Perplexity चे उत्तर पूर्ण होताच टूलबारवर बॅज आणि टॅबवर सूचना दिसतात. हवे असल्यास आवाजही येतो.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "AI चॅट स्थिती सूचक — उत्तर तयार आहे",
+    "message": "AI चॅट स्थितिदर्शक — उत्तर तयार आहे",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Perplexity वर देखील सूचित करा",
+    "message": "Perplexity साठीही सूचना द्या",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "तुम्हाला हे एक्स्टेंशन उपयुक्त वाटते का?",
+    "message": "तुम्हाला हे एक्स्टेंशन वापरायला आवडते का?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "समस्या कळवा (ईमेल सहाय्य)",
+    "message": "समस्या कळवा (ईमेलद्वारे मदत)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "AI चे उत्तर पूर्ण झाल्यावर आवाज वाजवा",
+    "message": "AI चे उत्तर पूर्ण झाल्यावर ध्वनीसूचना द्या",
     "description": "Checkbox label on the extension options page."
   }
 }

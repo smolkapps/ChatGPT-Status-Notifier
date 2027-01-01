@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "የAI ውይይት ሁኔታ አሳዋቂ",
+    "message": "የAI ውይይት ሁኔታ ማሳወቂያ",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT፣ Claude፣ Gemini ወይም Perplexity ምላሽ ሲጨርሱ የመሣሪያ አሞሌ ምልክት፣ የትር ማስጠንቀቂያና ድምፅ።",
+    "message": "ChatGPT፣ Claude፣ Gemini ወይም Perplexity ምላሽ መጻፍ ሲጨርሱ ቅጥያው በመሣሪያ አሞሌውና በትሩ ላይ ምልክት ያሳያል። ከፈለጉ በድምፅም ያሳውቅዎታል።",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "የAI ውይይት ሁኔታ አሳዋቂ — ምላሹ ዝግጁ ነው",
+    "message": "የAI ውይይት ሁኔታ ማሳወቂያ — ምላሹ ዝግጁ ነው",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "በPerplexity ላይም አሳውቅ",
+    "message": "በPerplexity ላይም ያሳውቁኝ",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -42,19 +42,19 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "ይህን መስማት ያስደስታል።",
+    "message": "ደስ ብሎናል።",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "ይህን በመስማታችን እናዝናለን።",
+    "message": "ይህን ስንሰማ አዝነናል።",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "በቅጥያ መደብሩ ላይ ግምገማ ይጻፉ",
+    "message": "በቅጥያዎች መደብር አስተያየት ይጻፉ",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "ችግር ያሳውቁ (የኢሜይል ድጋፍ)",
+    "message": "ችግር ያሳውቁ (የድጋፍ ቡድንን በኢሜይል ያግኙ)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "AI ምላሹን ሲጨርስ ድምፅ አሰማ",
+    "message": "AI ምላሽ መጻፍ ሲጨርስ በድምፅ ያሳውቀኝ",
     "description": "Checkbox label on the extension options page."
   }
 }

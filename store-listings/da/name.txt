@@ -1,1 +1,1 @@
-Statusnotifikation til AI-chat
+Statusbeskeder for AI-chat

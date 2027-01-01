@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Индикатор ответа ИИ-чатов",
+    "message": "Уведомления об ответах ИИ-чатов",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Значок на панели, отметка вкладки и звук, когда ChatGPT, Claude, Gemini или Perplexity завершает ответ.",
+    "message": "Значок на панели инструментов, отметка на вкладке и отключаемый звук, когда ChatGPT, Claude, Gemini или Perplexity завершит ответ.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Индикатор ответа ИИ-чатов — Ответ готов",
+    "message": "Уведомления об ответах ИИ-чатов — ответ готов",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Уведомлять также в Perplexity",
+    "message": "Уведомлять об ответах в Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Сообщить о проблеме (Поддержка по почте)",
+    "message": "Сообщить о проблеме (по электронной почте)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Воспроизводить звук, когда ИИ завершает ответ",
+    "message": "Воспроизводить звук, когда ответ ИИ готов",
     "description": "Checkbox label on the extension options page."
   }
 }

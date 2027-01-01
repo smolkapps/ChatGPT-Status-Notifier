@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Notificateur d’État de Chat IA",
+    "message": "Suivi des réponses IA avec alertes",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Badge, alerte d’onglet et son optionnel dès que ChatGPT, Claude, Gemini ou Perplexity a fini de répondre.",
+    "message": "Badge dans la barre d’outils, alerte d’onglet et son facultatif dès que ChatGPT, Claude, Gemini ou Perplexity termine une réponse.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Notificateur d’État de Chat IA — Réponse prête",
+    "message": "Suivi des réponses IA avec alertes — réponse prête",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Notifier aussi sur Perplexity",
+    "message": "Activer aussi les alertes pour Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Cette extension vous plaît-elle ?",
+    "message": "L’extension vous plaît ?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -50,11 +50,11 @@
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Laisser un avis sur la boutique",
+    "message": "Laisser un avis dans la boutique d’extensions",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Signaler un problème (Assistance e-mail)",
+    "message": "Signaler un problème (assistance par e-mail)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Jouer un son lorsqu’une IA a terminé sa réponse",
+    "message": "Émettre un signal sonore lorsqu’une IA termine sa réponse",
     "description": "Checkbox label on the extension options page."
   }
 }

@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Yapay Zeka Sohbet Durumu Bildirici",
+    "message": "Yapay Zekâ Sohbet Durumu Bildiricisi",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT, Claude, Gemini veya Perplexity yanıtı bitirdiğinde araç çubuğu rozeti, sekme işareti ve isteğe bağlı ses.",
+    "message": "ChatGPT, Claude, Gemini veya Perplexity yanıtını tamamladığında araç çubuğu rozeti, sekme uyarısı ve isteğe bağlı sesli bildirim.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Yapay Zeka Sohbet Durumu Bildirici — Yanıt hazır",
+    "message": "Yapay Zekâ Sohbet Durumu Bildiricisi — Yanıt hazır",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Perplexity için de bildir",
+    "message": "Perplexity için de bildirim gönder",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -50,11 +50,11 @@
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Eklenti mağazasında değerlendirin",
+    "message": "Eklenti mağazasında değerlendirme bırakın",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Sorun bildirin (E-posta Desteği)",
+    "message": "Sorun bildirin (e-posta desteği)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Yapay zeka yanıtını tamamladığında ses çal",
+    "message": "Yapay zekâ yanıtını tamamladığında sesli uyarı ver",
     "description": "Checkbox label on the extension options page."
   }
 }

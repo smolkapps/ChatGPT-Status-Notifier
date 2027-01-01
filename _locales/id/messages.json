@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Pemberitahu Status Chat AI",
+    "message": "Notifikasi Status Obrolan AI",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Lencana bilah alat, tanda tab, dan suara opsional saat ChatGPT, Claude, Gemini, atau Perplexity selesai menjawab.",
+    "message": "Lencana di bilah alat, penanda pada tab, dan suara opsional saat ChatGPT, Claude, Gemini, atau Perplexity selesai menjawab.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Pemberitahu Status Chat AI — Respons siap",
+    "message": "Notifikasi Status Obrolan AI — Respons sudah siap",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Beri tahu juga di Perplexity",
+    "message": "Aktifkan juga notifikasi Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Apakah ekstensi ini membantu Anda?",
+    "message": "Apakah Anda menyukai ekstensi ini?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -46,15 +46,15 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Maaf mendengarnya.",
+    "message": "Sayang sekali.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Beri ulasan di Toko Add-on",
+    "message": "Tulis ulasan di toko pengaya",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Laporkan masalah (Dukungan Email)",
+    "message": "Laporkan masalah (dukungan lewat email)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

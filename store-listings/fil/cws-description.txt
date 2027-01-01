@@ -1,14 +1,14 @@
-Binabantayan ng Tagapag-abiso ng Status ng AI Chat ang mga bukas mong tab ng AI chat at inaabisuhan ka sa sandaling matapos magsulat ng sagot ang ChatGPT, Claude, Gemini, o Perplexity, para makapagtrabaho ka sa ibang tab nang hindi pabalik-balik sa pagtingin.
+Sinusubaybayan ng Mga Abiso sa Status ng AI Chat ang mga tab na ginagamit mo sa pakikipag-chat sa AI. Inaabisuhan ka nito sa sandaling matapos sumagot ang ChatGPT, Claude, Gemini, o Perplexity. Makakapagtrabaho ka sa ibang tab nang hindi kailangang bumalik-balik para tingnan kung tapos na ang sagot.
 
 Paano ito gumagana
-• Badge sa toolbar: nagpapakita ng "…" habang ginagawa ang sagot at "!" kapag tapos na sa hindi pa nababasang tab.
-• Marka sa pamagat ng tab: naglalagay ng "(!) " sa unahan ng pamagat ng tab hanggang buksan mo ito.
-• Opsyonal na tunog: buksan o patayin ang "Tunog" mula mismo sa popup ng toolbar o sa pahina ng mga opsyon.
-• Opsyonal na suporta sa Perplexity: lagyan ng tsek ang "Mag-abiso rin sa Perplexity" sa popup kung gusto mo rin ng abiso sa Perplexity.
-• Pagsubaybay sa maraming tab: hiwalay na binabantayan ang magkakasabay na chat sa magkakaibang window ng browser.
+• Status badge sa toolbar: “…” habang unti-unting lumalabas ang sagot at “!” kapag tapos na ang sagot sa tab at hindi mo pa ito nakikita.
+• Markang nananatili sa tab: dinaragdagan ng "(!) " ang unahan ng pamagat ng tab kapag tapos na ang sagot at hindi mo pa ito nakikita. Mananatili ang marka hanggang tingnan mo ang tab na iyon.
+• Opsyonal na tunog: i-on o i-off ang “Tunog” mula mismo sa popup ng toolbar o sa pahina ng mga opsyon.
+• Opsyonal na suporta sa Perplexity: i-on ang “Magbigay rin ng abiso para sa Perplexity” sa popup ng toolbar kapag gusto mong makatanggap ng mga abiso para rito.
+• Pagsubaybay sa maraming tab: hiwalay na sinusubaybayan ang bawat chat na sabay na tumatakbo, kahit nasa magkakaibang window ng browser ang mga ito.
 
 Privacy at mga pahintulot
-Tumatakbo nang buong-buo nang lokal sa iyong browser. Walang anumang prompt, usapan, history ng pagba-browse, o analytics na sine-save o ipinapadala kahit saan. Limitado lang ang pahintulot sa mga sinusuportahang AI site, at naka-off nang default ang Perplexity sa Firefox.
+Sa browser mo mismo ginagawa ang lahat. Walang prompt, nilalaman ng chat, history ng pagba-browse, o analytics na sine-save o ipinapadala kahit saan. Mga domain lang ng mga sinusuportahang serbisyo ng AI chat ang puwedeng i-access ng extension. Sa Firefox, kailangan mong i-on ang suporta sa Perplexity kung gusto mo itong gamitin.
 
 Mga tip
-I-pin ang extension sa iyong toolbar para laging kita ang status badge. Maaaring magpabagal ng DOM update ang ilang web app sa mga ganap na nakatagong tab; pinakamabilis ang pag-detect kapag aktibong tab ang chat sa isang background window.
+I-pin ang extension sa toolbar ng browser para laging kita ang status badge. Maaaring mas madalang mag-update ng DOM ang mga kumplikadong web app kapag ganap na nakatago ang window. Para pinakamabilis na matukoy na tapos na ang sagot, panatilihing aktibo ang tab ng AI chat sa isang window na nasa background.

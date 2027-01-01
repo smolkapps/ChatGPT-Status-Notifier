@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "Statusvarsler for AI-chat",
+    "message": "Statusvarslar for AI-chat",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Verktøylinjemerke, fanevarsel og valgfri lyd når ChatGPT, Claude, Gemini eller Perplexity er ferdig med å svare.",
+    "message": "Merke på verktøylinja, fanevarsel og valfri lyd når ChatGPT, Claude, Gemini eller Perplexity er ferdig med å svare.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
-    "message": "$SITE$ genererer et svar…",
+    "message": "$SITE$ genererer eit svar…",
     "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
     "placeholders": {
       "site": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Statusvarsler for AI-chat — Svar klart",
+    "message": "Statusvarslar for AI-chat — Svar klart",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -30,7 +30,7 @@
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Er du fornøyd med utvidelsen?",
+    "message": "Er du nøgd med utvidinga?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -42,27 +42,27 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "Hyggelig å høre.",
+    "message": "Så kjekt å høyre.",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Leit å høre.",
+    "message": "Det var leitt å høyre.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Legg igjen en vurdering i butikken",
+    "message": "Skriv ei vurdering i tilleggsbutikken",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Rapporter et problem (E-poststøtte)",
+    "message": "Meld frå om eit problem (brukarstøtte via e-post)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
-    "message": "Innstillinger",
+    "message": "Innstillingar",
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Spill av en lyd når en AI er ferdig med svaret sitt",
+    "message": "Spel av ein lyd når ein AI er ferdig med svaret sitt",
     "description": "Checkbox label on the extension options page."
   }
 }

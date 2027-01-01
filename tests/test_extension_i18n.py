@@ -15,9 +15,9 @@ REQUIRED_LOCALES = {
     "ta", "te", "th", "vi", "id", "ms", "ja", "ko", "zh_CN", "zh_TW", "my",
 }
 
-# Firefox names Norwegian nb-NO and nn-NO and never falls back to Chrome's "no",
-# so without these copies Norwegian users would see English.
-FIREFOX_LOCALE_ALIASES = {"nb": "no", "nn": "no"}
+# Firefox names Norwegian Bokmål nb-NO and never falls back to Chrome's "no",
+# so nb mirrors no. Nynorsk (nn / nn-NO) ships its own independent translation.
+FIREFOX_LOCALE_ALIASES = {"nb": "no"}
 
 EXPECTED_SCRIPT_REGEX = {
     "am": re.compile(r"[\u1200-\u137F]"),
@@ -133,6 +133,14 @@ class ExtensionI18nTests(unittest.TestCase):
                 (self.locales_dir / source / "messages.json").read_bytes(),
                 f"_locales/{alias}/ drifted from _locales/{source}/",
             )
+        # Verify Norwegian Nynorsk (nn) is a genuine independent translation, not a Bokmål copy.
+        nn_msg = load_json_strict(self.locales_dir / "nn" / "messages.json")
+        no_msg = load_json_strict(self.locales_dir / "no" / "messages.json")
+        self.assertNotEqual(
+            nn_msg["appName"]["message"],
+            no_msg["appName"]["message"],
+            "_locales/nn/ should contain independent Nynorsk copy, not a Bokmål copy of _locales/no/",
+        )
 
     def test_key_parity_placeholders_and_character_limits(self) -> None:
         en_keys = set(self.en_messages.keys())

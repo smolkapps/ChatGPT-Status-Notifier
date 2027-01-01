@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Notifica Stato Chat IA",
+    "message": "Notifiche di stato per le chat IA",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Badge, avviso nella scheda e suono opzionale quando ChatGPT, Claude, Gemini o Perplexity finisce di rispondere.",
+    "message": "Badge sulla barra, avviso nella scheda e suono opzionale quando ChatGPT, Claude, Gemini o Perplexity finisce di rispondere.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Notifica Stato Chat IA — Risposta pronta",
+    "message": "Notifiche di stato per le chat IA — Risposta pronta",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Notifica anche su Perplexity",
+    "message": "Avvisi anche per Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -46,15 +46,15 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Ci dispiace saperlo.",
+    "message": "Ci dispiace.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Lascia una recensione sullo store",
+    "message": "Lascia una recensione sul sito dei componenti aggiuntivi",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Segnala un problema (Supporto email)",
+    "message": "Segnala un problema (assistenza via email)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Riproduci un suono quando l’IA termina la risposta",
+    "message": "Riproduci un suono quando una risposta è pronta",
     "description": "Checkbox label on the extension options page."
   }
 }

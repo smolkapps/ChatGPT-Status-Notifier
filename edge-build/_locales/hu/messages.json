@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "AI-csevegés Állapotjelző",
+    "message": "AI-csevegések állapotjelzője",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Eszköztárjelvény, lapjelzés és választható hang, amikor a ChatGPT, Claude, Gemini vagy Perplexity befejezi a választ.",
+    "message": "Eszköztári jelvény, lapértesítés és opcionális hangjelzés, ha a ChatGPT, a Claude, a Gemini vagy a Perplexity válasza elkészül.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "AI-csevegés Állapotjelző — Kész a válasz",
+    "message": "AI-csevegések állapotjelzője – Kész a válasz",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Értesítés a Perplexityn is",
+    "message": "Értesítés a Perplexity válaszairól is",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -42,19 +42,19 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "Örömmel halljuk.",
+    "message": "Örülünk neki!",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Sajnálattal halljuk.",
+    "message": "Sajnáljuk, hogy így van.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Értékelés írása a bővítményboltban",
+    "message": "Értékelés írása a kiegészítők áruházában",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Hiba bejelentése (E-mailes támogatás)",
+    "message": "Hiba bejelentése (e-mailes támogatás)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Hang lejátszása, amikor az AI befejezi a választ",
+    "message": "Hangjelzés, amikor elkészül az AI válasza",
     "description": "Checkbox label on the extension options page."
   }
 }

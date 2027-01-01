@@ -1,1 +1,1 @@
-Insignia, alerta en pestaña y sonido opcional cuando ChatGPT, Claude, Gemini o Perplexity termina de responder.
+Indicador en la barra, alerta en la pestaña y sonido opcional cuando ChatGPT, Claude, Gemini o Perplexity termina de responder.

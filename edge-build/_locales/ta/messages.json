@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT, Claude, Gemini அல்லது Perplexity பதிலை முடித்ததும் கருவிப்பட்டை குறி, தாவல் அறிவிப்பு மற்றும் ஒலி.",
+    "message": "ChatGPT, Claude, Gemini அல்லது Perplexity பதில் முடிந்ததும் கருவிப்பட்டி நிலைக்குறி, தாவல் அறிவிப்பு, விரும்பினால் ஒலியும் தரும்.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -30,7 +30,7 @@
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "இந்த நீட்சி உங்களுக்குப் பயனுள்ளதாக உள்ளதா?",
+    "message": "இந்த நீட்சி உங்களுக்குப் பிடித்திருக்கிறதா?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -42,11 +42,11 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "கேட்க மகிழ்ச்சியாக உள்ளது.",
+    "message": "அதைக் கேட்டு மகிழ்ச்சி.",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "கேட்க வருத்தமாக உள்ளது.",
+    "message": "அதைக் கேட்டு வருந்துகிறோம்.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "சிக்கலைத் தெரிவிக்கவும் (மின்னஞ்சல் உதவி)",
+    "message": "சிக்கலைத் தெரிவிக்கவும் (மின்னஞ்சல் மூலம் உதவி)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "AI தனது பதிலை முடித்ததும் ஒலியை எழுப்பு",
+    "message": "AI பதிலை எழுதி முடித்ததும் ஒலி எழுப்பவும்",
     "description": "Checkbox label on the extension options page."
   }
 }

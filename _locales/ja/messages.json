@@ -1,14 +1,14 @@
 {
   "appName": {
-    "message": "AIチャット応答完了通知",
+    "message": "AIチャット回答状況通知",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "ChatGPT・Claude・Gemini・Perplexityの回答完了をツールバーバッジ、タブ表示、通知音でお知らせします。",
+    "message": "ChatGPT・Claude・Gemini・Perplexityの回答が完了すると、ツールバーのバッジとタブ上の通知でお知らせします。通知音は設定で切り替えられます。",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
-    "message": "$SITE$ が回答を生成中…",
+    "message": "$SITE$が回答を生成中…",
     "description": "Toolbar button tooltip shown while an AI tab is actively streaming a reply.",
     "placeholders": {
       "site": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "AIチャット応答完了通知 — 回答が完了しました",
+    "message": "AIチャット回答状況通知 — 回答が完了しました",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Perplexity でも通知する",
+    "message": "Perplexityでも通知する",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "この拡張機能は役に立っていますか？",
+    "message": "この拡張機能は気に入っていますか？",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -42,11 +42,11 @@
     "description": "Negative response button for the popup feedback question."
   },
   "popupFeedbackThanksPositive": {
-    "message": "お役に立ててうれしいです。",
+    "message": "気に入っていただけてうれしいです。",
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "ご不便をおかけして申し訳ありません。",
+    "message": "ご期待に添えず残念です。",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "問題を報告する（メールサポート）",
+    "message": "問題を報告する（メール）",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "AIの回答が完了したときにサウンドを鳴らす",
+    "message": "AIの回答完了時に通知音を鳴らす",
     "description": "Checkbox label on the extension options page."
   }
 }

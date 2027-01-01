@@ -1,1 +1,1 @@
-Notificador de Estado de Chat IA
+Notificador de estado de chats con IA

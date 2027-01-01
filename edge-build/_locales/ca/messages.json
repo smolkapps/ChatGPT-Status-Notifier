@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Notificador d’Estat de Xat IA",
+    "message": "Notificador d’estat dels xats amb IA",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Insígnia, avís a la pestanya i so opcional quan ChatGPT, Claude, Gemini o Perplexity acaba de respondre.",
+    "message": "Indicador a la barra d’eines, avís a la pestanya i so opcional quan ChatGPT, Claude, Gemini o Perplexity acaba de respondre.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Notificador d’Estat de Xat IA — Resposta llesta",
+    "message": "Notificador d’estat dels xats amb IA — La resposta ja està a punt",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,11 +26,11 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Notifica també a Perplexity",
+    "message": "Activa també els avisos de Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
-    "message": "Et resulta útil l’extensió?",
+    "message": "T’agrada l’extensió?",
     "description": "Feedback question shown at the bottom of the toolbar popup."
   },
   "popupFeedbackYes": {
@@ -46,15 +46,15 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Ens sap greu sentir-ho.",
+    "message": "Ens sap greu saber-ho.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Deixa una ressenya a la botiga",
+    "message": "Deixa una ressenya a la botiga de complements",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Informa d’un problema (Suport per correu)",
+    "message": "Informa d’un problema (suport per correu electrònic)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Notificador de Status de Chat IA",
+    "message": "Notificador de status de chats com IA",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Selo na barra, alerta na aba e som opcional quando ChatGPT, Claude, Gemini ou Perplexity termina de responder.",
+    "message": "Indicador na barra de ferramentas, alerta na aba e som opcional quando o ChatGPT, Claude, Gemini ou Perplexity termina de responder.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Notificador de Status de Chat IA — Resposta pronta",
+    "message": "Notificador de status de chats com IA — Resposta pronta",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -46,7 +46,7 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Pena ouvir isso.",
+    "message": "Que pena.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Relatar um problema (Suporte por e-mail)",
+    "message": "Relatar um problema (suporte por e-mail)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "MI tērzēšanas statusa paziņotājs",
+    "message": "Paziņojumi par MI tērzēšanas statusu",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Joslas emblēma, cilnes atzīme un skaņa, kad ChatGPT, Claude, Gemini vai Perplexity pabeidz atbildi.",
+    "message": "Rīkjoslas indikators, cilnes paziņojums un skaņas signāls pēc izvēles, kad ChatGPT, Claude, Gemini vai Perplexity pabeidz atbildi.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "MI tērzēšanas statusa paziņotājs — Atbilde gatava",
+    "message": "Paziņojumi par MI tērzēšanas statusu — Atbilde gatava",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Paziņot arī vietnē Perplexity",
+    "message": "Paziņot arī par Perplexity atbildēm",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -50,19 +50,19 @@
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Atstāt atsauksmi papildinājumu veikalā",
+    "message": "Uzrakstīt atsauksmi papildinājumu veikalā",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Ziņot par problēmu (E-pasta atbalsts)",
+    "message": "Ziņot par problēmu atbalsta dienestam pa e-pastu",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
-    "message": "Opcijas",
+    "message": "Iestatījumi",
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Atskaņot skaņu, kad MI pabeidz savu atbildi",
+    "message": "Atskaņot skaņu, kad MI pabeidz rakstīt atbildi",
     "description": "Checkbox label on the extension options page."
   }
 }

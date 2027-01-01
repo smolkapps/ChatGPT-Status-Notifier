@@ -1,1 +1,1 @@
-Joslas emblēma, cilnes atzīme un skaņa, kad ChatGPT, Claude, Gemini vai Perplexity pabeidz atbildi.
+Rīkjoslas indikators, cilnes paziņojums un skaņas signāls pēc izvēles, kad ChatGPT, Claude, Gemini vai Perplexity pabeidz atbildi.

@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Kiarifu Hali ya Gumzo la AI",
+    "message": "Arifa za Hali ya Gumzo la AI",
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Beji ya upau, alama ya kichupo na sauti ya hiari ChatGPT, Claude, Gemini au Perplexity inapomaliza kujibu.",
+    "message": "Pata beji kwenye upau wa vidhibiti, arifa kwenye kichupo na sauti ya hiari ChatGPT, Claude, Gemini au Perplexity inapomaliza kujibu.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Kiarifu Hali ya Gumzo la AI — Jibu liko tayari",
+    "message": "Arifa za Hali ya Gumzo la AI — Jibu liko tayari",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -26,7 +26,7 @@
     "description": "Checkbox label in the toolbar popup to toggle the completion sound."
   },
   "popupPerplexityLabel": {
-    "message": "Arifu pia kwenye Perplexity",
+    "message": "Toa arifa pia kwa Perplexity",
     "description": "Checkbox label in the Firefox toolbar popup to grant optional host permission for Perplexity."
   },
   "popupFeedbackPrompt": {
@@ -46,15 +46,15 @@
     "description": "Acknowledgement shown after clicking Yes in the popup feedback prompt."
   },
   "popupFeedbackThanksNegative": {
-    "message": "Pole kusikia hivyo.",
+    "message": "Tunasikitika kusikia hivyo.",
     "description": "Acknowledgement shown after clicking No in the popup feedback prompt."
   },
   "popupRateLink": {
-    "message": "Acha ukaguzi kwenye Duka la Viendelezi",
+    "message": "Andika maoni kwenye Duka la Viendelezi",
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Ripoti tatizo (Msaada wa Barua Pepe)",
+    "message": "Ripoti tatizo (usaidizi kwa barua pepe)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {
@@ -62,7 +62,7 @@
     "description": "Page title and heading for the extension options page."
   },
   "optionsPlaySound": {
-    "message": "Cheza sauti AI inapomaliza kutoa jibu",
+    "message": "Toa sauti AI inapomaliza kujibu",
     "description": "Checkbox label on the extension options page."
   }
 }

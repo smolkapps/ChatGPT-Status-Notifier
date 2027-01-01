@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser toolbar, add-on manager, and store listing (max 45 characters)."
   },
   "appDesc": {
-    "message": "Значок на панелі, позначка вкладки та звук, коли ChatGPT, Claude, Gemini або Perplexity завершує відповідь.",
+    "message": "Значок на панелі, позначка на вкладці та необов’язковий звук, коли ChatGPT, Claude, Gemini або Perplexity завершує відповідь.",
     "description": "Short extension description in manifest.json and store summary (max 132 characters)."
   },
   "tooltipGenerating": {
@@ -18,7 +18,7 @@
     }
   },
   "tooltipResponseReady": {
-    "message": "Сповіщення про стан ШІ-чату — Відповідь готова",
+    "message": "Сповіщення про стан ШІ-чату — відповідь готова",
     "description": "Toolbar button tooltip shown when a tracked AI tab has an unread completed response."
   },
   "popupSoundLabel": {
@@ -54,7 +54,7 @@
     "description": "Link text inviting satisfied users to review the add-on."
   },
   "popupEmailSupportLink": {
-    "message": "Повідомити про проблему (Підтримка поштою)",
+    "message": "Повідомити про проблему (підтримка електронною поштою)",
     "description": "Link text opening an email to support when the user reports a problem."
   },
   "optionsTitle": {

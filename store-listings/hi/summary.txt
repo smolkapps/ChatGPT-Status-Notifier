@@ -1,1 +1,1 @@
-ChatGPT, Claude, Gemini या Perplexity का जवाब पूरा होते ही टूलबार बैज, टैब अलर्ट और वैकल्पिक ध्वनि।
+ChatGPT, Claude, Gemini या Perplexity का जवाब पूरा होते ही टूलबार बैज और टैब अलर्ट मिलते हैं, चाहें तो आवाज़ के साथ।
